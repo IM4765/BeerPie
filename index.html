@@ -590,6 +590,14 @@
       text-transform: uppercase;
     }
 
+    .pie-profile-note {
+      width: 100%;
+      border-radius: 9px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: clamp(5px, 0.8vw, 8px) clamp(7px, 1.1vw, 10px);
+    }
+
     .pie-slice {
       cursor: pointer;
       stroke: var(--chart-bg);
@@ -819,15 +827,39 @@
           </div>
 
           <div class="chart-box">
-            <svg id="beerPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Commercial beer formulation pie chart"></svg>
+            <div id="singlePieCard" class="w-full flex flex-col gap-1.5">
+              <svg id="beerPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Commercial beer formulation pie chart"></svg>
+              <div id="singlePieProfileBox" class="pie-profile-note flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-[clamp(9.5px,1.25vw,10.5px)] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Flavor &amp; Formulation Cue</span>
+                  <span id="singleBeerSpecsPill" class="font-mono-num text-[clamp(10px,1.3vw,11px)]" style="color: var(--text-muted);">Specs</span>
+                </div>
+                <p id="singleFlavorText" class="text-[clamp(11px,1.5vw,12.5px)] leading-snug" style="color: var(--text);"></p>
+                <p id="singleBrewingText" class="hidden text-[clamp(10.5px,1.4vw,12px)] leading-snug pt-1" style="color: var(--text-muted); border-top: 1px dashed var(--border);"></p>
+              </div>
+            </div>
             <div id="comparePiesBox" class="hidden compare-charts-grid" aria-label="Side-by-side beer formulation comparison charts">
               <div class="compare-pie-card">
-                <span class="compare-pie-label">Pie Left</span>
+                <div class="w-full flex items-center justify-between gap-1.5 px-0.5">
+                  <span class="compare-pie-label">Pie Left</span>
+                  <span id="compareLeftSpecsPill" class="font-mono-num text-[clamp(9.5px,1.2vw,10.5px)] truncate" style="color: var(--text-muted);">Specs</span>
+                </div>
                 <svg id="compareLeftPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Left beer formulation pie chart"></svg>
+                <div class="pie-profile-note flex flex-col gap-1 text-left">
+                  <p id="compareLeftFlavorText" class="text-[clamp(10.5px,1.4vw,12px)] leading-snug" style="color: var(--text);"></p>
+                  <p id="compareLeftBrewingText" class="hidden text-[clamp(10px,1.3vw,11px)] leading-snug pt-1" style="color: var(--text-muted); border-top: 1px dashed var(--border);"></p>
+                </div>
               </div>
               <div class="compare-pie-card">
-                <span class="compare-pie-label">Pie Right</span>
+                <div class="w-full flex items-center justify-between gap-1.5 px-0.5">
+                  <span class="compare-pie-label">Pie Right</span>
+                  <span id="compareRightSpecsPill" class="font-mono-num text-[clamp(9.5px,1.2vw,10.5px)] truncate" style="color: var(--text-muted);">Specs</span>
+                </div>
                 <svg id="compareRightPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Right beer formulation pie chart"></svg>
+                <div class="pie-profile-note flex flex-col gap-1 text-left">
+                  <p id="compareRightFlavorText" class="text-[clamp(10.5px,1.4vw,12px)] leading-snug" style="color: var(--text);"></p>
+                  <p id="compareRightBrewingText" class="hidden text-[clamp(10px,1.3vw,11px)] leading-snug pt-1" style="color: var(--text-muted); border-top: 1px dashed var(--border);"></p>
+                </div>
               </div>
             </div>
           </div>
@@ -889,16 +921,6 @@
             </div>
 
             <div id="roundResultBar" class="hidden text-[clamp(11.5px,1.6vw,13px)] px-3 py-2 rounded-xl flex items-center justify-between gap-2" style="background: var(--surface-2);"></div>
-          </section>
-
-          <!-- Card 3: Tasting & Flavor Profile (Spoiler-free before guess) -->
-          <section class="panel p-[clamp(8px,1.35vw,12px)] flex flex-col gap-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[clamp(10px,1.3vw,11px)] font-bold tracking-wider uppercase" style="color: var(--text-soft);">Tasting &amp; Flavor Profile</span>
-              <span id="beerSpecsPill" class="font-mono-num text-[clamp(10px,1.35vw,11.5px)]" style="color: var(--text-muted);">Qualitative Specs</span>
-            </div>
-            <p id="tastingProfileText" class="text-[clamp(11.5px,1.65vw,13.5px)] leading-snug" style="color: var(--text);"></p>
-            <p id="brewingNotesText" class="hidden text-[clamp(11px,1.5vw,12.5px)] leading-snug pt-1" style="color: var(--text-muted); border-top: 1px dashed var(--border);"></p>
           </section>
         </div>
       </div>
@@ -2419,23 +2441,26 @@
 
       function renderPieChartForCurrentRound() {
         try {
+          const singleCard = document.getElementById("singlePieCard");
           const singleSvg = document.getElementById("beerPieSvg");
           const compareBox = document.getElementById("comparePiesBox");
           const leftSvg = document.getElementById("compareLeftPieSvg");
           const rightSvg = document.getElementById("compareRightPieSvg");
 
           if (state.mode === "compare") {
-            singleSvg?.classList.add("hidden");
+            singleCard?.classList.add("hidden");
             compareBox?.classList.remove("hidden");
             const leftBeer = BEERS[roundState.compareLeftIndex] || getCurrentBeer();
             const rightBeer = BEERS[roundState.compareRightIndex] || BEERS[(roundState.compareLeftIndex + 1) % BEERS.length];
             buildPieIntoSvg(leftSvg, leftBeer, true);
             buildPieIntoSvg(rightSvg, rightBeer, true);
+            renderComparePieProfiles(leftBeer, rightBeer, roundState.answered);
           } else {
             compareBox?.classList.add("hidden");
-            singleSvg?.classList.remove("hidden");
+            singleCard?.classList.remove("hidden");
             const beer = getCurrentBeer();
             buildPieIntoSvg(singleSvg, beer, false);
+            renderSinglePieProfile(beer, roundState.answered);
           }
         } catch (err) {
           console.error("Pie chart render error:", err);
@@ -2511,8 +2536,6 @@
           document.getElementById("hintBanner").textContent = "";
           document.getElementById("roundResultBar").classList.add("hidden");
           document.getElementById("roundResultBar").innerHTML = "";
-          document.getElementById("brewingNotesText").classList.add("hidden");
-          document.getElementById("brewingNotesText").textContent = "";
 
           const typeInput = document.getElementById("typeGuessInput");
           if (typeInput) typeInput.value = "";
@@ -2521,7 +2544,6 @@
           updateHeaderAndStats();
           renderPieChartForCurrentRound();
           renderAnswerSection();
-          renderSensoryCard(beer, false);
           saveState();
         } catch (err) {
           console.error("Failed to load round:", err);
@@ -2534,68 +2556,68 @@
         const mcqBox = document.getElementById("mcqContainer");
         const typeBox = document.getElementById("typeGuessContainer");
         const compareBox = document.getElementById("compareContainer");
-
-        mcqBox.classList.add("hidden");
-        typeBox.classList.add("hidden");
-        compareBox.classList.add("hidden");
-
-        if (state.mode === "mcq") {
-          modeBadge.textContent = "MCQ";
-          promptEl.textContent = "Identify the commercial beer";
-          mcqBox.classList.remove("hidden");
-          mcqBox.innerHTML = "";
-
-          const letters = ["A", "B", "C", "D"];
-          roundState.choices.forEach((opt, idx) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "choice-btn";
-            btn.innerHTML = `
-              <span class="choice-badge">${letters[idx]}</span>
-              <span class="min-w-0 flex-1">
-                <span class="block font-semibold text-[clamp(12px,1.7vw,14px)] truncate">${escapeHtml(opt.name)}</span>
-                <span class="block text-[clamp(10.5px,1.4vw,12px)] truncate" style="color: var(--text-muted);">${escapeHtml(opt.brewery)}</span>
-              </span>
-            `;
-            btn.addEventListener("click", () => handleChoiceGuess(opt, btn));
-            mcqBox.appendChild(btn);
-          });
-        } else if (state.mode === "type") {
-          modeBadge.textContent = "TYPE";
-          promptEl.textContent = "Type the commercial beer name";
-          typeBox.classList.remove("hidden");
-        } else {
-          modeBadge.textContent = "COMP";
-          promptEl.textContent = "Compare Two Pies";
-          mcqBox.innerHTML = "";
-          compareBox.classList.remove("hidden");
-          document.getElementById("comparePickA").disabled = false;
-          document.getElementById("comparePickB").disabled = false;
-          const leftBeer = BEERS[roundState.compareLeftIndex];
-          const rightBeer = BEERS[roundState.compareRightIndex];
-          const metricLabel = roundState.compareAskMore === "hops" ? "higher hop allocation" : "higher malt/grain share";
-          document.getElementById("compareQuestionText").textContent =
-            `Which formulation has a ${metricLabel}: Pie Left or Pie Right? (Pairing ${leftBeer.cat} vs ${rightBeer.cat})`;
+      function formatBeerSpecSummary(beer, revealSpecs) {
+        if (!beer) return "";
+        if (revealSpecs || !state.hardMode) {
+          return `${beer.abv}% ABV · ${beer.ibu} IBU · ${beer.srm} SRM`;
         }
-      }
-
-      function renderSensoryCard(beer, revealBrewing) {
-        if (!beer) return;
-        const showRawSpecs = revealBrewing || !state.hardMode;
         const bodyTone = beer.abv >= 8.0 ? "Full-bodied" : beer.abv >= 6.0 ? "Medium-full" : "Crisp & medium";
         const hopTone = beer.ibu >= 55 ? "Assertive hop bite" : beer.ibu >= 30 ? "Balanced hop snap" : "Gentle hop poise";
         const colorTone = beer.srm >= 25 ? "Dark roasted hue" : beer.srm >= 12 ? "Amber-copper hue" : "Pale-gold hue";
+        return `${bodyTone} · ${hopTone} · ${colorTone}`;
+      }
 
-        document.getElementById("beerSpecsPill").textContent = showRawSpecs
-          ? `${beer.abv}% ABV · ${beer.ibu} IBU · ${beer.srm} SRM`
-          : `${bodyTone} · ${hopTone} · ${colorTone}`;
-        document.getElementById("tastingProfileText").textContent = beer.flavor;
-        const notesEl = document.getElementById("brewingNotesText");
-        if (revealBrewing) {
-          notesEl.textContent = `${beer.brewery} (${beer.country}) — ${beer.brewing}`;
-          notesEl.classList.remove("hidden");
-        } else {
-          notesEl.classList.add("hidden");
+      function renderSinglePieProfile(beer, revealBrewing) {
+        if (!beer) return;
+        const specsEl = document.getElementById("singleBeerSpecsPill");
+        const flavorEl = document.getElementById("singleFlavorText");
+        const brewingEl = document.getElementById("singleBrewingText");
+        if (specsEl) specsEl.textContent = formatBeerSpecSummary(beer, revealBrewing);
+        if (flavorEl) flavorEl.textContent = beer.flavor;
+        if (brewingEl) {
+          if (revealBrewing) {
+            brewingEl.textContent = `${beer.brewery} (${beer.country}) — ${beer.brewing}`;
+            brewingEl.classList.remove("hidden");
+          } else {
+            brewingEl.classList.add("hidden");
+            brewingEl.textContent = "";
+          }
+        }
+      }
+
+      function renderComparePieProfiles(leftBeer, rightBeer, revealBrewing) {
+        if (!leftBeer || !rightBeer) return;
+
+        const leftSpecs = document.getElementById("compareLeftSpecsPill");
+        const leftFlavor = document.getElementById("compareLeftFlavorText");
+        const leftBrewing = document.getElementById("compareLeftBrewingText");
+
+        const rightSpecs = document.getElementById("compareRightSpecsPill");
+        const rightFlavor = document.getElementById("compareRightFlavorText");
+        const rightBrewing = document.getElementById("compareRightBrewingText");
+
+        if (leftSpecs) leftSpecs.textContent = formatBeerSpecSummary(leftBeer, revealBrewing);
+        if (leftFlavor) leftFlavor.textContent = leftBeer.flavor;
+        if (leftBrewing) {
+          if (revealBrewing) {
+            leftBrewing.textContent = `${leftBeer.name} · ${leftBeer.brewery} (${leftBeer.country}) — ${leftBeer.brewing}`;
+            leftBrewing.classList.remove("hidden");
+          } else {
+            leftBrewing.classList.add("hidden");
+            leftBrewing.textContent = "";
+          }
+        }
+
+        if (rightSpecs) rightSpecs.textContent = formatBeerSpecSummary(rightBeer, revealBrewing);
+        if (rightFlavor) rightFlavor.textContent = rightBeer.flavor;
+        if (rightBrewing) {
+          if (revealBrewing) {
+            rightBrewing.textContent = `${rightBeer.name} · ${rightBeer.brewery} (${rightBeer.country}) — ${rightBeer.brewing}`;
+            rightBrewing.classList.remove("hidden");
+          } else {
+            rightBrewing.classList.add("hidden");
+            rightBrewing.textContent = "";
+          }
         }
       }
 
@@ -2719,7 +2741,6 @@
         evaluateAchievements();
         saveState();
         updateHeaderAndStats();
-        renderSensoryCard(beer, true);
         renderPieChartForCurrentRound();
 
         const resultBar = document.getElementById("roundResultBar");
@@ -2840,7 +2861,6 @@
         saveState();
         updateHeaderAndStats();
         renderPieChartForCurrentRound();
-        renderSensoryCard(BEERS[roundState.beerIndex], roundState.answered);
       }
 
       function updateHeaderAndStats() {
