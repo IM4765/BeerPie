@@ -827,18 +827,18 @@
           </div>
 
           <div class="chart-box">
-            <div id="singlePieCard" class="w-full flex flex-col gap-1.5">
+            <div id="singlePieChart" class="w-full flex flex-col gap-1.5">
               <svg id="beerPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Commercial beer formulation pie chart"></svg>
               <div id="singlePieProfileBox" class="pie-profile-note flex flex-col gap-1">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <span class="text-[clamp(9.5px,1.25vw,10.5px)] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Flavor &amp; Formulation Cue</span>
-                  <span id="singleBeerSpecsPill" class="font-mono-num text-[clamp(10px,1.3vw,11px)]" style="color: var(--text-muted);">Specs</span>
+                  <span id="flavorSpecsText" class="font-mono-num text-[clamp(10px,1.3vw,11px)]" style="color: var(--text-muted);">Specs</span>
                 </div>
-                <p id="singleFlavorText" class="text-[clamp(11px,1.5vw,12.5px)] leading-snug" style="color: var(--text);"></p>
+                <p id="flavorCueText" class="text-[clamp(11px,1.5vw,12.5px)] leading-snug" style="color: var(--text);"></p>
                 <p id="singleBrewingText" class="hidden text-[clamp(10.5px,1.4vw,12px)] leading-snug pt-1" style="color: var(--text-muted); border-top: 1px dashed var(--border);"></p>
               </div>
             </div>
-            <div id="comparePiesBox" class="hidden compare-charts-grid" aria-label="Side-by-side beer formulation comparison charts">
+            <div id="compareGrid" class="hidden compare-charts-grid" aria-label="Side-by-side beer formulation comparison charts">
               <div class="compare-pie-card">
                 <div class="w-full flex items-center justify-between gap-1.5 px-0.5">
                   <span class="compare-pie-label">Pie Left</span>
@@ -2441,80 +2441,46 @@
 
       function renderPieChartForCurrentRound() {
         try {
-          const singleCard = document.getElementById("singlePieCard");
+          const singleCard = document.getElementById("singlePieChart");
           const singleSvg = document.getElementById("beerPieSvg");
-          const compareBox = document.getElementById("comparePiesBox");
+          const compareBox = document.getElementById("compareGrid");
           const leftSvg = document.getElementById("compareLeftPieSvg");
           const rightSvg = document.getElementById("compareRightPieSvg");
 
+          const safeBeer = getCurrentBeer() || BEERS[0];
+          if (!safeBeer) return;
+
           if (state.mode === "compare") {
-            singleCard?.classList.add("hidden");
-            compareBox?.classList.remove("hidden");
-            const leftBeer = BEERS[roundState.compareLeftIndex] || getCurrentBeer();
-            const rightBeer = BEERS[roundState.compareRightIndex] || BEERS[(roundState.compareLeftIndex + 1) % BEERS.length];
-            buildPieIntoSvg(leftSvg, leftBeer, true);
-            buildPieIntoSvg(rightSvg, rightBeer, true);
+            if (singleCard) singleCard.classList.add("hidden");
+            if (compareBox) compareBox.classList.remove("hidden");
+            const leftIdx = Number.isInteger(roundState.compareLeftIndex) ? roundState.compareLeftIndex : 0;
+            const rightIdx = Number.isInteger(roundState.compareRightIndex) ? roundState.compareRightIndex : ((leftIdx + 1) % BEERS.length);
+            const leftBeer = BEERS[leftIdx] || safeBeer;
+            const rightBeer = BEERS[rightIdx] || BEERS[(leftIdx + 1) % BEERS.length] || safeBeer;
+            if (leftSvg) buildPieIntoSvg(leftSvg, leftBeer, true);
+            if (rightSvg) buildPieIntoSvg(rightSvg, rightBeer, true);
             renderComparePieProfiles(leftBeer, rightBeer, roundState.answered);
           } else {
-            compareBox?.classList.add("hidden");
-            singleCard?.classList.remove("hidden");
-            const beer = getCurrentBeer();
-            buildPieIntoSvg(singleSvg, beer, false);
-            renderSinglePieProfile(beer, roundState.answered);
+            if (compareBox) compareBox.classList.add("hidden");
+            if (singleCard) singleCard.classList.remove("hidden");
+            if (singleSvg) buildPieIntoSvg(singleSvg, safeBeer, false);
+            renderSinglePieProfile(safeBeer, roundState.answered);
           }
         } catch (err) {
           console.error("Pie chart render error:", err);
-        }
-      }
-
-      function similarityScore(a, b) {
-        let score = 0;
-        if (a.cat === b.cat) score += 100;
-        if (a.country === b.country) score += 20;
-        score -= Math.abs(a.abv - b.abv) * 6;
-        score -= Math.abs(a.ibu - b.ibu) * 0.25;
-        score -= Math.abs(a.srm - b.srm) * 0.6;
-        return score;
-      }
-
-      function buildChoicesForBeer(targetIdx) {
-        const target = BEERS[targetIdx];
-        const sameCat = BEERS
-          .filter((b, i) => i !== targetIdx && b.cat === target.cat)
-          .sort((a, b) => similarityScore(target, b) - similarityScore(target, a));
-
-        const picked = [target];
-        const topSame = sameCat.slice(0, Math.min(8, sameCat.length));
-        const shuffledSame = fisherYatesCrypto(topSame);
-        for (const cand of shuffledSame) {
-          if (picked.length < 4 && !picked.some((p) => p.name === cand.name)) {
-            picked.push(cand);
+          const fallbackSvg = document.getElementById("beerPieSvg");
+          if (fallbackSvg && BEERS[0]) {
+            try { buildPieIntoSvg(fallbackSvg, BEERS[0], false); } catch (_e) {}
           }
         }
-
-        const otherPool = fisherYatesCrypto(BEERS.filter((b, i) => i !== targetIdx && !picked.some((p) => p.name === b.name)));
-        while (picked.length < 4 && otherPool.length > 0) {
-          picked.push(otherPool.pop());
-        }
-
-        let shuffled = fisherYatesCrypto(picked);
-        let winnerSlot = shuffled.findIndex((b) => b.name === target.name);
-        if (state.lastCorrectSlot !== null && winnerSlot === state.lastCorrectSlot) {
-          const swapWith = (winnerSlot + 1 + cryptoRandInt(3)) % 4;
-          const tmp = shuffled[winnerSlot];
-          shuffled[winnerSlot] = shuffled[swapWith];
-          shuffled[swapWith] = tmp;
-          winnerSlot = shuffled.findIndex((b) => b.name === target.name);
-        }
-        state.lastCorrectSlot = winnerSlot;
-        return shuffled;
       }
-
       function loadRound(pickRandomBeer) {
         try {
+          if (!Array.isArray(BEERS) || BEERS.length === 0) return;
           if (pickRandomBeer) {
             state.currentIndex = cryptoRandInt(BEERS.length);
           }
+          state.currentIndex = Math.max(0, Math.min(BEERS.length - 1, Number(state.currentIndex) || 0));
           const beer = getCurrentBeer();
           roundState.beerIndex = state.currentIndex;
           roundState.answered = false;
@@ -2532,14 +2498,21 @@
           }
 
           resetLastComponentCard();
-          document.getElementById("hintBanner").classList.add("hidden");
-          document.getElementById("hintBanner").textContent = "";
-          document.getElementById("roundResultBar").classList.add("hidden");
-          document.getElementById("roundResultBar").innerHTML = "";
+          const hintBanner = document.getElementById("hintBanner");
+          if (hintBanner) {
+            hintBanner.classList.add("hidden");
+            hintBanner.textContent = "";
+          }
+          const resultBar = document.getElementById("roundResultBar");
+          if (resultBar) {
+            resultBar.classList.add("hidden");
+            resultBar.innerHTML = "";
+          }
 
           const typeInput = document.getElementById("typeGuessInput");
           if (typeInput) typeInput.value = "";
-          document.getElementById("typeGuessFeedback").textContent = "";
+          const typeFeedback = document.getElementById("typeGuessFeedback");
+          if (typeFeedback) typeFeedback.textContent = "";
 
           updateHeaderAndStats();
           renderPieChartForCurrentRound();
@@ -2547,15 +2520,82 @@
           saveState();
         } catch (err) {
           console.error("Failed to load round:", err);
+          renderPieChartForCurrentRound();
+          renderAnswerSection();
         }
       }
 
       function renderAnswerSection() {
-        const modeBadge = document.getElementById("headerModeBadge");
-        const promptEl = document.getElementById("questionPrompt");
-        const mcqBox = document.getElementById("mcqContainer");
-        const typeBox = document.getElementById("typeGuessContainer");
-        const compareBox = document.getElementById("compareContainer");
+        try {
+          const modeBadge = document.getElementById("headerModeBadge");
+          const promptEl = document.getElementById("questionPrompt");
+          const mcqBox = document.getElementById("mcqContainer");
+          const typeBox = document.getElementById("typeGuessContainer");
+          const compareBox = document.getElementById("compareContainer");
+
+          const badgeMap = { mcq: "MCQ", type: "TYPE", compare: "COMP" };
+          if (modeBadge) modeBadge.textContent = badgeMap[state.mode] || "MCQ";
+
+          if (state.mode === "type") {
+            if (mcqBox) mcqBox.style.display = "none";
+            if (compareBox) compareBox.classList.add("hidden");
+            if (typeBox) typeBox.classList.remove("hidden");
+            if (promptEl) promptEl.textContent = "Type the commercial beer name";
+            return;
+          }
+
+          if (state.mode === "compare") {
+            if (mcqBox) mcqBox.style.display = "none";
+            if (typeBox) typeBox.classList.add("hidden");
+            if (compareBox) compareBox.classList.remove("hidden");
+            if (promptEl) promptEl.textContent = "Compare Two Pies";
+            const leftBeer = BEERS[roundState.compareLeftIndex] || getCurrentBeer();
+            const rightBeer = BEERS[roundState.compareRightIndex] || BEERS[(roundState.compareLeftIndex + 1) % BEERS.length];
+            const askLabel = roundState.compareAskMore === "hops" ? "higher hop allocation" : "higher malt/grain allocation";
+            const qText = document.getElementById("compareQuestionText");
+            if (qText) {
+              qText.textContent = `Which formulation has a ${askLabel}: Pie Left or Pie Right? (Pairing ${leftBeer.cat} vs ${rightBeer.cat})`;
+            }
+            const pickA = document.getElementById("comparePickA");
+            const pickB = document.getElementById("comparePickB");
+            if (pickA) pickA.disabled = false;
+            if (pickB) pickB.disabled = false;
+            return;
+          }
+
+          if (typeBox) typeBox.classList.add("hidden");
+          if (compareBox) compareBox.classList.add("hidden");
+          if (mcqBox) {
+            mcqBox.style.display = "grid";
+            mcqBox.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+            mcqBox.innerHTML = "";
+            if (promptEl) promptEl.textContent = "Identify the commercial beer";
+
+            const choices = Array.isArray(roundState.choices) && roundState.choices.length === 4
+              ? roundState.choices
+              : buildChoicesForBeer(state.currentIndex);
+            const letters = ["A", "B", "C", "D"];
+
+            choices.forEach((opt, idx) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "choice-btn";
+              btn.innerHTML = `
+                <span class="choice-badge">${letters[idx]}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold text-[clamp(11.5px,1.6vw,13.5px)] truncate">${escapeHtml(opt.name)}</span>
+                  <span class="block text-[clamp(10px,1.35vw,11.5px)] truncate" style="color: var(--text-muted);">${escapeHtml(opt.brewery)}</span>
+                </span>
+              `;
+              btn.addEventListener("click", () => handleChoiceGuess(opt, btn));
+              mcqBox.appendChild(btn);
+            });
+          }
+        } catch (err) {
+          console.error("Answer section render error:", err);
+        }
+      }
+
       function formatBeerSpecSummary(beer, revealSpecs) {
         if (!beer) return "";
         if (revealSpecs || !state.hardMode) {
@@ -2569,8 +2609,8 @@
 
       function renderSinglePieProfile(beer, revealBrewing) {
         if (!beer) return;
-        const specsEl = document.getElementById("singleBeerSpecsPill");
-        const flavorEl = document.getElementById("singleFlavorText");
+        const specsEl = document.getElementById("flavorSpecsText");
+        const flavorEl = document.getElementById("flavorCueText");
         const brewingEl = document.getElementById("singleBrewingText");
         if (specsEl) specsEl.textContent = formatBeerSpecSummary(beer, revealBrewing);
         if (flavorEl) flavorEl.textContent = beer.flavor;
@@ -2587,38 +2627,95 @@
 
       function renderComparePieProfiles(leftBeer, rightBeer, revealBrewing) {
         if (!leftBeer || !rightBeer) return;
-
         const leftSpecs = document.getElementById("compareLeftSpecsPill");
-        const leftFlavor = document.getElementById("compareLeftFlavorText");
-        const leftBrewing = document.getElementById("compareLeftBrewingText");
-
         const rightSpecs = document.getElementById("compareRightSpecsPill");
+        const leftFlavor = document.getElementById("compareLeftFlavorText");
         const rightFlavor = document.getElementById("compareRightFlavorText");
+        const leftBrewing = document.getElementById("compareLeftBrewingText");
         const rightBrewing = document.getElementById("compareRightBrewingText");
 
         if (leftSpecs) leftSpecs.textContent = formatBeerSpecSummary(leftBeer, revealBrewing);
+        if (rightSpecs) rightSpecs.textContent = formatBeerSpecSummary(rightBeer, revealBrewing);
         if (leftFlavor) leftFlavor.textContent = leftBeer.flavor;
+        if (rightFlavor) rightFlavor.textContent = rightBeer.flavor;
+
         if (leftBrewing) {
           if (revealBrewing) {
-            leftBrewing.textContent = `${leftBeer.name} · ${leftBeer.brewery} (${leftBeer.country}) — ${leftBeer.brewing}`;
+            leftBrewing.textContent = `${leftBeer.name} (${leftBeer.brewery}) — ${leftBeer.brewing}`;
             leftBrewing.classList.remove("hidden");
           } else {
             leftBrewing.classList.add("hidden");
             leftBrewing.textContent = "";
           }
         }
-
-        if (rightSpecs) rightSpecs.textContent = formatBeerSpecSummary(rightBeer, revealBrewing);
-        if (rightFlavor) rightFlavor.textContent = rightBeer.flavor;
         if (rightBrewing) {
           if (revealBrewing) {
-            rightBrewing.textContent = `${rightBeer.name} · ${rightBeer.brewery} (${rightBeer.country}) — ${rightBeer.brewing}`;
+            rightBrewing.textContent = `${rightBeer.name} (${rightBeer.brewery}) — ${rightBeer.brewing}`;
             rightBrewing.classList.remove("hidden");
           } else {
             rightBrewing.classList.add("hidden");
             rightBrewing.textContent = "";
           }
         }
+      }
+
+      function buildChoicesForBeer(targetIndex) {
+        const safeIndex = Math.max(0, Math.min(BEERS.length - 1, Number(targetIndex) || 0));
+        const target = BEERS[safeIndex] || BEERS[0];
+
+        const sameCategory = [];
+        const otherCategory = [];
+
+        BEERS.forEach((b, idx) => {
+          if (idx === safeIndex || !b || !b.name) return;
+          const abvDiff = Math.abs((Number(b.abv) || 5) - (Number(target.abv) || 5));
+          const ibuDiff = Math.abs((Number(b.ibu) || 24) - (Number(target.ibu) || 24)) / 20;
+          const srmDiff = Math.abs((Number(b.srm) || 8) - (Number(target.srm) || 8)) / 8;
+          const similarity = abvDiff + ibuDiff + srmDiff;
+          const entry = { beer: b, similarity };
+          if (b.cat === target.cat) {
+            sameCategory.push(entry);
+          } else {
+            otherCategory.push(entry);
+          }
+        });
+
+        sameCategory.sort((a, b) => a.similarity - b.similarity);
+        otherCategory.sort((a, b) => a.similarity - b.similarity);
+
+        const distractors = [];
+        const seenNames = new Set([target.name]);
+
+        const topSamePool = sameCategory.slice(0, Math.min(10, sameCategory.length));
+        for (const item of fisherYatesCrypto(topSamePool)) {
+          if (distractors.length >= 3) break;
+          if (!seenNames.has(item.beer.name)) {
+            seenNames.add(item.beer.name);
+            distractors.push(item.beer);
+          }
+        }
+
+        if (distractors.length < 3) {
+          const fallbackPool = [...sameCategory.slice(10), ...otherCategory];
+          for (const item of fisherYatesCrypto(fallbackPool)) {
+            if (distractors.length >= 3) break;
+            if (!seenNames.has(item.beer.name)) {
+              seenNames.add(item.beer.name);
+              distractors.push(item.beer);
+            }
+          }
+        }
+
+        const combined = fisherYatesCrypto([target, ...distractors.slice(0, 3)]);
+        const winningSlot = combined.findIndex((b) => b.name === target.name);
+        if (combined.length === 4 && winningSlot === state.lastCorrectSlot) {
+          const swapIdx = (winningSlot + 1 + cryptoRandInt(3)) % 4;
+          const tmp = combined[winningSlot];
+          combined[winningSlot] = combined[swapIdx];
+          combined[swapIdx] = tmp;
+        }
+        state.lastCorrectSlot = combined.findIndex((b) => b.name === target.name);
+        return combined;
       }
 
       function handleChoiceGuess(selectedOpt, clickedBtn) {
@@ -3251,7 +3348,7 @@
             document.getElementById("resetConfirmBar").classList.add("hidden");
             document.getElementById("resetProgressTriggerBtn").classList.remove("hidden");
           } else if (action === "reset-confirm") {
-            resetProgressData();
+            performResetProgressData();
           }
         });
 
