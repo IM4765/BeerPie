@@ -228,7 +228,7 @@
     .beer-pie-svg {
       width: 100%;
       height: auto;
-      max-height: clamp(195px, 34dvh, 320px);
+      max-height: clamp(245px, 43dvh, 390px);
       display: block;
       user-select: none;
     }
@@ -411,7 +411,7 @@
 
     @media (max-height: 670px) and (orientation: portrait) {
       .beer-pie-svg {
-        max-height: 25dvh;
+        max-height: 33dvh;
       }
       .choice-btn {
         min-height: 38px;
@@ -432,7 +432,7 @@
         align-items: start;
       }
       .beer-pie-svg {
-        max-height: 56dvh;
+        max-height: 64dvh;
       }
     }
   </style>
@@ -454,7 +454,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="hardModeBtn" type="button" class="btn-pill font-mono-num active" title="Toggle Hard Mode (qualitative specs, costed subtle hints, higher streak combos)">Hard: On</button>
+        <button id="hardModeBtn" type="button" class="btn-pill font-mono-num" title="Toggle Hard Mode (qualitative specs, costed subtle hints, higher streak combos)">Hard: Off</button>
         <button id="headerScorecardBtn" type="button" class="btn-pill font-mono-num" title="Open Detailed Scorecard">
           <span>🏆</span>
           <span id="headerLevelLabel">Lv.1</span>
@@ -502,13 +502,7 @@
           </div>
 
           <div class="chart-box">
-            <svg id="beerPieSvg" class="beer-pie-svg" viewBox="0 0 720 350" role="img" aria-label="Commercial beer formulation pie chart"></svg>
-          </div>
-
-          <!-- Spoiler-Free Formulation Characteristics & Quick Slice Inspector -->
-          <div class="flex flex-col gap-1.5">
-            <div id="chartCharacteristicsBar" class="flex items-center justify-between gap-1.5 flex-wrap"></div>
-            <div id="chartSliceStrip" class="flex items-center gap-1.5 flex-wrap"></div>
+            <svg id="beerPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Commercial beer formulation pie chart"></svg>
           </div>
         </section>
 
@@ -696,7 +690,7 @@
 
       <div class="flex flex-col gap-1.5">
         <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-soft);">Difficulty &amp; Modes</span>
-        <button id="drawerHardModeBtn" type="button" class="btn-pill justify-start active" onclick="toggleHardMode(); closeMenuDrawer();">Hard Mode: On</button>
+        <button id="drawerHardModeBtn" type="button" class="btn-pill justify-start" onclick="toggleHardMode(); closeMenuDrawer();">Hard Mode: Off</button>
         <button type="button" class="btn-pill justify-start" onclick="switchGameMode('mcq'); closeMenuDrawer();">Choice Puzzle (2&times;2)</button>
         <button type="button" class="btn-pill justify-start" onclick="switchGameMode('type'); closeMenuDrawer();">Type Guess</button>
         <button type="button" class="btn-pill justify-start" onclick="switchGameMode('compare'); closeMenuDrawer();">Compare Two Pies</button>
@@ -1679,7 +1673,7 @@
         return {
           theme: "espresso",
           mode: "mcq",
-          hardMode: true,
+          hardMode: false,
           currentIndex: 0,
           batchScale: 1,
           score: 0,
@@ -1708,6 +1702,7 @@
           return {
             ...base,
             ...parsed,
+            hardMode: false,
             catStats: { ...base.catStats, ...(parsed.catStats || {}) },
             achievements: { ...(parsed.achievements || {}) },
             atlasInspectedIds: Array.isArray(parsed.atlasInspectedIds) ? parsed.atlasInspectedIds : []
@@ -1861,7 +1856,7 @@
         spotlightTimer = setTimeout(() => {
           toast.classList.remove("visible");
           lastCard.classList.remove("highlighted");
-        }, 3000);
+        }, 4000);
       }
 
       function resetLastComponentCard() {
@@ -1916,9 +1911,9 @@
         }
 
         const ns = "http://www.w3.org/2000/svg";
-        const cx = 360;
-        const cy = 175;
-        const r = compactMode ? 92 : 108;
+        const cx = 380;
+        const cy = 205;
+        const r = compactMode ? 104 : 124;
 
         let currentAngle = 0;
         const calloutItems = [];
@@ -1937,16 +1932,16 @@
           path.setAttribute("fill", slice.color);
           path.setAttribute("class", "pie-slice");
           if (slice.isMicro || slice.pct < 2.0) {
-            path.setAttribute("stroke-width", "1.4");
+            path.setAttribute("stroke-width", "1.5");
           }
           path.addEventListener("click", () => triggerSpotlightToast(slice));
           svgEl.appendChild(path);
 
           const edgePt = polarToCartesian(cx, cy, r + 4, midAngle);
-          const elbowPt = polarToCartesian(cx, cy, r + 22, midAngle);
+          const elbowPt = polarToCartesian(cx, cy, r + 24, midAngle);
           const isRight = elbowPt.x >= cx;
-          const labelX = isRight ? 506 : 214;
-          const labelY = Math.max(22, Math.min(328, elbowPt.y));
+          const labelX = isRight ? 542 : 218;
+          const labelY = Math.max(26, Math.min(384, elbowPt.y));
 
           calloutItems.push({
             slice,
@@ -1960,17 +1955,17 @@
 
         function layoutSide(items, anchorRight) {
           const sorted = items.slice().sort((a, b) => a.labelY - b.labelY);
-          const minGap = sorted.length >= 6 ? 44 : 50;
+          const minGap = sorted.length >= 6 ? 52 : 58;
           for (let i = 1; i < sorted.length; i++) {
             if (sorted[i].labelY - sorted[i - 1].labelY < minGap) {
               sorted[i].labelY = sorted[i - 1].labelY + minGap;
             }
           }
-          const maxBottom = 326;
+          const maxBottom = 382;
           if (sorted.length && sorted[sorted.length - 1].labelY > maxBottom) {
             const overflow = sorted[sorted.length - 1].labelY - maxBottom;
             for (const item of sorted) {
-              item.labelY = Math.max(22, item.labelY - overflow);
+              item.labelY = Math.max(26, item.labelY - overflow);
             }
           }
 
@@ -1987,7 +1982,7 @@
             );
             poly.setAttribute("fill", "none");
             poly.setAttribute("stroke", item.slice.color);
-            poly.setAttribute("stroke-width", item.slice.isMicro || item.slice.pct < 2.0 ? "1.6" : "2");
+            poly.setAttribute("stroke-width", item.slice.isMicro || item.slice.pct < 2.0 ? "1.8" : "2.2");
             if (item.slice.isMicro || item.slice.pct < 2.0) {
               poly.setAttribute("stroke-dasharray", "3 2");
             }
@@ -2000,12 +1995,12 @@
 
             const titleText = document.createElementNS(ns, "text");
             titleText.setAttribute("x", String(item.labelX));
-            titleText.setAttribute("y", String(item.labelY - 9));
+            titleText.setAttribute("y", String(item.labelY - 11));
             titleText.setAttribute("text-anchor", anchorRight ? "start" : "end");
             titleText.setAttribute("fill", "currentColor");
-            titleText.setAttribute("font-size", "11.5");
-            titleText.setAttribute("font-weight", "600");
-            titleText.textContent = truncateText(displayLabel, 26);
+            titleText.setAttribute("font-size", "13");
+            titleText.setAttribute("font-weight", "700");
+            titleText.textContent = truncateText(displayLabel, 27);
             g.appendChild(titleText);
 
             const subText = document.createElementNS(ns, "text");
@@ -2013,7 +2008,7 @@
             subText.setAttribute("y", String(item.labelY + 4));
             subText.setAttribute("text-anchor", anchorRight ? "start" : "end");
             subText.setAttribute("fill", "#d97706");
-            subText.setAttribute("font-size", "10");
+            subText.setAttribute("font-size", "11.2");
             subText.setAttribute("font-weight", "600");
             subText.textContent = state.hardMode && !roundState.answered
               ? `${volLabel} · ${item.slice.role}`
@@ -2022,19 +2017,19 @@
 
             const charText = document.createElementNS(ns, "text");
             charText.setAttribute("x", String(item.labelX));
-            charText.setAttribute("y", String(item.labelY + 16));
+            charText.setAttribute("y", String(item.labelY + 18));
             charText.setAttribute("text-anchor", anchorRight ? "start" : "end");
-            charText.setAttribute("fill", "#a89c92");
-            charText.setAttribute("font-size", "9.6");
-            charText.textContent = truncateText(traitText, 30);
+            charText.setAttribute("fill", "#b8aba0");
+            charText.setAttribute("font-size", "10.6");
+            charText.textContent = truncateText(traitText, 32);
             g.appendChild(charText);
 
             const hitRect = document.createElementNS(ns, "rect");
-            const rectX = anchorRight ? item.labelX - 4 : item.labelX - 196;
+            const rectX = anchorRight ? item.labelX - 4 : item.labelX - 208;
             hitRect.setAttribute("x", String(Math.max(4, rectX)));
-            hitRect.setAttribute("y", String(item.labelY - 21));
-            hitRect.setAttribute("width", "200");
-            hitRect.setAttribute("height", "42");
+            hitRect.setAttribute("y", String(item.labelY - 24));
+            hitRect.setAttribute("width", "212");
+            hitRect.setAttribute("height", "48");
             hitRect.setAttribute("fill", "transparent");
             g.appendChild(hitRect);
 
@@ -2046,59 +2041,11 @@
         layoutSide(calloutItems.filter((c) => !c.isRight), false);
       }
 
-      function renderChartCharacteristicsStrip(beer) {
-        const barEl = document.getElementById("chartCharacteristicsBar");
-        const stripEl = document.getElementById("chartSliceStrip");
-        if (!barEl || !stripEl || !beer || !Array.isArray(beer.slices)) return;
-
-        const totalLiters = (20 * state.batchScale).toFixed(0);
-        const topSlice = beer.slices.reduce((best, s) => (s.pct > best.pct ? s : best), beer.slices[0]);
-        const microSlices = beer.slices.filter((s) => s.isMicro || s.pct < 2.0);
-        const microSum = microSlices.reduce((acc, s) => acc + s.pct, 0);
-        const hopShare = sliceShareByKeyword(beer, ["hop", "bitter", "aroma"]);
-        const grainShare = sliceShareByKeyword(beer, ["malt", "wheat", "barley", "grain", "oat", "grist"]);
-        const revealExact = roundState.answered || !state.hardMode;
-
-        const pills = [
-          `${beer.slices.length} Slices (${microSlices.length} Micro)`,
-          `Batch ${totalLiters} L`,
-          revealExact
-            ? `Micros ${formatPct(microSum)} · Lead ${formatPct(topSlice.pct)}`
-            : (microSlices.length ? "Includes Flavour/Spice Micros" : `Lead Role: ${topSlice.role}`),
-          revealExact ? `Grain ${formatPct(grainShare)} · Hops ${formatPct(hopShare)}` : (hopShare >= 18 ? "Hop-Forward Mix" : "Malt & Culture Mix")
-        ];
-
-        barEl.innerHTML = pills
-          .map((p) => `<span class="chart-meta-pill font-mono-num">${escapeHtml(p)}</span>`)
-          .join("");
-
-        stripEl.innerHTML = "";
-        beer.slices.forEach((slice, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "slice-strip-btn";
-          const isMicroSlice = slice.isMicro || slice.pct < 2.0;
-          const shortTitle = truncateText(getChartLabelForSlice(slice, beer, revealExact), isMicroSlice ? 16 : 18);
-          const badgeSuffix = revealExact
-            ? ` ${formatPct(slice.pct)}`
-            : ` ${formatLiters(slice.pct)}`;
-          btn.innerHTML = `
-            <span class="w-2 h-2 rounded-full shrink-0" style="background:${slice.color};"></span>
-            <span class="font-medium truncate">${escapeHtml(shortTitle)}</span>
-            <span class="font-mono-num" style="color: var(--accent);">${escapeHtml(badgeSuffix.trim())}</span>
-          `;
-          btn.title = `${shortTitle} — ${slice.role}: ${getSliceCharacteristicSummary(slice, beer, revealExact)}`;
-          btn.addEventListener("click", () => triggerSpotlightToast(beer.slices[idx]));
-          stripEl.appendChild(btn);
-        });
-      }
-
       function renderPieChartForCurrentRound() {
         try {
           const svg = document.getElementById("beerPieSvg");
           const beer = getCurrentBeer();
           buildPieIntoSvg(svg, beer, state.mode === "compare");
-          renderChartCharacteristicsStrip(beer);
         } catch (err) {
           console.error("Pie chart render error:", err);
         }
@@ -2413,7 +2360,7 @@
           if (document.getElementById("scorecardModal").classList.contains("hidden")) {
             loadRound(true);
           }
-        }, 2000);
+        }, 3000);
       }
 
       function openScorecardModal(fromToast) {
@@ -2903,6 +2850,7 @@
       }
 
       window.addEventListener("DOMContentLoaded", () => {
+        state.hardMode = false;
         bindEvents();
         applyTheme(state.theme);
         loadRound(false);
