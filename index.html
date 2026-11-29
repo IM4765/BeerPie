@@ -3112,7 +3112,10 @@
 
         pageItems.forEach((beer) => {
           const card = document.createElement("article");
-          card.className = "panel p-3 flex flex-col justify-between gap-2.5";
+          card.className = "panel p-3 flex flex-col justify-between gap-2.5 cursor-pointer transition hover:border-[var(--border-strong)]";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", `Inspect ${beer.name} formulation`);
           card.innerHTML = `
             <div>
               <div class="flex items-start justify-between gap-2">
@@ -3128,9 +3131,18 @@
             ${renderVesselAndGlassSvg(beer)}
             <div class="flex items-center justify-between gap-2 pt-1">
               <span class="font-mono-num text-[11px]" style="color: var(--text-soft);">${beer.slices.length} formulation slices</span>
-              <button type="button" class="btn-pill text-[11.5px]" onclick="openBeerDetailById('${beer.id}')">Inspect Formulation</button>
+              <button type="button" class="btn-pill text-[11.5px]" onclick="event.stopPropagation(); openBeerDetailById('${beer.id}')">Inspect Formulation</button>
             </div>
           `;
+          card.addEventListener("click", () => {
+            openBeerDetailById(beer.id);
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openBeerDetailById(beer.id);
+            }
+          });
           grid.appendChild(card);
 
           fetchWikiPhoto(beer).then((imgUrl) => {
