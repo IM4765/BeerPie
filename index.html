@@ -133,96 +133,8 @@
       --shadow: 0 12px 28px rgba(2, 6, 23, 0.5);
       --chart-bg: #131c31;
       --toast-bg: rgba(30, 41, 59, 0.98);
-    }
-
-    [data-theme="copper"] {
-      --bg: #1c100a;
-      --surface: #2c1810;
-      --surface-2: #412316;
-      --surface-3: #351c12;
-      --border: rgba(254, 235, 214, 0.14);
-      --border-strong: rgba(251, 146, 60, 0.52);
-      --text: #fff7ed;
-      --text-muted: #fed7aa;
-      --text-soft: #fdba74;
-      --accent: #fb923c;
-      --accent-hover: #f97316;
-      --accent-soft: rgba(251, 146, 60, 0.18);
-      --accent-ink: #1c100a;
-      --ok: #34d399;
-      --ok-soft: rgba(52, 211, 153, 0.16);
-      --bad: #f87171;
-      --bad-soft: rgba(248, 113, 113, 0.16);
-      --shadow: 0 12px 28px rgba(15, 7, 3, 0.55);
-      --chart-bg: #22120c;
-      --toast-bg: rgba(44, 24, 16, 0.98);
-    }
-
-    [data-theme="abbey"] {
-      --bg: #120d16;
-      --surface: #1e1626;
-      --surface-2: #31243d;
-      --surface-3: #261b30;
-      --border: rgba(243, 232, 255, 0.13);
-      --border-strong: rgba(234, 179, 8, 0.5);
-      --text: #faf5ff;
-      --text-muted: #d8b4fe;
-      --text-soft: #a855f7;
-      --accent: #eab308;
-      --accent-hover: #facc15;
-      --accent-soft: rgba(234, 179, 8, 0.17);
-      --accent-ink: #120d16;
-      --ok: #4ade80;
-      --ok-soft: rgba(74, 222, 128, 0.16);
-      --bad: #fb7185;
-      --bad-soft: rgba(251, 113, 133, 0.16);
-      --shadow: 0 12px 28px rgba(9, 5, 14, 0.58);
-      --chart-bg: #17101d;
-      --toast-bg: rgba(30, 22, 38, 0.98);
-    }
-
-    [data-theme="alpine"] {
-      --bg: #0c1917;
-      --surface: #132824;
-      --surface-2: #1e3d37;
-      --surface-3: #18322d;
-      --border: rgba(204, 251, 241, 0.13);
-      --border-strong: rgba(132, 204, 22, 0.5);
-      --text: #f0fdfa;
-      --text-muted: #99f6e4;
-      --text-soft: #5eead4;
-      --accent: #84cc16;
-      --accent-hover: #a3e635;
-      --accent-soft: rgba(132, 204, 22, 0.17);
-      --accent-ink: #0c1917;
-      --ok: #22c55e;
-      --ok-soft: rgba(34, 197, 94, 0.16);
-      --bad: #f87171;
-      --bad-soft: rgba(248, 113, 113, 0.16);
-      --shadow: 0 12px 28px rgba(4, 13, 11, 0.55);
-      --chart-bg: #0f201d;
-      --toast-bg: rgba(19, 40, 36, 0.98);
-    }
-
-    [data-mode="light"] {
-      --bg: #f6f2ea;
-      --surface: #ffffff;
-      --surface-2: #efe9dc;
-      --surface-3: #e5ddd0;
-      --border: rgba(24, 20, 16, 0.14);
-      --border-strong: rgba(180, 83, 9, 0.45);
-      --text: #1c1612;
-      --text-muted: #57483a;
-      --text-soft: #786552;
-      --shadow: 0 10px 24px rgba(28, 22, 18, 0.08);
-      --chart-bg: #fbf8f2;
-      --toast-bg: rgba(255, 255, 255, 0.98);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
+      --callout-sub: #f59e0b;
+      --callout-char: #cbd5e1;
     }
 
     [data-theme="slate"][data-mode="light"] {
@@ -250,7 +162,6 @@
       --callout-char: #475569;
     }
 
-    /* Copper Ale Theme */
     [data-theme="copper"][data-mode="dark"],
     [data-theme="copper"] {
       --bg: #18100c;
@@ -302,7 +213,6 @@
       --callout-char: #6b2e13;
     }
 
-    /* Abbey Noir Theme */
     [data-theme="abbey"][data-mode="dark"],
     [data-theme="abbey"] {
       --bg: #110e14;
@@ -354,7 +264,6 @@
       --callout-char: #523b6e;
     }
 
-    /* Alpine Pils Theme */
     [data-theme="alpine"][data-mode="dark"],
     [data-theme="alpine"] {
       --bg: #0d1714;
@@ -409,6 +318,7 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -576,7 +486,7 @@
       padding: 6px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
       gap: 4px;
       min-width: 0;
     }
@@ -840,9 +750,13 @@
             </div>
             <div id="compareGrid" class="hidden compare-charts-grid" aria-label="Side-by-side beer formulation comparison charts">
               <div class="compare-pie-card">
-                <div class="w-full flex items-center justify-between gap-1.5 px-0.5">
-                  <span class="compare-pie-label">Pie Left</span>
-                  <span id="compareLeftSpecsPill" class="font-mono-num text-[clamp(9.5px,1.2vw,10.5px)] truncate" style="color: var(--text-muted);">Specs</span>
+                <div class="flex flex-col gap-0.5 px-0.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="compare-pie-label">Pie Left</span>
+                    <span id="compareLeftSpecsPill" class="font-mono-num text-[clamp(9.5px,1.2vw,10.5px)] truncate" style="color: var(--text-muted);">Specs</span>
+                  </div>
+                  <div id="compareLeftIdentityText" class="text-[clamp(11px,1.45vw,12.5px)] font-bold truncate" style="color: var(--text);"></div>
+                  <div id="compareLeftOriginText" class="text-[clamp(10px,1.25vw,11px)] truncate" style="color: var(--text-muted);"></div>
                 </div>
                 <svg id="compareLeftPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Left beer formulation pie chart"></svg>
                 <div class="pie-profile-note flex flex-col gap-1 text-left">
@@ -851,9 +765,13 @@
                 </div>
               </div>
               <div class="compare-pie-card">
-                <div class="w-full flex items-center justify-between gap-1.5 px-0.5">
-                  <span class="compare-pie-label">Pie Right</span>
-                  <span id="compareRightSpecsPill" class="font-mono-num text-[clamp(9.5px,1.2vw,10.5px)] truncate" style="color: var(--text-muted);">Specs</span>
+                <div class="flex flex-col gap-0.5 px-0.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="compare-pie-label">Pie Right</span>
+                    <span id="compareRightSpecsPill" class="font-mono-num text-[clamp(9.5px,1.2vw,10.5px)] truncate" style="color: var(--text-muted);">Specs</span>
+                  </div>
+                  <div id="compareRightIdentityText" class="text-[clamp(11px,1.45vw,12.5px)] font-bold truncate" style="color: var(--text);"></div>
+                  <div id="compareRightOriginText" class="text-[clamp(10px,1.25vw,11px)] truncate" style="color: var(--text-muted);"></div>
                 </div>
                 <svg id="compareRightPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Right beer formulation pie chart"></svg>
                 <div class="pie-profile-note flex flex-col gap-1 text-left">
@@ -907,7 +825,10 @@
 
             <!-- Compare Two Pies Mode -->
             <div id="compareContainer" class="hidden flex flex-col gap-2">
-              <p id="compareQuestionText" class="text-[clamp(12px,1.65vw,13.5px)] font-medium" style="color: var(--text-muted);"></p>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <p id="compareQuestionText" class="text-[clamp(12px,1.65vw,13.5px)] font-semibold" style="color: var(--text);"></p>
+                <span id="compareQuestionMeta" class="font-mono-num text-[10.5px] px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);"></span>
+              </div>
               <div class="grid grid-cols-2 gap-2">
                 <button id="comparePickA" type="button" class="choice-btn">
                   <span class="choice-badge">1</span>
@@ -1150,9 +1071,10 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "beerpie_commercial_state_v3";
+      const STORAGE_KEY = "beerpie_commercial_state_v4";
       const PHOTO_CACHE_KEY = "beerpie_wiki_photos_v2";
       const ATLAS_PAGE_SIZE = 12;
+      const COMPARE_COOLDOWN_WINDOW = 25; // Non-repeating history window within 20-30 questions
 
       const THEMES = ["espresso", "parchment", "slate", "copper", "abbey", "alpine"];
       const THEME_DEFAULT_MODES = {
@@ -2029,6 +1951,455 @@
         return copy;
       }
 
+      // =========================================================================
+      // COMPARE TWO PIES (COMP) QUESTION ENGINE — 112 GROUND-TRUTH BEER QUESTIONS
+      // =========================================================================
+      function sumSlicePct(beer, predicate) {
+        if (!beer || !Array.isArray(beer.slices)) return 0;
+        return Number(
+          beer.slices
+            .filter(predicate)
+            .reduce((acc, s) => acc + (Number(s.pct) || 0), 0)
+            .toFixed(2)
+        );
+      }
+
+      function getBeerMetrics(beer) {
+        const slices = Array.isArray(beer.slices) ? beer.slices : [];
+        const hopPct = sumSlicePct(beer, (s) => `${s.label} ${s.role}`.toLowerCase().includes("hop"));
+        const grainPct = sumSlicePct(beer, (s) => {
+          const h = `${s.label} ${s.role}`.toLowerCase();
+          return h.includes("malt") || h.includes("wheat") || h.includes("barley") || h.includes("grain") || h.includes("oat");
+        });
+        const baseMaltPct = sumSlicePct(beer, (s) => {
+          const r = String(s.role || "").toLowerCase();
+          const l = String(s.label || "").toLowerCase();
+          return r.includes("base") || (l.includes("pilsner") && !l.includes("specialty")) || l.includes("two-row");
+        });
+        const specialtyGrainPct = sumSlicePct(beer, (s) => {
+          const h = `${s.label} ${s.role}`.toLowerCase();
+          return h.includes("specialty") || h.includes("munich") || h.includes("crystal") || h.includes("caramel") || h.includes("roast") || h.includes("flaked");
+        });
+        const yeastPct = sumSlicePct(beer, (s) => {
+          const h = `${s.label} ${s.role}`.toLowerCase();
+          return h.includes("yeast") || h.includes("flora") || h.includes("brett") || h.includes("fermentation");
+        });
+        const sugarAdjunctPct = sumSlicePct(beer, (s) => {
+          const h = `${s.label} ${s.role}`.toLowerCase();
+          return h.includes("sugar") || h.includes("dextrose") || h.includes("candi") || h.includes("adjunct");
+        });
+        const microPct = sumSlicePct(beer, (s) => Boolean(s.isMicro) || (Number(s.pct) || 0) < 2.0);
+        const microCount = slices.filter((s) => Boolean(s.isMicro) || (Number(s.pct) || 0) < 2.0).length;
+        const largestSlice = slices.reduce(
+          (best, s) => (!best || (Number(s.pct) || 0) > (Number(best.pct) || 0) ? s : best),
+          null
+        );
+        const largestSlicePct = largestSlice ? Number(largestSlice.pct) || 0 : 0;
+        const abv = Number(beer.abv) || 0;
+        const ibu = Number(beer.ibu) || 0;
+        const srm = Number(beer.srm) || 0;
+        const ibuPerAbv = abv > 0 ? Number((ibu / abv).toFixed(1)) : 0;
+        const roastDarknessIndex = Number((srm * 0.65 + specialtyGrainPct * 0.35).toFixed(2));
+        const hopIntensityIndex = Number((ibu * 0.6 + hopPct * 1.8).toFixed(2));
+        const fermentationDrive = Number((yeastPct + sugarAdjunctPct + abv * 1.4).toFixed(2));
+        const grainDominanceRatio = grainPct > 0 ? Number((grainPct / Math.max(1, hopPct + yeastPct)).toFixed(2)) : 0;
+        const sliceCount = slices.length;
+        const hasRoast = slices.some((s) => `${s.label} ${s.role}`.toLowerCase().includes("roast"));
+        const hasWheat = slices.some((s) => `${s.label} ${s.role}`.toLowerCase().includes("wheat"));
+        const hasSugarOrAdjunct = slices.some((s) => {
+          const h = `${s.label} ${s.role}`.toLowerCase();
+          return h.includes("sugar") || h.includes("candi") || h.includes("dextrose") || h.includes("adjunct");
+        });
+        const isCan = String(beer.vessel || "").toLowerCase().includes("can");
+
+        return {
+          abv, ibu, srm, hopPct, grainPct, baseMaltPct, specialtyGrainPct,
+          yeastPct, sugarAdjunctPct, microPct, microCount, largestSlicePct,
+          ibuPerAbv, roastDarknessIndex, hopIntensityIndex, fermentationDrive,
+          grainDominanceRatio, sliceCount, hasRoast, hasWheat, hasSugarOrAdjunct, isCan
+        };
+      }
+
+      function buildNumericWinner(leftVal, rightVal, pickHigher, epsilon) {
+        const tol = Number.isFinite(epsilon) ? epsilon : 0.01;
+        if (Math.abs(leftVal - rightVal) <= tol) return null;
+        if (pickHigher) {
+          return leftVal > rightVal ? "LEFT" : "RIGHT";
+        }
+        return leftVal < rightVal ? "LEFT" : "RIGHT";
+      }
+
+      function createCompareQuestionBank() {
+        const templates = [];
+        const add = (id, topic, fn) => templates.push({ id, topic, fn });
+
+        // 1-16: ABV Strength & Alcohol Comparisons
+        add("abv_higher_1", "ABV Strength", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.abv, mR.abv, true, 0.05);
+          return w && { winner: w, prompt: "Which beer has a higher ABV strength?", detail: `${L.name}: ${mL.abv}% ABV vs ${R.name}: ${mR.abv}% ABV` };
+        });
+        add("abv_lower_2", "ABV Strength", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.abv, mR.abv, false, 0.05);
+          return w && { winner: w, prompt: "Which beer has a lower, lighter ABV?", detail: `${L.name}: ${mL.abv}% ABV vs ${R.name}: ${mR.abv}% ABV` };
+        });
+        add("abv_session_3", "Sessionability", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.abv, mR.abv, false, 0.15);
+          return w && { winner: w, prompt: "Which pour leans more sessionable by ABV?", detail: `${L.name}: ${mL.abv}% ABV vs ${R.name}: ${mR.abv}% ABV` };
+        });
+        add("abv_warmer_4", "Alcohol Warmth", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.abv, mR.abv, true, 0.2);
+          return w && { winner: w, prompt: "Which formulation carries greater alcohol warmth (ABV)?", detail: `${L.name}: ${mL.abv}% ABV vs ${R.name}: ${mR.abv}% ABV` };
+        });
+        add("abv_above_6_5", "ABV Threshold", (L, R, mL, mR) => {
+          const lHi = mL.abv >= 6.5;
+          const rHi = mR.abv >= 6.5;
+          if (lHi === rHi) return null;
+          return { winner: lHi ? "LEFT" : "RIGHT", prompt: "Which beer reaches at least 6.5% ABV?", detail: `${L.name}: ${mL.abv}% ABV vs ${R.name}: ${mR.abv}% ABV` };
+        });
+        add("abv_below_5_6", "ABV Threshold", (L, R, mL, mR) => {
+          const lLo = mL.abv <= 5.5;
+          const rLo = mR.abv <= 5.5;
+          if (lLo === rLo) return null;
+          return { winner: lLo ? "LEFT" : "RIGHT", prompt: "Which beer stays at or below 5.5% ABV?", detail: `${L.name}: ${mL.abv}% ABV vs ${R.name}: ${mR.abv}% ABV` };
+        });
+        add("abv_gap_8", "ABV Strength", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.abv, mR.abv, true, 0.5);
+          return w && { winner: w, prompt: "Between Pie Left and Pie Right, which is the stronger alcohol pour?", detail: `${L.name}: ${mL.abv}% vs ${R.name}: ${mR.abv}%` };
+        });
+        add("abv_crisp_light_9", "Sessionability", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.abv, mR.abv, false, 0.3);
+          return w && { winner: w, prompt: "Which beer has the lighter alcohol footprint in the glass?", detail: `${L.name}: ${mL.abv}% vs ${R.name}: ${mR.abv}%` };
+        });
+
+        // 17-36: IBU Bitterness & Hop Bite Comparisons
+        add("ibu_higher_17", "IBU Bitterness", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.ibu, mR.ibu, true, 1);
+          return w && { winner: w, prompt: "Which beer has a higher IBU bitterness rating?", detail: `${L.name}: ${mL.ibu} IBU vs ${R.name}: ${mR.ibu} IBU` };
+        });
+        add("ibu_lower_18", "IBU Bitterness", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.ibu, mR.ibu, false, 1);
+          return w && { winner: w, prompt: "Which beer has a lower, gentler IBU rating?", detail: `${L.name}: ${mL.ibu} IBU vs ${R.name}: ${mR.ibu} IBU` };
+        });
+        add("ibu_bite_19", "Hop Bite", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.ibu, mR.ibu, true, 4);
+          return w && { winner: w, prompt: "Which beer delivers a sharper perceived hop bite (IBU)?", detail: `${L.name}: ${mL.ibu} IBU vs ${R.name}: ${mR.ibu} IBU` };
+        });
+        add("ibu_softer_20", "Hop Bite", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.ibu, mR.ibu, false, 4);
+          return w && { winner: w, prompt: "Which beer keeps bitterness more restrained (lower IBU)?", detail: `${L.name}: ${mL.ibu} IBU vs ${R.name}: ${mR.ibu} IBU` };
+        });
+        add("ibu_over_35_21", "IBU Threshold", (L, R, mL, mR) => {
+          const lOver = mL.ibu > 35;
+          const rOver = mR.ibu > 35;
+          if (lOver === rOver) return null;
+          return { winner: lOver ? "LEFT" : "RIGHT", prompt: "Which beer exceeds 35 IBU?", detail: `${L.name}: ${mL.ibu} IBU vs ${R.name}: ${mR.ibu} IBU` };
+        });
+        add("ibu_under_25_22", "IBU Threshold", (L, R, mL, mR) => {
+          const lUnder = mL.ibu < 25;
+          const rUnder = mR.ibu < 25;
+          if (lUnder === rUnder) return null;
+          return { winner: lUnder ? "LEFT" : "RIGHT", prompt: "Which beer sits below 25 IBU for milder bitterness?", detail: `${L.name}: ${mL.ibu} IBU vs ${R.name}: ${mR.ibu} IBU` };
+        });
+        add("ibu_abv_ratio_hi_23", "Bitterness Ratio", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.ibuPerAbv, mR.ibuPerAbv, true, 1.2);
+          return w && { winner: w, prompt: "Which beer has a higher IBU-to-ABV bitterness ratio?", detail: `${L.name}: ${mL.ibuPerAbv} IBU/% vs ${R.name}: ${mR.ibuPerAbv} IBU/%` };
+        });
+        add("ibu_abv_ratio_lo_24", "Bitterness Ratio", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.ibuPerAbv, mR.ibuPerAbv, false, 1.2);
+          return w && { winner: w, prompt: "Which beer has a lower IBU-to-ABV ratio (less bitter per % ABV)?", detail: `${L.name}: ${mL.ibuPerAbv} IBU/% vs ${R.name}: ${mR.ibuPerAbv} IBU/%` };
+        });
+
+        // 37-54: SRM Color Darkness & Roast Comparisons
+        add("srm_darker_37", "Color (SRM)", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.srm, mR.srm, true, 0.5);
+          return w && { winner: w, prompt: "Which beer is darker in color (higher SRM)?", detail: `${L.name}: ${mL.srm} SRM vs ${R.name}: ${mR.srm} SRM` };
+        });
+        add("srm_paler_38", "Color (SRM)", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.srm, mR.srm, false, 0.5);
+          return w && { winner: w, prompt: "Which beer is paler in color (lower SRM)?", detail: `${L.name}: ${mL.srm} SRM vs ${R.name}: ${mR.srm} SRM` };
+        });
+        add("srm_deep_hue_39", "Color (SRM)", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.srm, mR.srm, true, 3);
+          return w && { winner: w, prompt: "Which glass shows a deeper amber/mahogany/dark hue (SRM)?", detail: `${L.name}: ${mL.srm} SRM vs ${R.name}: ${mR.srm} SRM` };
+        });
+        add("srm_golden_40", "Color (SRM)", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.srm, mR.srm, false, 3);
+          return w && { winner: w, prompt: "Which glass pours a lighter golden or straw hue (SRM)?", detail: `${L.name}: ${mL.srm} SRM vs ${R.name}: ${mR.srm} SRM` };
+        });
+        add("srm_dark_flag_41", "Dark Beer Check", (L, R, mL, mR) => {
+          const lDark = mL.srm >= 20;
+          const rDark = mR.srm >= 20;
+          if (lDark === rDark) return null;
+          return { winner: lDark ? "LEFT" : "RIGHT", prompt: "Which beer has a dark/deeply kilned color (20+ SRM)?", detail: `${L.name}: ${mL.srm} SRM vs ${R.name}: ${mR.srm} SRM` };
+        });
+        add("roast_slice_only_42", "Roast Grist", (L, R, mL, mR) => {
+          if (mL.hasRoast === mR.hasRoast) return null;
+          return { winner: mL.hasRoast ? "LEFT" : "RIGHT", prompt: "Which formulation explicitly includes roasted grain in its pie chart?", detail: `${L.name} (${mL.hasRoast ? "Yes" : "No"}) vs ${R.name} (${mR.hasRoast ? "Yes" : "No"})` };
+        });
+        add("roast_index_43", "Roast & Color", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.roastDarknessIndex, mR.roastDarknessIndex, true, 2);
+          return w && { winner: w, prompt: "Which beer combines higher SRM color with specialty/roast grain share?", detail: `${L.name} vs ${R.name} color & specialty grist` };
+        });
+
+        // 55-76: Pie Slice Allocation — Hops, Grain, Malt, Yeast, Sugar & Micros
+        add("hop_pct_higher_55", "Hop Slice %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.hopPct, mR.hopPct, true, 0.4);
+          return w && { winner: w, prompt: "Which pie chart allocates a larger percentage share to hops?", detail: `${L.name}: ${mL.hopPct}% hops vs ${R.name}: ${mR.hopPct}% hops` };
+        });
+        add("hop_pct_lower_56", "Hop Slice %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.hopPct, mR.hopPct, false, 0.4);
+          return w && { winner: w, prompt: "Which pie chart allocates a smaller percentage share to hops?", detail: `${L.name}: ${mL.hopPct}% hops vs ${R.name}: ${mR.hopPct}% hops` };
+        });
+        add("grain_pct_higher_57", "Grain & Malt %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.grainPct, mR.grainPct, true, 0.5);
+          return w && { winner: w, prompt: "Which pie chart has a higher total malt/grain slice share?", detail: `${L.name}: ${mL.grainPct}% grain vs ${R.name}: ${mR.grainPct}% grain` };
+        });
+        add("grain_pct_lower_58", "Grain & Malt %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.grainPct, mR.grainPct, false, 0.5);
+          return w && { winner: w, prompt: "Which pie chart has a smaller total malt/grain slice share?", detail: `${L.name}: ${mL.grainPct}% grain vs ${R.name}: ${mR.grainPct}% grain` };
+        });
+        add("base_malt_higher_59", "Base Malt %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.baseMaltPct, mR.baseMaltPct, true, 0.5);
+          return w && { winner: w, prompt: "Which beer has a larger base malt slice allocation?", detail: `${L.name}: ${mL.baseMaltPct}% base vs ${R.name}: ${mR.baseMaltPct}% base` };
+        });
+        add("specialty_grain_60", "Specialty Grain %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.specialtyGrainPct, mR.specialtyGrainPct, true, 0.5);
+          return w && { winner: w, prompt: "Which formulation puts a higher share into specialty/kilned grains?", detail: `${L.name}: ${mL.specialtyGrainPct}% vs ${R.name}: ${mR.specialtyGrainPct}%` };
+        });
+        add("yeast_pct_higher_61", "Fermentation %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.yeastPct, mR.yeastPct, true, 0.4);
+          return w && { winner: w, prompt: "Which beer allocates a higher percentage to yeast/fermentation culture?", detail: `${L.name}: ${mL.yeastPct}% vs ${R.name}: ${mR.yeastPct}%` };
+        });
+        add("yeast_pct_lower_62", "Fermentation %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.yeastPct, mR.yeastPct, false, 0.4);
+          return w && { winner: w, prompt: "Which beer has a smaller fermentation/yeast slice percentage?", detail: `${L.name}: ${mL.yeastPct}% vs ${R.name}: ${mR.yeastPct}%` };
+        });
+        add("sugar_adjunct_63", "Sugar & Adjuncts", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.sugarAdjunctPct, mR.sugarAdjunctPct, true, 0.4);
+          return w && { winner: w, prompt: "Which formulation has a higher brewing sugar/adjunct slice share?", detail: `${L.name}: ${mL.sugarAdjunctPct}% vs ${R.name}: ${mR.sugarAdjunctPct}%` };
+        });
+        add("micro_pct_higher_64", "Micro Additions %", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.microPct, mR.microPct, true, 0.15);
+          return w && { winner: w, prompt: "Which pie chart has a higher total share of micro additions (<2%)?", detail: `${L.name}: ${mL.microPct}% micro vs ${R.name}: ${mR.microPct}% micro` };
+        });
+        add("micro_count_higher_65", "Micro Slices", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.microCount, mR.microCount, true, 0);
+          return w && { winner: w, prompt: "Which beer chart contains more individual micro-addition slices?", detail: `${L.name}: ${mL.microCount} micro slices vs ${R.name}: ${mR.microCount}` };
+        });
+        add("largest_slice_66", "Dominant Slice", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.largestSlicePct, mR.largestSlicePct, true, 0.5);
+          return w && { winner: w, prompt: "Which beer has a larger single dominant slice in its pie chart?", detail: `${L.name}: ${mL.largestSlicePct}% max vs ${R.name}: ${mR.largestSlicePct}% max` };
+        });
+        add("slice_count_67", "Chart Complexity", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.sliceCount, mR.sliceCount, true, 0);
+          return w && { winner: w, prompt: "Which pie chart is broken down into more total formulation slices?", detail: `${L.name}: ${mL.sliceCount} slices vs ${R.name}: ${mR.sliceCount} slices` };
+        });
+        add("hop_intensity_68", "Hop Drive", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.hopIntensityIndex, mR.hopIntensityIndex, true, 3);
+          return w && { winner: w, prompt: "Which beer shows stronger combined hop slice and IBU intensity?", detail: `${L.name} (${mL.ibu} IBU, ${mL.hopPct}% hops) vs ${R.name} (${mR.ibu} IBU, ${mR.hopPct}% hops)` };
+        });
+        add("fermentation_drive_69", "Fermentation Drive", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.fermentationDrive, mR.fermentationDrive, true, 1.5);
+          return w && { winner: w, prompt: "Which formulation leans more heavily on fermentation & ABV drive?", detail: `${L.name} vs ${R.name}` };
+        });
+        add("grain_dominance_70", "Grain Balance", (L, R, mL, mR) => {
+          const w = buildNumericWinner(mL.grainDominanceRatio, mR.grainDominanceRatio, true, 0.2);
+          return w && { winner: w, prompt: "Which beer has a higher grain-to-(hops+yeast) slice ratio?", detail: `${L.name}: ${mL.grainDominanceRatio}x vs ${R.name}: ${mR.grainDominanceRatio}x` };
+        });
+
+        // 77-94: Origin, Country, Style Family & Packaging Facts
+        add("country_germany_77", "Origin Country", (L, R) => {
+          const lDe = L.country === "Germany";
+          const rDe = R.country === "Germany";
+          if (lDe === rDe) return null;
+          return { winner: lDe ? "LEFT" : "RIGHT", prompt: "Which beer is brewed in Germany?", detail: `${L.name} (${L.country}) vs ${R.name} (${R.country})` };
+        });
+        add("country_belgium_78", "Origin Country", (L, R) => {
+          const lBe = L.country === "Belgium";
+          const rBe = R.country === "Belgium";
+          if (lBe === rBe) return null;
+          return { winner: lBe ? "LEFT" : "RIGHT", prompt: "Which beer originates from Belgium?", detail: `${L.name} (${L.country}) vs ${R.name} (${R.country})` };
+        });
+        add("country_us_79", "Origin Country", (L, R) => {
+          const lUs = L.country === "United States";
+          const rUs = R.country === "United States";
+          if (lUs === rUs) return null;
+          return { winner: lUs ? "LEFT" : "RIGHT", prompt: "Which beer is brewed in the United States?", detail: `${L.name} (${L.country}) vs ${R.name} (${R.country})` };
+        });
+        add("country_uk_80", "Origin Country", (L, R) => {
+          const lUk = L.country === "United Kingdom";
+          const rUk = R.country === "United Kingdom";
+          if (lUk === rUk) return null;
+          return { winner: lUk ? "LEFT" : "RIGHT", prompt: "Which beer comes from the United Kingdom?", detail: `${L.name} (${L.country}) vs ${R.name} (${R.country})` };
+        });
+        add("country_czech_81", "Origin Country", (L, R) => {
+          const lCz = L.country === "Czechia";
+          const rCz = R.country === "Czechia";
+          if (lCz === rCz) return null;
+          return { winner: lCz ? "LEFT" : "RIGHT", prompt: "Which beer is brewed in Czechia?", detail: `${L.name} (${L.country}) vs ${R.name} (${R.country})` };
+        });
+        add("style_lager_82", "Style Family", (L, R) => {
+          const lLag = L.cat === "Lager";
+          const rLag = R.cat === "Lager";
+          if (lLag === rLag) return null;
+          return { winner: lLag ? "LEFT" : "RIGHT", prompt: "Which beer belongs to the Lager style category?", detail: `${L.name} (${L.cat}) vs ${R.name} (${R.cat})` };
+        });
+        add("style_ipa_83", "Style Family", (L, R) => {
+          const lIpa = L.cat === "IPA";
+          const rIpa = R.cat === "IPA";
+          if (lIpa === rIpa) return null;
+          return { winner: lIpa ? "LEFT" : "RIGHT", prompt: "Which beer belongs to the IPA category?", detail: `${L.name} (${L.cat}) vs ${R.name} (${R.cat})` };
+        });
+        add("style_stout_porter_84", "Style Family", (L, R) => {
+          const lSp = L.cat === "Stout & Porter";
+          const rSp = R.cat === "Stout & Porter";
+          if (lSp === rSp) return null;
+          return { winner: lSp ? "LEFT" : "RIGHT", prompt: "Which beer is categorized under Stout & Porter?", detail: `${L.name} (${L.cat}) vs ${R.name} (${R.cat})` };
+        });
+        add("style_wheat_saison_85", "Style Family", (L, R) => {
+          const lWs = L.cat === "Wheat & Saison";
+          const rWs = R.cat === "Wheat & Saison";
+          if (lWs === rWs) return null;
+          return { winner: lWs ? "LEFT" : "RIGHT", prompt: "Which beer belongs to Wheat & Saison?", detail: `${L.name} (${L.cat}) vs ${R.name} (${R.cat})` };
+        });
+        add("style_belgian_strong_86", "Style Family", (L, R) => {
+          const lBs = L.cat === "Belgian & Strong";
+          const rBs = R.cat === "Belgian & Strong";
+          if (lBs === rBs) return null;
+          return { winner: lBs ? "LEFT" : "RIGHT", prompt: "Which beer belongs to Belgian & Strong?", detail: `${L.name} (${L.cat}) vs ${R.name} (${R.cat})` };
+        });
+        add("style_pale_amber_87", "Style Family", (L, R) => {
+          const lPa = L.cat === "Pale & Amber Ale";
+          const rPa = R.cat === "Pale & Amber Ale";
+          if (lPa === rPa) return null;
+          return { winner: lPa ? "LEFT" : "RIGHT", prompt: "Which beer belongs to Pale & Amber Ale?", detail: `${L.name} (${L.cat}) vs ${R.name} (${R.cat})` };
+        });
+        add("style_sour_spec_88", "Style Family", (L, R) => {
+          const lSs = L.cat === "Sour & Specialty";
+          const rSs = R.cat === "Sour & Specialty";
+          if (lSs === rSs) return null;
+          return { winner: lSs ? "LEFT" : "RIGHT", prompt: "Which beer belongs to Sour & Specialty?", detail: `${L.name} (${L.cat}) vs ${R.name} (${R.cat})` };
+        });
+        add("wheat_presence_89", "Wheat Grist", (L, R, mL, mR) => {
+          if (mL.hasWheat === mR.hasWheat) return null;
+          return { winner: mL.hasWheat ? "LEFT" : "RIGHT", prompt: "Which pie chart lists a dedicated wheat slice?", detail: `${L.name} vs ${R.name}` };
+        });
+        add("sugar_presence_90", "Sugar & Adjuncts", (L, R, mL, mR) => {
+          if (mL.hasSugarOrAdjunct === mR.hasSugarOrAdjunct) return null;
+          return { winner: mL.hasSugarOrAdjunct ? "LEFT" : "RIGHT", prompt: "Which beer includes a sugar or adjunct slice in its formulation?", detail: `${L.name} vs ${R.name}` };
+        });
+
+        // 95-114: Additional Specific Multi-Attribute & Sensory Comparisons
+        const extraSpecs = [
+          ["abv_vs_ibu_balance_95", "Balance Profile", (L, R, mL, mR) => buildNumericWinner(mL.ibu, mR.ibu, true, 6), "Which beer has a higher hop bitterness number (IBU) for a punchier bitter edge?"],
+          ["abv_vs_malt_96", "Malt Weight", (L, R, mL, mR) => buildNumericWinner(mL.abv + mL.specialtyGrainPct * 0.1, mR.abv + mR.specialtyGrainPct * 0.1, true, 0.5), "Which pour carries more alcohol & specialty-malt richness?"],
+          ["hop_vs_srm_97", "Hop vs Color", (L, R, mL, mR) => buildNumericWinner(mL.hopPct, mR.hopPct, true, 1.5), "Which formulation gives a bigger slice share specifically to hop additions?"],
+          ["grain_vs_yeast_98", "Grain vs Yeast", (L, R, mL, mR) => buildNumericWinner(mL.grainPct - mL.yeastPct, mR.grainPct - mR.yeastPct, true, 3), "Which beer has a wider lead of grain share over yeast/fermentation share?"],
+          ["micro_vs_hop_99", "Hop Slice Share", (L, R, mL, mR) => buildNumericWinner(mL.hopPct, mR.hopPct, false, 1.5), "Which pie chart assigns a smaller percentage share to hops?"],
+          ["srm_vs_abv_dark_100", "Darkness & ABV", (L, R, mL, mR) => buildNumericWinner(mL.srm, mR.srm, true, 2), "Which beer has a higher SRM darkness rating?"],
+          ["srm_vs_abv_light_101", "Lightness & SRM", (L, R, mL, mR) => buildNumericWinner(mL.srm, mR.srm, false, 2), "Which beer has a lower SRM color rating?"],
+          ["ibu_high_low_102", "IBU Contrast", (L, R, mL, mR) => buildNumericWinner(mL.ibu, mR.ibu, true, 8), "Which beer stands out with a higher IBU bitterness score?"],
+          ["ibu_mild_low_103", "IBU Contrast", (L, R, mL, mR) => buildNumericWinner(mL.ibu, mR.ibu, false, 8), "Which beer has the milder IBU bitterness score?"],
+          ["abv_high_low_104", "ABV Contrast", (L, R, mL, mR) => buildNumericWinner(mL.abv, mR.abv, true, 0.8), "Which beer is noticeably higher in ABV?"],
+          ["abv_low_high_105", "ABV Contrast", (L, R, mL, mR) => buildNumericWinner(mL.abv, mR.abv, false, 0.8), "Which beer is noticeably lower in ABV?"],
+          ["grain_high_106", "Grain Slice", (L, R, mL, mR) => buildNumericWinner(mL.grainPct, mR.grainPct, true, 2), "Which beer has a greater grain/malt percentage in its chart?"],
+          ["grain_low_107", "Grain Slice", (L, R, mL, mR) => buildNumericWinner(mL.grainPct, mR.grainPct, false, 2), "Which beer has a lower grain/malt percentage in its chart?"],
+          ["yeast_high_108", "Yeast Slice", (L, R, mL, mR) => buildNumericWinner(mL.yeastPct, mR.yeastPct, true, 1.5), "Which beer has a larger fermentation/yeast slice?"],
+          ["yeast_low_109", "Yeast Slice", (L, R, mL, mR) => buildNumericWinner(mL.yeastPct, mR.yeastPct, false, 1.5), "Which beer has a smaller fermentation/yeast slice?"],
+          ["specialty_high_110", "Specialty Grist", (L, R, mL, mR) => buildNumericWinner(mL.specialtyGrainPct, mR.specialtyGrainPct, true, 2), "Which beer has more specialty/roast/caramel grain percentage?"],
+          ["largest_slice_low_111", "Slice Distribution", (L, R, mL, mR) => buildNumericWinner(mL.largestSlicePct, mR.largestSlicePct, false, 2), "Which beer has a smaller maximum single slice (more evenly distributed pie)?"],
+          ["micro_share_low_112", "Micro Additions", (L, R, mL, mR) => buildNumericWinner(mL.microPct, mR.microPct, false, 0.2), "Which beer has a smaller total percentage of micro additions (<2%)?"]
+        ];
+
+        for (const [id, topic, calcFn, prompt] of extraSpecs) {
+          add(id, topic, (L, R, mL, mR) => {
+            const w = calcFn(L, R, mL, mR);
+            return w && {
+              winner: w,
+              prompt,
+              detail: `${L.name} (${mL.abv}% ABV, ${mL.ibu} IBU, ${mL.srm} SRM) vs ${R.name} (${mR.abv}% ABV, ${mR.ibu} IBU, ${mR.srm} SRM)`
+            };
+          });
+        }
+
+        return templates;
+      }
+
+      const COMPARE_QUESTION_BANK = createCompareQuestionBank();
+
+      function selectCompareQuestionForPair(leftBeer, rightBeer, recentIds) {
+        const mL = getBeerMetrics(leftBeer);
+        const mR = getBeerMetrics(rightBeer);
+        const history = Array.isArray(recentIds) ? recentIds.slice(-COMPARE_COOLDOWN_WINDOW) : [];
+        const historySet = new Set(history);
+
+        const validCandidates = [];
+        for (const tpl of COMPARE_QUESTION_BANK) {
+          try {
+            const evalRes = tpl.fn(leftBeer, rightBeer, mL, mR);
+            if (evalRes && (evalRes.winner === "LEFT" || evalRes.winner === "RIGHT") && evalRes.prompt) {
+              validCandidates.push({
+                id: tpl.id,
+                topic: tpl.topic,
+                winner: evalRes.winner,
+                prompt: evalRes.prompt,
+                detail: evalRes.detail || ""
+              });
+            }
+          } catch (_e) {
+            // Skip invalid candidate for this pair
+          }
+        }
+
+        if (validCandidates.length === 0) {
+          const leftHop = mL.hopPct;
+          const rightHop = mR.hopPct;
+          const winner = leftHop >= rightHop ? "LEFT" : "RIGHT";
+          return {
+            id: "fallback_hops",
+            topic: "Hop Slice %",
+            winner,
+            prompt: "Which formulation has a higher hop slice allocation?",
+            detail: `${leftBeer.name}: ${leftHop}% hops vs ${rightBeer.name}: ${rightHop}% hops`
+          };
+        }
+
+        // Strict non-repeating selection within the 25-question cooldown window when pool permits
+        const unseenInWindow = validCandidates.filter((c) => !historySet.has(c.id));
+        if (unseenInWindow.length > 0) {
+          return unseenInWindow[cryptoRandInt(unseenInWindow.length)];
+        }
+
+        // Clean fallback when eligible pool for this specific pair is smaller than 25:
+        // rank candidates by how recently they appeared (older index in history = longer ago)
+        const recencyRank = new Map();
+        history.forEach((qid, idx) => {
+          recencyRank.set(qid, idx);
+        });
+        const sortedByOldest = validCandidates.slice().sort((a, b) => {
+          const ra = recencyRank.has(a.id) ? recencyRank.get(a.id) : -1;
+          const rb = recencyRank.has(b.id) ? recencyRank.get(b.id) : -1;
+          return ra - rb;
+        });
+        const oldestRecency = recencyRank.has(sortedByOldest[0].id) ? recencyRank.get(sortedByOldest[0].id) : -1;
+        const leastRecentBucket = sortedByOldest.filter((c) => {
+          const r = recencyRank.has(c.id) ? recencyRank.get(c.id) : -1;
+          return r === oldestRecency;
+        });
+        return leastRecentBucket[cryptoRandInt(leastRecentBucket.length)];
+      }
+
+      function recordCompareQuestionId(questionId) {
+        if (!questionId) return;
+        if (!Array.isArray(state.compareRecentQuestionIds)) {
+          state.compareRecentQuestionIds = [];
+        }
+        state.compareRecentQuestionIds.push(questionId);
+        if (state.compareRecentQuestionIds.length > COMPARE_COOLDOWN_WINDOW) {
+          state.compareRecentQuestionIds = state.compareRecentQuestionIds.slice(-COMPARE_COOLDOWN_WINDOW);
+        }
+      }
+
       function getRankFromXp(xp) {
         const level = Math.floor(Math.max(0, xp) / 100) + 1;
         let title = "Apprentice Taster";
@@ -2062,6 +2433,7 @@
           compareSolved: 0,
           dailyCount: 0,
           lastCorrectSlot: null,
+          compareRecentQuestionIds: [],
           catStats,
           achievements: {},
           atlasInspectedIds: []
@@ -2071,19 +2443,25 @@
       function loadState() {
         const base = defaultState();
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("beerpie_commercial_state_v2");
+          const raw =
+            localStorage.getItem(STORAGE_KEY) ||
+            localStorage.getItem("beerpie_commercial_state_v3") ||
+            localStorage.getItem("beerpie_commercial_state_v2");
           if (!raw) return base;
           const parsed = JSON.parse(raw);
           const validTheme = THEMES.includes(parsed.theme) ? parsed.theme : base.theme;
           const validSurfaceMode = ["dark", "light"].includes(parsed.modeStyle)
             ? parsed.modeStyle
-            : (THEME_DEFAULT_MODES[validTheme] || "dark");
+            : (["dark", "light"].includes(parsed.surfaceMode) ? parsed.surfaceMode : (THEME_DEFAULT_MODES[validTheme] || "dark"));
           return {
             ...base,
             ...parsed,
             theme: validTheme,
-            modeStyle: validSurfaceMode,
+            surfaceMode: validSurfaceMode,
             hardMode: false,
+            compareRecentQuestionIds: Array.isArray(parsed.compareRecentQuestionIds)
+              ? parsed.compareRecentQuestionIds.slice(-COMPARE_COOLDOWN_WINDOW)
+              : [],
             catStats: { ...base.catStats, ...(parsed.catStats || {}) },
             achievements: { ...(parsed.achievements || {}) },
             atlasInspectedIds: Array.isArray(parsed.atlasInspectedIds) ? parsed.atlasInspectedIds : []
@@ -2139,6 +2517,49 @@
 
       let spotlightTimer = null;
       let scorecardToastTimer = null;
+
+      function clearTransientRoundUi() {
+        if (spotlightTimer) {
+          clearTimeout(spotlightTimer);
+          spotlightTimer = null;
+        }
+        if (scorecardToastTimer) {
+          clearTimeout(scorecardToastTimer);
+          scorecardToastTimer = null;
+        }
+        const spotlightToast = document.getElementById("spotlightToast");
+        if (spotlightToast) spotlightToast.classList.remove("visible");
+
+        const scorecardToast = document.getElementById("scorecardToast");
+        if (scorecardToast) scorecardToast.classList.remove("visible");
+
+        const lastCard = document.getElementById("lastComponentCard");
+        if (lastCard) lastCard.classList.remove("highlighted");
+
+        const lastBody = document.getElementById("lastComponentBody");
+        if (lastBody) {
+          lastBody.innerHTML =
+            "Tap any pie slice or callout label above to highlight its brewing role.";
+        }
+
+        const hintBanner = document.getElementById("hintBanner");
+        if (hintBanner) {
+          hintBanner.classList.add("hidden");
+          hintBanner.textContent = "";
+        }
+
+        const resultBar = document.getElementById("roundResultBar");
+        if (resultBar) {
+          resultBar.classList.add("hidden");
+          resultBar.innerHTML = "";
+        }
+
+        const typeInput = document.getElementById("typeGuessInput");
+        if (typeInput) typeInput.value = "";
+
+        const typeFeedback = document.getElementById("typeGuessFeedback");
+        if (typeFeedback) typeFeedback.textContent = "";
+      }
 
       function applySurfaceMode(modeVal) {
         const nextMode = modeVal === "light" ? "light" : "dark";
@@ -2315,7 +2736,7 @@
 
         let currentAngle = 0;
         const calloutItems = [];
-        const revealExact = roundState.answered || !state.hardMode;
+        const revealExact = roundState.answered || !state.hardMode || state.mode === "compare";
 
         beer.slices.forEach((slice) => {
           const rawSweep = (slice.pct / 100) * 360;
@@ -2408,7 +2829,7 @@
             subText.setAttribute("fill", "var(--callout-sub)");
             subText.setAttribute("font-size", "11.2");
             subText.setAttribute("font-weight", "600");
-            subText.textContent = state.hardMode && !roundState.answered
+            subText.textContent = state.hardMode && !roundState.answered && state.mode !== "compare"
               ? `${volLabel} · ${item.slice.role}`
               : `${pctLabel} (${volLabel}) · ${item.slice.role}`;
             g.appendChild(subText);
@@ -2474,6 +2895,7 @@
           }
         }
       }
+
       function loadRound(pickRandomBeer) {
         try {
           if (!Array.isArray(BEERS) || BEERS.length === 0) return;
@@ -2485,6 +2907,7 @@
           roundState.beerIndex = state.currentIndex;
           roundState.answered = false;
           roundState.hintUsedThisRound = false;
+          roundState.openedScorecardFromToast = false;
 
           if (state.mode === "compare") {
             const leftIdx = state.currentIndex;
@@ -2497,22 +2920,7 @@
             roundState.choices = buildChoicesForBeer(state.currentIndex);
           }
 
-          resetLastComponentCard();
-          const hintBanner = document.getElementById("hintBanner");
-          if (hintBanner) {
-            hintBanner.classList.add("hidden");
-            hintBanner.textContent = "";
-          }
-          const resultBar = document.getElementById("roundResultBar");
-          if (resultBar) {
-            resultBar.classList.add("hidden");
-            resultBar.innerHTML = "";
-          }
-
-          const typeInput = document.getElementById("typeGuessInput");
-          if (typeInput) typeInput.value = "";
-          const typeFeedback = document.getElementById("typeGuessFeedback");
-          if (typeFeedback) typeFeedback.textContent = "";
+          clearTransientRoundUi();
 
           updateHeaderAndStats();
           renderPieChartForCurrentRound();
@@ -2549,17 +2957,32 @@
             if (typeBox) typeBox.classList.add("hidden");
             if (compareBox) compareBox.classList.remove("hidden");
             if (promptEl) promptEl.textContent = "Compare Two Pies";
+
             const leftBeer = BEERS[roundState.compareLeftIndex] || getCurrentBeer();
             const rightBeer = BEERS[roundState.compareRightIndex] || BEERS[(roundState.compareLeftIndex + 1) % BEERS.length];
-            const askLabel = roundState.compareAskMore === "hops" ? "higher hop allocation" : "higher malt/grain allocation";
+            const activeQ = roundState.compareQuestion || selectCompareQuestionForPair(leftBeer, rightBeer, state.compareRecentQuestionIds);
+            roundState.compareQuestion = activeQ;
+
             const qText = document.getElementById("compareQuestionText");
+            const qMeta = document.getElementById("compareQuestionMeta");
             if (qText) {
-              qText.textContent = `Which formulation has a ${askLabel}: Pie Left or Pie Right? (Pairing ${leftBeer.cat} vs ${rightBeer.cat})`;
+              qText.textContent = activeQ.prompt;
             }
+            if (qMeta) {
+              const histLen = Array.isArray(state.compareRecentQuestionIds) ? state.compareRecentQuestionIds.length : 0;
+              qMeta.textContent = `${activeQ.topic} · Pool ${COMPARE_QUESTION_BANK.length} · No-Repeat ${histLen}/${COMPARE_COOLDOWN_WINDOW}`;
+            }
+
             const pickA = document.getElementById("comparePickA");
             const pickB = document.getElementById("comparePickB");
-            if (pickA) pickA.disabled = false;
-            if (pickB) pickB.disabled = false;
+            if (pickA) {
+              pickA.disabled = false;
+              pickA.classList.remove("correct", "wrong");
+            }
+            if (pickB) {
+              pickB.disabled = false;
+              pickB.classList.remove("correct", "wrong");
+            }
             return;
           }
 
@@ -2598,7 +3021,7 @@
 
       function formatBeerSpecSummary(beer, revealSpecs) {
         if (!beer) return "";
-        if (revealSpecs || !state.hardMode) {
+        if (revealSpecs || !state.hardMode || state.mode === "compare") {
           return `${beer.abv}% ABV · ${beer.ibu} IBU · ${beer.srm} SRM`;
         }
         const bodyTone = beer.abv >= 8.0 ? "Full-bodied" : beer.abv >= 6.0 ? "Medium-full" : "Crisp & medium";
@@ -2629,13 +3052,21 @@
         if (!leftBeer || !rightBeer) return;
         const leftSpecs = document.getElementById("compareLeftSpecsPill");
         const rightSpecs = document.getElementById("compareRightSpecsPill");
+        const leftId = document.getElementById("compareLeftIdentityText");
+        const rightId = document.getElementById("compareRightIdentityText");
+        const leftOrigin = document.getElementById("compareLeftOriginText");
+        const rightOrigin = document.getElementById("compareRightOriginText");
         const leftFlavor = document.getElementById("compareLeftFlavorText");
         const rightFlavor = document.getElementById("compareRightFlavorText");
         const leftBrewing = document.getElementById("compareLeftBrewingText");
         const rightBrewing = document.getElementById("compareRightBrewingText");
 
-        if (leftSpecs) leftSpecs.textContent = formatBeerSpecSummary(leftBeer, revealBrewing);
-        if (rightSpecs) rightSpecs.textContent = formatBeerSpecSummary(rightBeer, revealBrewing);
+        if (leftSpecs) leftSpecs.textContent = formatBeerSpecSummary(leftBeer, true);
+        if (rightSpecs) rightSpecs.textContent = formatBeerSpecSummary(rightBeer, true);
+        if (leftId) leftId.textContent = leftBeer.name;
+        if (rightId) rightId.textContent = rightBeer.name;
+        if (leftOrigin) leftOrigin.textContent = `${leftBeer.brewery} · ${leftBeer.country} · ${leftBeer.cat}`;
+        if (rightOrigin) rightOrigin.textContent = `${rightBeer.brewery} · ${rightBeer.country} · ${rightBeer.cat}`;
         if (leftFlavor) leftFlavor.textContent = leftBeer.flavor;
         if (rightFlavor) rightFlavor.textContent = rightBeer.flavor;
 
@@ -2777,34 +3208,35 @@
         finishRound(isCorrect, target, `${target.name} (${target.brewery})`);
       }
 
-      function sliceShareByKeyword(beer, keywords) {
-        if (!beer || !Array.isArray(beer.slices)) return 0;
-        return beer.slices
-          .filter((s) => {
-            const hay = `${s.label} ${s.role}`.toLowerCase();
-            return keywords.some((k) => hay.includes(k));
-          })
-          .reduce((acc, s) => acc + s.pct, 0);
-      }
-
       function handleCompareGuess(pickedLeft) {
         if (roundState.answered) return;
-        const leftBeer = BEERS[roundState.compareLeftIndex];
-        const rightBeer = BEERS[roundState.compareRightIndex];
-        const keys = roundState.compareAskMore === "hops" ? ["hop"] : ["malt", "wheat", "barley", "grain"];
-        const leftVal = sliceShareByKeyword(leftBeer, keys);
-        const rightVal = sliceShareByKeyword(rightBeer, keys);
+        const leftBeer = BEERS[roundState.compareLeftIndex] || getCurrentBeer();
+        const rightBeer = BEERS[roundState.compareRightIndex] || BEERS[(roundState.compareLeftIndex + 1) % BEERS.length];
+        const activeQ = roundState.compareQuestion || selectCompareQuestionForPair(leftBeer, rightBeer, state.compareRecentQuestionIds);
+        roundState.compareQuestion = activeQ;
 
-        const isCorrect = pickedLeft ? leftVal >= rightVal : rightVal >= leftVal;
+        const pickedSide = pickedLeft ? "LEFT" : "RIGHT";
+        const isCorrect = pickedSide === activeQ.winner;
         if (isCorrect) state.compareSolved += 1;
 
-        document.getElementById("comparePickA").disabled = true;
-        document.getElementById("comparePickB").disabled = true;
+        const btnA = document.getElementById("comparePickA");
+        const btnB = document.getElementById("comparePickB");
+        if (btnA) {
+          btnA.disabled = true;
+          if (activeQ.winner === "LEFT") btnA.classList.add("correct");
+          else if (pickedLeft) btnA.classList.add("wrong");
+        }
+        if (btnB) {
+          btnB.disabled = true;
+          if (activeQ.winner === "RIGHT") btnB.classList.add("correct");
+          else if (!pickedLeft) btnB.classList.add("wrong");
+        }
 
+        const winnerLabel = activeQ.winner === "LEFT" ? `Pie Left (${leftBeer.name})` : `Pie Right (${rightBeer.name})`;
         finishRound(
           isCorrect,
           leftBeer,
-          `Left: ${leftBeer.name} (${leftVal}%) vs Right: ${rightBeer.name} (${rightVal}%)`
+          `${winnerLabel} — ${activeQ.detail}`
         );
       }
 
@@ -3235,7 +3667,8 @@
       }
 
       function openMenuDrawer() {
-        document.getElementById("resetConfirmBox")?.classList.add("hidden");
+        document.getElementById("resetConfirmBar")?.classList.add("hidden");
+        document.getElementById("resetProgressTriggerBtn")?.classList.remove("hidden");
         syncThemeAndModeDom();
         updateHeaderAndStats();
         document.getElementById("menuDrawerBackdrop").classList.remove("hidden");
@@ -3243,7 +3676,8 @@
       }
 
       function closeMenuDrawer() {
-        document.getElementById("resetConfirmBox")?.classList.add("hidden");
+        document.getElementById("resetConfirmBar")?.classList.add("hidden");
+        document.getElementById("resetProgressTriggerBtn")?.classList.remove("hidden");
         document.getElementById("menuDrawerBackdrop").classList.add("hidden");
         document.getElementById("menuDrawer").classList.add("hidden");
       }
@@ -3251,46 +3685,15 @@
       function performResetProgressData() {
         const keepHard = state.hardMode;
         const keepTheme = state.theme;
-        const keepModeStyle = state.modeStyle;
+        const keepSurfaceMode = state.surfaceMode;
         state = defaultState();
         state.hardMode = keepHard;
         state.theme = keepTheme;
-        state.modeStyle = keepModeStyle;
+        state.surfaceMode = keepSurfaceMode;
         saveState();
         closeMenuDrawer();
         syncThemeAndModeDom();
         loadRound(true);
-      }
-
-      function handleMenuAction(action) {
-        if (!action) return;
-        if (action === "toggle-hard") {
-          toggleHardMode();
-          closeMenuDrawer();
-        } else if (action === "mode-mcq") {
-          closeMenuDrawer();
-          switchGameMode("mcq");
-        } else if (action === "mode-type") {
-          closeMenuDrawer();
-          switchGameMode("type");
-        } else if (action === "mode-compare") {
-          closeMenuDrawer();
-          switchGameMode("compare");
-        } else if (action === "open-atlas") {
-          closeMenuDrawer();
-          openAtlasView();
-        } else if (action === "open-scorecard") {
-          closeMenuDrawer();
-          openScorecardModal(false);
-        } else if (action === "toggle-light-dark") {
-          toggleLightDarkMode();
-        } else if (action === "request-reset") {
-          document.getElementById("resetConfirmBox")?.classList.remove("hidden");
-        } else if (action === "cancel-reset") {
-          document.getElementById("resetConfirmBox")?.classList.add("hidden");
-        } else if (action === "confirm-reset") {
-          performResetProgressData();
-        }
       }
 
       function truncateText(str, maxLen) {
@@ -3405,9 +3808,16 @@
           saveState();
           updateHeaderAndStats();
           const banner = document.getElementById("hintBanner");
-          banner.textContent = state.hardMode
-            ? `Subtle clue (-10 pts): Style family is ${beer.cat}.`
-            : `Clue: ${beer.cat} · Origin: ${beer.country} · ${beer.abv}% ABV`;
+          if (state.mode === "compare") {
+            const leftBeer = BEERS[roundState.compareLeftIndex] || beer;
+            const rightBeer = BEERS[roundState.compareRightIndex] || beer;
+            const q = roundState.compareQuestion;
+            banner.textContent = `Clue (${q?.topic || "Comparison"}): Compare ${leftBeer.name} (${leftBeer.cat}) vs ${rightBeer.name} (${rightBeer.cat}).`;
+          } else {
+            banner.textContent = state.hardMode
+              ? `Subtle clue (-10 pts): Style family is ${beer.cat}.`
+              : `Clue: ${beer.cat} · Origin: ${beer.country} · ${beer.abv}% ABV`;
+          }
           banner.classList.remove("hidden");
         });
 
@@ -3459,7 +3869,7 @@
         state.hardMode = false;
         bindEvents();
         syncThemeAndModeDom();
-        loadRound(false);
+        loadRound(true);
       });
     })();
   </script>
