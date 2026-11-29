@@ -252,6 +252,44 @@
       fill: var(--accent);
     }
 
+    .chart-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: clamp(10px, 1.3vw, 11px);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .slice-strip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: clamp(10px, 1.3vw, 11px);
+      cursor: pointer;
+      max-width: 100%;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .slice-strip-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+    }
+
+    .slice-strip-btn:active {
+      transform: scale(0.97);
+    }
+
     .choice-btn {
       width: 100%;
       min-width: 0;
@@ -465,6 +503,12 @@
 
           <div class="chart-box">
             <svg id="beerPieSvg" class="beer-pie-svg" viewBox="0 0 720 350" role="img" aria-label="Commercial beer formulation pie chart"></svg>
+          </div>
+
+          <!-- Spoiler-Free Formulation Characteristics & Quick Slice Inspector -->
+          <div class="flex flex-col gap-1.5">
+            <div id="chartCharacteristicsBar" class="flex items-center justify-between gap-1.5 flex-wrap"></div>
+            <div id="chartSliceStrip" class="flex items-center gap-1.5 flex-wrap"></div>
           </div>
         </section>
 
@@ -1313,7 +1357,8 @@
           role: String(s.role || "Brewing Input"),
           pct: Math.max(1, Number(s.pct) || 10),
           color: String(s.color || ["#eab308", "#16a34a", "#f97316", "#0284c7", "#a855f7"][idx % 5]),
-          detail: String(s.detail || "Contributes to aroma, body, and balance.")
+          detail: String(s.detail || "Contributes to aroma, body, and balance."),
+          trait: String(s.trait || inferSliceTrait(s.label || "", s.role || "", Number(s.pct) || 10))
         }));
         const sum = cleaned.reduce((acc, s) => acc + s.pct, 0);
         if (sum !== 100 && cleaned.length > 0) {
@@ -1326,6 +1371,43 @@
           cleaned[cleaned.length - 1].pct = Math.max(1, 100 - running);
         }
         return cleaned;
+      }
+
+      function inferSliceTrait(label, role, pct) {
+        const hay = `${label} ${role}`.toLowerCase();
+        if (hay.includes("hop") || hay.includes("dry hop") || hay.includes("kettle")) {
+          return pct >= 18 ? "Hop oils & bitterness drive" : "Aroma & bittering poise";
+        }
+        if (hay.includes("yeast") || hay.includes("flora") || hay.includes("brett") || hay.includes("fermentation")) {
+          return "Attenuation, esters & yeast character";
+        }
+        if (hay.includes("sugar") || hay.includes("dextrose") || hay.includes("candi") || hay.includes("adjunct")) {
+          return "Dryness lift & fermentable boost";
+        }
+        if (hay.includes("roast") || hay.includes("black") || hay.includes("chocolate")) {
+          return "Dark roast, cocoa & color depth";
+        }
+        if (hay.includes("wheat") || hay.includes("oat") || hay.includes("flaked")) {
+          return "Foam cushion & silky grain body";
+        }
+        if (hay.includes("crystal") || hay.includes("caramel") || hay.includes("munich") || hay.includes("specialty")) {
+          return "Kilned warmth & caramel-grain tone";
+        }
+        return pct >= 45 ? "Primary extract & cereal backbone" : "Supporting grain structure";
+      }
+
+      function getSliceCharacteristicSummary(slice, beer, revealExact) {
+        if (!slice) return "";
+        if (slice.trait && (revealExact || !state.hardMode)) {
+          return slice.trait;
+        }
+        const hay = `${slice.label} ${slice.role}`.toLowerCase();
+        if (hay.includes("hop")) return "Hop bitterness & volatile oils";
+        if (hay.includes("yeast") || hay.includes("flora") || hay.includes("fermentation")) return "Fermentation & ester profile";
+        if (hay.includes("sugar") || hay.includes("candi") || hay.includes("dextrose")) return "Fermentable gravity & dryness";
+        if (hay.includes("roast")) return "Roasted grain & color depth";
+        if (hay.includes("wheat") || hay.includes("oat") || hay.includes("flaked")) return "Foam & grain mouthfeel";
+        return "Mash extract & malt balance";
       }
 
       function buildBeerCatalog() {
@@ -1594,7 +1676,7 @@
         document.getElementById("spotlightName").textContent = slice.label;
         document.getElementById("spotlightShare").textContent = `${slice.pct}% (${liters} L)`;
         document.getElementById("spotlightTier").textContent = tier;
-        document.getElementById("spotlightRole").textContent = slice.role;
+        document.getElementById("spotlightRole").textContent = `${slice.role} · ${slice.trait || getSliceCharacteristicSummary(slice, null, true)}`;
         document.getElementById("spotlightDetail").textContent = slice.detail;
 
         toast.classList.add("visible");
@@ -1654,6 +1736,7 @@
 
         let currentAngle = 0;
         const calloutItems = [];
+        const revealExact = roundState.answered || !state.hardMode;
 
         beer.slices.forEach((slice) => {
           const sweep = (slice.pct / 100) * 360;
@@ -1687,17 +1770,17 @@
 
         function layoutSide(items, anchorRight) {
           const sorted = items.slice().sort((a, b) => a.labelY - b.labelY);
-          const minGap = 44;
+          const minGap = 52;
           for (let i = 1; i < sorted.length; i++) {
             if (sorted[i].labelY - sorted[i - 1].labelY < minGap) {
               sorted[i].labelY = sorted[i - 1].labelY + minGap;
             }
           }
-          const maxBottom = 324;
+          const maxBottom = 322;
           if (sorted.length && sorted[sorted.length - 1].labelY > maxBottom) {
             const overflow = sorted[sorted.length - 1].labelY - maxBottom;
             for (const item of sorted) {
-              item.labelY = Math.max(26, item.labelY - overflow);
+              item.labelY = Math.max(28, item.labelY - overflow);
             }
           }
 
@@ -1717,37 +1800,47 @@
             poly.setAttribute("stroke-width", "2");
             g.appendChild(poly);
 
-            const revealExact = roundState.answered || !state.hardMode;
             const displayLabel = getChartLabelForSlice(item.slice, beer, revealExact);
+            const traitText = getSliceCharacteristicSummary(item.slice, beer, revealExact);
+            const liters = (20 * state.batchScale * (item.slice.pct / 100)).toFixed(1);
 
             const titleText = document.createElementNS(ns, "text");
             titleText.setAttribute("x", String(item.labelX));
-            titleText.setAttribute("y", String(item.labelY - 4));
+            titleText.setAttribute("y", String(item.labelY - 10));
             titleText.setAttribute("text-anchor", anchorRight ? "start" : "end");
             titleText.setAttribute("fill", "currentColor");
-            titleText.setAttribute("font-size", "12.5");
+            titleText.setAttribute("font-size", "12");
             titleText.setAttribute("font-weight", "600");
             titleText.textContent = truncateText(displayLabel, 26);
             g.appendChild(titleText);
 
             const subText = document.createElementNS(ns, "text");
             subText.setAttribute("x", String(item.labelX));
-            subText.setAttribute("y", String(item.labelY + 12));
+            subText.setAttribute("y", String(item.labelY + 4));
             subText.setAttribute("text-anchor", anchorRight ? "start" : "end");
-            subText.setAttribute("fill", "#a89c92");
-            subText.setAttribute("font-size", "11");
-            const liters = (20 * state.batchScale * (item.slice.pct / 100)).toFixed(1);
+            subText.setAttribute("fill", "#d97706");
+            subText.setAttribute("font-size", "10.5");
+            subText.setAttribute("font-weight", "600");
             subText.textContent = state.hardMode && !roundState.answered
-              ? `${item.slice.pct}% · ${liters}L`
-              : `${item.slice.pct}% · ${liters}L · ${item.slice.role}`;
+              ? `${liters} L · ${item.slice.role}`
+              : `${item.slice.pct}% (${liters} L) · ${item.slice.role}`;
             g.appendChild(subText);
 
+            const charText = document.createElementNS(ns, "text");
+            charText.setAttribute("x", String(item.labelX));
+            charText.setAttribute("y", String(item.labelY + 17));
+            charText.setAttribute("text-anchor", anchorRight ? "start" : "end");
+            charText.setAttribute("fill", "#a89c92");
+            charText.setAttribute("font-size", "10");
+            charText.textContent = truncateText(traitText, 29);
+            g.appendChild(charText);
+
             const hitRect = document.createElementNS(ns, "rect");
-            const rectX = anchorRight ? item.labelX - 4 : item.labelX - 188;
-            hitRect.setAttribute("x", String(Math.max(6, rectX)));
-            hitRect.setAttribute("y", String(item.labelY - 18));
-            hitRect.setAttribute("width", "192");
-            hitRect.setAttribute("height", "36");
+            const rectX = anchorRight ? item.labelX - 4 : item.labelX - 196;
+            hitRect.setAttribute("x", String(Math.max(4, rectX)));
+            hitRect.setAttribute("y", String(item.labelY - 22));
+            hitRect.setAttribute("width", "200");
+            hitRect.setAttribute("height", "44");
             hitRect.setAttribute("fill", "transparent");
             g.appendChild(hitRect);
 
@@ -1759,11 +1852,53 @@
         layoutSide(calloutItems.filter((c) => !c.isRight), false);
       }
 
+      function renderChartCharacteristicsStrip(beer) {
+        const barEl = document.getElementById("chartCharacteristicsBar");
+        const stripEl = document.getElementById("chartSliceStrip");
+        if (!barEl || !stripEl || !beer || !Array.isArray(beer.slices)) return;
+
+        const totalLiters = (20 * state.batchScale).toFixed(0);
+        const topSlice = beer.slices.reduce((best, s) => (s.pct > best.pct ? s : best), beer.slices[0]);
+        const hopShare = sliceShareByKeyword(beer, ["hop", "bitter", "aroma"]);
+        const grainShare = sliceShareByKeyword(beer, ["malt", "wheat", "barley", "grain", "oat", "grist"]);
+        const revealExact = roundState.answered || !state.hardMode;
+
+        const pills = [
+          `${beer.slices.length} Components`,
+          `Batch ${totalLiters} L`,
+          revealExact ? `Lead ${topSlice.pct}% · ${topSlice.role}` : `Lead Role: ${topSlice.role}`,
+          revealExact ? `Grain ${grainShare}% · Hops ${hopShare}%` : (hopShare >= 18 ? "Hop-Forward Mix" : "Malt & Culture Mix")
+        ];
+
+        barEl.innerHTML = pills
+          .map((p) => `<span class="chart-meta-pill font-mono-num">${escapeHtml(p)}</span>`)
+          .join("");
+
+        stripEl.innerHTML = "";
+        beer.slices.forEach((slice, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slice-strip-btn";
+          const liters = (20 * state.batchScale * (slice.pct / 100)).toFixed(1);
+          const shortTitle = truncateText(getChartLabelForSlice(slice, beer, revealExact), 18);
+          const badgeSuffix = revealExact ? ` ${slice.pct}%` : ` ${liters}L`;
+          btn.innerHTML = `
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${slice.color};"></span>
+            <span class="font-medium truncate">${escapeHtml(shortTitle)}</span>
+            <span class="font-mono-num" style="color: var(--accent);">${escapeHtml(badgeSuffix.trim())}</span>
+          `;
+          btn.title = `${shortTitle} — ${slice.role}: ${getSliceCharacteristicSummary(slice, beer, revealExact)}`;
+          btn.addEventListener("click", () => triggerSpotlightToast(beer.slices[idx]));
+          stripEl.appendChild(btn);
+        });
+      }
+
       function renderPieChartForCurrentRound() {
         try {
           const svg = document.getElementById("beerPieSvg");
           const beer = getCurrentBeer();
           buildPieIntoSvg(svg, beer, state.mode === "compare");
+          renderChartCharacteristicsStrip(beer);
         } catch (err) {
           console.error("Pie chart render error:", err);
         }
