@@ -1,10 +1,58 @@
-<!DOCTYPE html>
+<!-- Main application content -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-2.5 sm:px-6 py-2.5 sm:py-5 flex flex-col justify-center">
+        <!-- Quiz view -->
+        <section id="quizView" class="space-y-2.5 sm:space-y-4">
+          <div id="quizGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-center">
+            <!-- Interactive SVG sensory wheel + active-slice note strip -->
+            <div id="pieCard" class="lg:col-span-7 bg-stone-900/75 border border-stone-800/90 rounded-3xl p-2.5 sm:p-5 flex flex-col items-center justify-between shadow-sm">
+              <div class="w-full flex items-center justify-between px-1 pb-0.5">
+                <span id="familyTag" class="text-xs sm:text-sm font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+                  Identify Style
+                </span>
+                <span id="originTag" class="text-xs sm:text-sm font-medium text-stone-300">
+                  Tap slice to inspect
+                </span>
+              </div>
+
+              <div class="relative w-full min-h-[290px] sm:min-h-[340px] aspect-[5/4] max-h-[460px] flex items-center justify-center">
+                <svg id="pieSvg" viewBox="0 0 560 420" class="w-full h-full overflow-visible select-none" role="img" aria-label="Interactive beer sensory pie chart">
+                  <g id="leaderLayer"></g>
+                  <g id="sliceLayer"></g>
+                  <g id="calloutLayer"></g>
+                </svg>
+              </div>
+
+              <div id="sliceStrip" class="w-full mt-0.5 px-3.5 py-2.5 rounded-2xl bg-stone-950/80 border border-stone-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span id="sliceDot" class="w-3.5 h-3.5 rounded-full shrink-0 bg-amber-400"></span>
+                  <span id="sliceName" class="text-sm sm:text-base font-bold truncate">Saaz Hop Spice</span>
+                  <span id="sliceTier" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-stone-800 text-amber-300 shrink-0">Prominent</span>
+                </div>
+                <span id="sliceNote" class="text-xs sm:text-sm text-stone-300 hidden sm:inline truncate">Herbal, spicy noble hop aroma with smooth bitterness.</span>
+              </div>
+            </div>
+
+            <!-- Spoiler-free prompt, 2x2 choices, post-guess scorecard, and level browsing -->
+            <div id="answerCard" class="lg:col-span-5 bg-stone-900/75 border border-stone-800/90 rounded-3xl p-3.5 sm:p-5 space-y-3 sm:space-y-4 shadow-sm">
+              <div class="space-y-0.5">
+                <h1 id="qTitle" class="font-display text-base sm:text-lg font-bold leading-snug">
+                  Identify this beer style
+                </h1>
+                <p id="qSub" class="text-xs text-stone-400 leading-tight">
+                  Tap a slice or pick A–D.
+                </p>
+              </div>
+
+              <div id="choicesGrid" class="options-grid"></div>
+
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BeerPie</title>
+  <!-- Load Tailwind CSS for responsive layout and dark/light utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Fraunces display serif and Inter UI sans fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,14 +82,22 @@
       font-family: 'Fraunces', Georgia, serif;
     }
 
+    /* Smooth explosion and hover feedback for interactive sensory pie slices */
     .pie-slice {
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
       cursor: pointer;
       touch-action: manipulation;
     }
 
     .pie-slice:hover {
       filter: brightness(1.08);
+    }
+
+    /* Enforced 2x2 grid for A/B/C/D choices across mobile and desktop */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .drawer-panel {
@@ -66,10 +122,9 @@
 </head>
 <body class="min-h-screen bg-stone-950 text-stone-100 antialiased selection:bg-amber-500/25 overflow-x-hidden">
   <div id="app" class="min-h-screen flex flex-col">
-    <!-- Minimal Icon-First Top Bar -->
+    <!-- Icon-first header with beer mug SVG logo, progress/combo pill, theme toggle, Atlas icon, and drawer button -->
     <header id="topHeader" class="sticky top-0 z-30 border-b border-stone-800/80 bg-stone-950/85 backdrop-blur-md">
       <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-        <!-- Brand Mark + Compact Live HUD Pill -->
         <div class="flex items-center gap-2.5 min-w-0">
           <button
             id="brandBtn"
@@ -78,7 +133,8 @@
             aria-label="New Flight"
             class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-stone-950 flex items-center justify-center shrink-0 active:scale-95 transition-transform shadow-sm"
           >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Beer mug / pint icon with foam head and handle -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
               <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
               <path d="M6 2v2" />
@@ -95,7 +151,6 @@
           </span>
         </div>
 
-        <!-- Streamlined Icon Action Group: Theme Toggle, Atlas, Hamburger Drawer -->
         <div class="flex items-center gap-1.5">
           <button
             id="themeToggleBtn"
@@ -104,18 +159,7 @@
             aria-label="Toggle Dark / Light Theme"
             class="w-9 h-9 rounded-xl border border-stone-800 bg-stone-900/90 hover:border-amber-500/60 text-amber-300 flex items-center justify-center transition-colors"
           >
-            <!-- Sun icon shown in dark mode; swapped to moon in light mode -->
-            <svg id="themeIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2" />
-              <path d="M12 20v2" />
-              <path d="m4.93 4.93 1.41 1.41" />
-              <path d="m17.66 17.66 1.41 1.41" />
-              <path d="M2 12h2" />
-              <path d="M20 12h2" />
-              <path d="m6.34 17.66-1.41 1.41" />
-              <path d="m19.07 4.93-1.41 1.41" />
-            </svg>
+            <svg id="themeIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
           </button>
 
           <button
@@ -125,7 +169,7 @@
             aria-label="Beer Atlas"
             class="w-9 h-9 rounded-xl border border-stone-800 bg-stone-900/90 hover:border-amber-500/60 text-stone-200 flex items-center justify-center transition-colors"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
             </svg>
           </button>
@@ -137,7 +181,7 @@
             aria-label="Menu: Modes, Filters & XP"
             class="w-9 h-9 rounded-xl border border-stone-800 bg-stone-900/90 hover:border-amber-500/60 text-stone-200 flex items-center justify-center transition-colors"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="6" x2="20" y2="6" />
               <line x1="4" y1="12" x2="20" y2="12" />
               <line x1="4" y1="18" x2="20" y2="18" />
@@ -146,13 +190,13 @@
         </div>
       </div>
 
-      <!-- Thin Progress Line -->
+      <!-- Thin top progress indicator -->
       <div class="w-full h-1 bg-stone-900">
         <div id="topProgressBar" class="h-full bg-amber-400 transition-all duration-300" style="width: 12.5%"></div>
       </div>
     </header>
 
-    <!-- Slide-Over Drawer: Modes, Prompt Focus, Style Family, New Flight & XP/Streak/Badges -->
+    <!-- Slide-out menu drawer housing modes, focus, style families, round summary copy, and XP entry -->
     <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-black/65 backdrop-blur-xs hidden"></div>
     <aside
       id="menuDrawer"
@@ -161,9 +205,7 @@
     >
       <div class="space-y-6">
         <div class="flex items-center justify-between border-b border-stone-800 pb-3.5">
-          <div class="flex items-center gap-2">
-            <span class="font-display text-lg font-bold">Menu</span>
-          </div>
+          <span class="font-display text-lg font-bold">Menu</span>
           <div class="flex items-center gap-1.5">
             <button
               id="drawerNewFlightBtn"
@@ -172,7 +214,7 @@
               aria-label="New Flight"
               class="w-8 h-8 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 flex items-center justify-center transition-colors"
             >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                 <path d="M3 3v5h5" />
               </svg>
@@ -188,36 +230,45 @@
           </div>
         </div>
 
-        <!-- Mode Selector -->
         <div class="space-y-2">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Mode</div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Quiz Mode</div>
           <div class="grid grid-cols-2 gap-2" id="drawerModeGrid">
-            <button data-mode="classic" type="button" class="d-mode px-3 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-stone-950">Classic</button>
+            <button data-mode="classic" type="button" class="d-mode px-3 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-stone-950">Classic 8 Qs</button>
             <button data-mode="blitz" type="button" class="d-mode px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">⚡ Blitz 60s</button>
-            <button data-mode="sudden" type="button" class="d-mode px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">💀 Sudden</button>
+            <button data-mode="sudden" type="button" class="d-mode px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">💀 Sudden Death</button>
             <button data-mode="daily" type="button" class="d-mode px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">📅 Daily 10</button>
           </div>
         </div>
 
-        <!-- Prompt Focus Selector -->
         <div class="space-y-2">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Prompt Focus</div>
           <div class="grid grid-cols-2 gap-2" id="drawerFocusGrid">
-            <button data-focus="mixed" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-950">Mixed</button>
-            <button data-focus="style" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">Style</button>
-            <button data-focus="origin" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">Origin</button>
-            <button data-focus="profile" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">Character</button>
+            <button data-focus="mixed" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-100 text-stone-950">Mixed Flight</button>
+            <button data-focus="style" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">Identify Style</button>
+            <button data-focus="origin" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">Origin &amp; Tradition</button>
+            <button data-focus="profile" type="button" class="d-focus px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 text-stone-200 hover:bg-stone-700">Brewing Character</button>
           </div>
         </div>
 
-        <!-- Style Family Filter -->
         <div class="space-y-2">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Style Family</div>
           <div id="drawerFamilyList" class="flex flex-col gap-1.5"></div>
         </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Round Summary</span>
+            <button id="drawerCopyBtn" type="button" class="text-[11px] font-semibold text-amber-400 hover:underline">Copy</button>
+          </div>
+          <textarea
+            id="drawerShareBox"
+            rows="2"
+            readonly
+            class="w-full rounded-xl p-2 text-[11px] font-mono bg-stone-950 border border-stone-800 text-stone-300 focus:outline-none"
+          ></textarea>
+        </div>
       </div>
 
-      <!-- Compact XP / Streak / Badges Trigger inside Drawer -->
       <div class="pt-4 mt-6 border-t border-stone-800 space-y-2.5">
         <button
           id="drawerXpBtn"
@@ -226,7 +277,7 @@
         >
           <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
                 <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
                 <path d="M4 22h16" />
@@ -244,29 +295,29 @@
         </button>
 
         <div class="flex items-center justify-between px-1 text-[11px] text-stone-400">
-          <span id="drawerFlightSummary">8 Styles • All Styles</span>
+          <span id="drawerFlightSummary">12 Styles • All Styles</span>
           <button id="drawerOpenAtlasBtn" type="button" class="font-semibold text-amber-400 hover:underline">Atlas →</button>
         </div>
       </div>
     </aside>
 
-    <!-- Main Content Stage -->
+    <!-- Main application content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-center">
-      <!-- PRIMARY QUIZ STAGE -->
+      <!-- Quiz view -->
       <section id="quizView" class="space-y-4">
         <div id="quizGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
-          <!-- Exploded Sensory Pie Chart + Callout Leaders -->
+          <!-- Interactive SVG sensory wheel + active-slice note strip -->
           <div id="pieCard" class="lg:col-span-7 bg-stone-900/75 border border-stone-800/90 rounded-3xl p-3 sm:p-5 flex flex-col items-center justify-between shadow-sm">
             <div class="w-full flex items-center justify-between px-1 pb-1">
               <span id="familyTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
-                Ales &amp; IPAs
+                Identify Style
               </span>
               <span id="originTag" class="text-xs font-medium text-stone-400">
-                Pacific Coast
+                Tap slice to inspect
               </span>
             </div>
 
-            <div class="relative w-full aspect-[4/3] max-h-[430px] flex items-center justify-center">
+            <div class="relative w-full min-h-[250px] sm:min-h-[300px] aspect-[4/3] max-h-[430px] flex items-center justify-center">
               <svg id="pieSvg" viewBox="0 0 560 400" class="w-full h-full overflow-visible select-none" role="img" aria-label="Interactive beer sensory pie chart">
                 <g id="leaderLayer"></g>
                 <g id="sliceLayer"></g>
@@ -274,61 +325,126 @@
               </svg>
             </div>
 
-            <!-- Compact Note Strip for Selected / Exploded Slice -->
             <div id="sliceStrip" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-stone-950/80 border border-stone-800 flex items-center justify-between gap-3">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span id="sliceDot" class="w-3 h-3 rounded-full shrink-0 bg-amber-400"></span>
-                <span id="sliceName" class="text-xs sm:text-sm font-bold truncate">Pine &amp; Citrus Hops</span>
-                <span id="sliceTier" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-800 text-amber-300 shrink-0">Signature</span>
+                <span id="sliceName" class="text-xs sm:text-sm font-bold truncate">Saaz Hop Spice</span>
+                <span id="sliceTier" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-800 text-amber-300 shrink-0">Prominent</span>
               </div>
-              <span id="sliceNote" class="text-xs text-stone-400 hidden sm:inline truncate">Grapefruit peel, lemon zest, and evergreen resin.</span>
+              <span id="sliceNote" class="text-xs text-stone-400 hidden sm:inline truncate">Herbal, spicy noble hop aroma with smooth bitterness.</span>
             </div>
           </div>
 
-          <!-- Question Prompt + 4 Clean Answer Choices (A–D) -->
+          <!-- Spoiler-free prompt, 2x2 choices, post-guess scorecard, and level browsing -->
           <div id="answerCard" class="lg:col-span-5 bg-stone-900/75 border border-stone-800/90 rounded-3xl p-4 sm:p-5 space-y-4 shadow-sm">
             <div class="space-y-1">
               <h1 id="qTitle" class="font-display text-lg sm:text-xl font-bold leading-snug">
                 Identify this beer style
               </h1>
-              <p id="qSub" class="text-xs sm:text-sm text-stone-400 line-clamp-2">
-                Bright citrus and pine resin hops over a dry pale malt frame with firm bitterness.
+              <p id="qSub" class="text-xs sm:text-sm text-stone-400">
+                Select the matching option from the four choices.
               </p>
             </div>
 
-            <div id="choicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
+            <div id="choicesGrid" class="options-grid"></div>
 
-            <!-- Compact Smooth-Advance Bar After Answering -->
-            <div id="answerBar" class="hidden pt-2 border-t border-stone-800 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span id="answerStatus" class="text-xs sm:text-sm font-bold truncate"></span>
-                <span id="answerXp" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 shrink-0 tabular-nums">+20 XP</span>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
+            <!-- Post-guess detailed scorecard and Next / Previous / Next Level controls -->
+            <div id="answerBar" class="hidden pt-3 border-t border-stone-800 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="answerStatus" class="text-xs sm:text-sm font-bold truncate"></span>
+                  <span id="answerXp" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 shrink-0 tabular-nums">+20 XP</span>
+                  <span id="answerComboBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-800 text-amber-300 shrink-0 tabular-nums">×1</span>
+                </div>
                 <button
                   id="atlasJumpBtn"
                   type="button"
                   title="Inspect in Atlas"
                   aria-label="Inspect in Atlas"
-                  class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center transition-colors"
+                  class="px-2.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
                 >
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
                   </svg>
+                  <span>Atlas</span>
                 </button>
+              </div>
+
+              <div id="scorecardBox" class="rounded-2xl bg-stone-950/90 border border-stone-800 p-3.5 space-y-2.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div id="scStyleName" class="font-display text-sm sm:text-base font-bold text-amber-300 truncate"></div>
+                    <div id="scMetaLine" class="text-[11px] text-stone-400 mt-0.5"></div>
+                  </div>
+                  <span id="scOutcomePill" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0"></span>
+                </div>
+
+                <p id="scTagline" class="text-[11px] text-stone-300 leading-relaxed"></p>
+
+                <div class="grid grid-cols-1 gap-1.5 pt-1 border-t border-stone-800/80 text-[11px]">
+                  <div><span class="font-semibold text-amber-400">Fermentation:</span> <span id="scFermentation" class="text-stone-300"></span></div>
+                  <div><span class="font-semibold text-amber-400">Guidelines:</span> <span id="scGuidelines" class="text-stone-300"></span></div>
+                  <div><span class="font-semibold text-amber-400">Ingredients:</span> <span id="scIngredients" class="text-stone-300"></span></div>
+                  <div><span class="font-semibold text-amber-400">History:</span> <span id="scHistory" class="text-stone-300"></span></div>
+                </div>
+
+                <div id="scSensoryList" class="grid grid-cols-2 gap-1.5 pt-1 border-t border-stone-800/80"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button
+                    id="prevLevelBtn"
+                    type="button"
+                    title="Previous Level"
+                    aria-label="Previous Level"
+                    class="px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 hover:bg-stone-700 disabled:opacity-35 disabled:pointer-events-none text-stone-200 transition-colors"
+                  >
+                    ← Previous
+                  </button>
+                  <button
+                    id="browseNextBtn"
+                    type="button"
+                    title="Next Visited Level"
+                    aria-label="Next Visited Level"
+                    class="px-3 py-2 rounded-xl text-xs font-semibold bg-stone-800 hover:bg-stone-700 disabled:opacity-35 disabled:pointer-events-none text-stone-200 transition-colors"
+                  >
+                    Next →
+                  </button>
+                </div>
+
                 <button
                   id="nextBtn"
                   type="button"
                   class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 transition-colors"
                 >
-                  Next →
+                  Next Level →
                 </button>
               </div>
+            </div>
+
+            <!-- Browse bar for stepping back through earlier levels -->
+            <div id="unansweredNavBar" class="hidden pt-2 border-t border-stone-800 flex items-center justify-between gap-2">
+              <button
+                id="prevLevelIdleBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-800 hover:bg-stone-700 disabled:opacity-35 disabled:pointer-events-none text-stone-200 transition-colors"
+              >
+                ← Previous
+              </button>
+              <span id="levelPositionLabel" class="text-[11px] text-stone-400 tabular-nums"></span>
+              <button
+                id="nextLevelIdleBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-800 hover:bg-stone-700 disabled:opacity-35 disabled:pointer-events-none text-stone-200 transition-colors"
+              >
+                Next →
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Round Summary View (with Share Copy & Replay) -->
+        <!-- Round summary panel -->
         <div id="summaryPanel" class="hidden bg-stone-900/90 border border-stone-800 rounded-3xl p-5 sm:p-7 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -337,13 +453,20 @@
             </div>
             <div class="flex items-center gap-2">
               <button
+                id="sumPrevBtn"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-stone-800 hover:bg-stone-700 text-stone-100 transition-colors"
+              >
+                ← Previous
+              </button>
+              <button
                 id="copyBtn"
                 type="button"
                 title="Copy Summary"
                 aria-label="Copy Summary"
                 class="px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-800 hover:bg-stone-700 text-stone-100 flex items-center gap-1.5 transition-colors"
               >
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
                   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                 </svg>
@@ -354,7 +477,7 @@
                 type="button"
                 class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-stone-950 transition-colors"
               >
-                ↻ Again
+                Next Level →
               </button>
             </div>
           </div>
@@ -370,34 +493,39 @@
         </div>
       </section>
 
-      <!-- DEDICATED ATLAS VIEW -->
+      <!-- Alphabetical A-Z Beer Atlas view (exclusive location for beer + glass SVG illustrations) -->
       <section id="atlasView" class="hidden space-y-4">
-        <div class="bg-stone-900/80 border border-stone-800 rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <button
-              id="backFromAtlasBtn"
-              type="button"
-              aria-label="Back to Quiz"
-              class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 flex items-center justify-center font-bold transition-colors"
-            >
-              ←
-            </button>
-            <h1 class="font-display text-xl font-bold">Beer Atlas</h1>
+        <div class="bg-stone-900/80 border border-stone-800 rounded-3xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button
+                id="backFromAtlasBtn"
+                type="button"
+                aria-label="Back to Quiz"
+                class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 flex items-center justify-center font-bold transition-colors"
+              >
+                ←
+              </button>
+              <h1 class="font-display text-xl font-bold">Beer Atlas (A–Z)</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="atlasSearch"
+                type="search"
+                placeholder="Search style, origin, ingredients, history..."
+                class="px-3 py-1.5 rounded-xl text-xs bg-stone-950 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400"
+              />
+              <div id="atlasFamilyPills" class="flex flex-wrap gap-1.5"></div>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input
-              id="atlasSearch"
-              type="search"
-              placeholder="Filter style or origin..."
-              class="px-3 py-1.5 rounded-xl text-xs bg-stone-950 border border-stone-800 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400"
-            />
-            <div id="atlasFamilyPills" class="flex flex-wrap gap-1.5"></div>
-          </div>
+
+          <div id="atlasAlphaBar" class="flex flex-wrap items-center gap-1 pt-2 border-t border-stone-800/80"></div>
         </div>
+
         <div id="atlasCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- DEDICATED XP, STREAK & BADGES VIEW -->
+      <!-- XP, streak, and badges view -->
       <section id="xpView" class="hidden space-y-4">
         <div class="bg-stone-900/80 border border-stone-800 rounded-3xl p-5 space-y-4">
           <div class="flex items-center justify-between gap-3">
@@ -441,220 +569,288 @@
       </section>
     </main>
 
-    <!-- Non-blocking Toast Stack -->
+    <!-- Toast stack -->
     <div id="toastStack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
   </div>
 
   <script>
-    const FAMILIES = [
-      'All Styles',
-      'Lagers & Pilsners',
-      'Ales & IPAs',
-      'Stouts & Porters',
-      'Wheat & Belgian',
-      'Sours & Farmhouse'
-    ];
+    (function () {
+      const FAMILIES = [
+        'All Styles',
+        'Lagers & Pilsners',
+        'Ales & IPAs',
+        'Stouts & Porters',
+        'Wheat & Belgian',
+        'Sours & Farmhouse'
+      ];
 
-    const RANKS = [
-      { name: 'Apprentice Pourer', minXp: 0 },
-      { name: 'Pub Regular', minXp: 150 },
-      { name: 'Cellar Steward', minXp: 350 },
-      { name: 'Hop Tactician', minXp: 650 },
-      { name: 'Master Cicerone', minXp: 1050 }
-    ];
+      const RANKS = [
+        { name: 'Apprentice Pourer', minXp: 0 },
+        { name: 'Pub Regular', minXp: 150 },
+        { name: 'Cellar Steward', minXp: 350 },
+        { name: 'Hop Tactician', minXp: 650 },
+        { name: 'Master Cicerone', minXp: 1050 }
+      ];
 
-    const BADGES = [
-      { id: 'first_pour', icon: '🍺', title: 'First Pour', check: (s) => s.roundsPlayed >= 1 },
-      { id: 'sharp_palate', icon: '🎯', title: '150 XP', check: (s) => s.xp >= 150 },
-      { id: 'streak_3', icon: '🔥', title: '3d Streak', check: (s) => s.streak >= 3 },
-      { id: 'exporter', icon: '🖼️', title: 'PNG Export', check: (s) => s.exportsCount >= 1 },
-      { id: 'blitz', icon: '⚡', title: 'Blitz', check: (s) => s.modesCompleted.includes('blitz') },
-      { id: 'sudden', icon: '💀', title: 'Sudden', check: (s) => s.modesCompleted.includes('sudden') },
-      { id: 'daily', icon: '📅', title: 'Daily 10', check: (s) => s.modesCompleted.includes('daily') },
-      { id: 'master', icon: '🏆', title: '650 XP', check: (s) => s.xp >= 650 }
-    ];
+      const BADGES = [
+        { id: 'first_pour', icon: '🍺', title: 'First Pour', check: (s) => s.roundsPlayed >= 1 },
+        { id: 'sharp_palate', icon: '🎯', title: '150 XP', check: (s) => s.xp >= 150 },
+        { id: 'streak_3', icon: '🔥', title: '3d Streak', check: (s) => s.streak >= 3 },
+        { id: 'exporter', icon: '🖼️', title: 'PNG Export', check: (s) => s.exportsCount >= 1 },
+        { id: 'blitz', icon: '⚡', title: 'Blitz', check: (s) => s.modesCompleted.includes('blitz') },
+        { id: 'sudden', icon: '💀', title: 'Sudden', check: (s) => s.modesCompleted.includes('sudden') },
+        { id: 'daily', icon: '📅', title: 'Daily 10', check: (s) => s.modesCompleted.includes('daily') },
+        { id: 'master', icon: '🏆', title: '650 XP', check: (s) => s.xp >= 650 }
+      ];
 
-    // Qualitative sensory weights (1..5 relative emphasis tiers; no fabricated micro-percentages)
-    const BEERS = [
-      {
-        id: 'czech-pilsner',
-        name: 'Czech Pilsner',
-        family: 'Lagers & Pilsners',
-        origin: 'Plzeň, Bohemia',
-        color: '#EAB308',
-        tagline: 'Soft decoction malt richness with spicy Saaz noble hops and a snappy finish.',
-        profile: [
-          { label: 'Saaz Hop Spice', tier: 'Prominent', weight: 4, color: '#16A34A', desc: 'Herbal, spicy noble hop aroma with smooth bitterness.' },
-          { label: 'Decoction Malt', tier: 'Core', weight: 4, color: '#F59E0B', desc: 'Golden honey-bread malt depth from decoction mashing.' },
-          { label: 'Cold Lagering', tier: 'Defined', weight: 3, color: '#0284C7', desc: 'Clean cold conditioning and crisp snap.' },
-          { label: 'Creamy Head', tier: 'Accent', weight: 2, color: '#D97706', desc: 'Dense, billowy foam cap.' }
-        ]
-      },
-      {
-        id: 'munich-helles',
-        name: 'Munich Helles',
-        family: 'Lagers & Pilsners',
-        origin: 'Bavaria, Germany',
-        color: '#FACC15',
-        tagline: 'Malt-forward golden Bavarian lager showcasing sweet bready malt and gentle hops.',
-        profile: [
-          { label: 'Bready Malt', tier: 'Signature', weight: 5, color: '#F59E0B', desc: 'Freshly baked bread dough and light floral honey.' },
-          { label: 'Gentle Hops', tier: 'Accent', weight: 2, color: '#22C55E', desc: 'Subtle herbal-floral hop restraint.' },
-          { label: 'Clean Finish', tier: 'Core', weight: 4, color: '#0EA5E9', desc: 'Polished cold-lagered drinkability.' },
-          { label: 'Lively Fizz', tier: 'Defined', weight: 3, color: '#EAB308', desc: 'Bright carbonation over a medium-light body.' }
-        ]
-      },
-      {
-        id: 'german-bock',
-        name: 'Traditional Bock',
-        family: 'Lagers & Pilsners',
-        origin: 'Einbeck / Bavaria',
-        color: '#B45309',
-        tagline: 'Amber-copper lager built on toasted Munich malt, warm caramel, and restrained hops.',
-        profile: [
-          { label: 'Toasted Munich', tier: 'Signature', weight: 5, color: '#B45309', desc: 'Warm toasted crust and hazelnut malt.' },
-          { label: 'Caramel Malt', tier: 'Core', weight: 4, color: '#D97706', desc: 'Soft toffee richness balanced by malt structure.' },
-          { label: 'Lager Smoothness', tier: 'Defined', weight: 3, color: '#38BDF8', desc: 'Cold fermentation keeps rich malt tidy.' },
-          { label: 'Light Hop Grip', tier: 'Accent', weight: 2, color: '#15803D', desc: 'Mild noble hop balance.' }
-        ]
-      },
-      {
-        id: 'west-coast-ipa',
-        name: 'West Coast IPA',
-        family: 'Ales & IPAs',
-        origin: 'Pacific Coast, USA',
-        color: '#EA580C',
-        tagline: 'Bright citrus and pine resin hops over a dry pale malt frame with firm bitterness.',
-        profile: [
-          { label: 'Pine & Citrus', tier: 'Signature', weight: 5, color: '#16A34A', desc: 'Grapefruit peel, lemon zest, and evergreen resin.' },
-          { label: 'Firm Bitterness', tier: 'Core', weight: 4, color: '#EA580C', desc: 'Resinous bitterness with a dry finish.' },
-          { label: 'Dry Pale Malt', tier: 'Defined', weight: 3, color: '#FBBF24', desc: 'Crisp cracker malt without heavy sweetness.' },
-          { label: 'Clean Ale Yeast', tier: 'Accent', weight: 2, color: '#6366F1', desc: 'Low ester profile highlights hop oils.' }
-        ]
-      },
-      {
-        id: 'hazy-neipa',
-        name: 'Hazy IPA',
-        family: 'Ales & IPAs',
-        origin: 'New England, USA',
-        color: '#F59E0B',
-        tagline: 'Juicy tropical fruit hops, soft oat-and-wheat mouthfeel, and low perceived harshness.',
-        profile: [
-          { label: 'Tropical Hops', tier: 'Signature', weight: 5, color: '#F97316', desc: 'Mango, papaya, and candied citrus aroma.' },
-          { label: 'Oat & Wheat Silk', tier: 'Core', weight: 4, color: '#FDE047', desc: 'Flaked grains create a plush, cloudy texture.' },
-          { label: 'Fruity Esters', tier: 'Defined', weight: 3, color: '#EC4899', desc: 'Soft orchard and tropical yeast fruit.' },
-          { label: 'Soft Bitterness', tier: 'Accent', weight: 2, color: '#22C55E', desc: 'Low astringency and smooth finish.' }
-        ]
-      },
-      {
-        id: 'english-bitter',
-        name: 'English Bitter',
-        family: 'Ales & IPAs',
-        origin: 'England, UK',
-        color: '#D97706',
-        tagline: 'Sessionable amber-copper ale pairing earthy British hops with biscuit malt.',
-        profile: [
-          { label: 'Biscuit Malt', tier: 'Core', weight: 4, color: '#D97706', desc: 'Toasted biscuit and light caramel warmth.' },
-          { label: 'Earthy Hops', tier: 'Defined', weight: 3, color: '#4D7C0F', desc: 'Woody, spicy, and floral UK hop notes.' },
-          { label: 'Gentle Esters', tier: 'Defined', weight: 3, color: '#F59E0B', desc: 'Subtle orchard fruit from ale yeast.' },
-          { label: 'Session Balance', tier: 'Core', weight: 4, color: '#0284C7', desc: 'Easy-drinking finish built for pubs.' }
-        ]
-      },
-      {
-        id: 'irish-stout',
-        name: 'Irish Dry Stout',
-        family: 'Stouts & Porters',
-        origin: 'Dublin, Ireland',
-        color: '#292524',
-        tagline: 'Roast-barley espresso and dark cocoa notes with a remarkably dry finish.',
-        profile: [
-          { label: 'Roasted Barley', tier: 'Signature', weight: 5, color: '#57534E', desc: 'Espresso and dry cocoa character.' },
-          { label: 'Dry Finish', tier: 'Core', weight: 4, color: '#A8A29E', desc: 'Clean attenuation keeps the finish crisp.' },
-          { label: 'Creamy Texture', tier: 'Defined', weight: 3, color: '#E7E5E4', desc: 'Smooth body and dense foam.' },
-          { label: 'Mild Hops', tier: 'Accent', weight: 2, color: '#16A34A', desc: 'Restrained hop bitterness.' }
-        ]
-      },
-      {
-        id: 'baltic-porter',
-        name: 'Baltic Porter',
-        family: 'Stouts & Porters',
-        origin: 'Baltic Region',
-        color: '#1C1917',
-        tagline: 'Dark-fruit, toffee, and dark chocolate lager with cold-fermented polish.',
-        profile: [
-          { label: 'Dark Fruit & Toffee', tier: 'Core', weight: 4, color: '#92400E', desc: 'Plum, raisin, and brown sugar depth.' },
-          { label: 'Dark Cocoa', tier: 'Core', weight: 4, color: '#52525B', desc: 'Smooth chocolate and gentle roast.' },
-          { label: 'Cold Lagering', tier: 'Defined', weight: 3, color: '#0EA5E9', desc: 'Cool conditioning smooths rich malt.' },
-          { label: 'Warm Body', tier: 'Defined', weight: 3, color: '#B45309', desc: 'Full, enveloping mouthfeel.' }
-        ]
-      },
-      {
-        id: 'hefeweizen',
-        name: 'Hefeweizen',
-        family: 'Wheat & Belgian',
-        origin: 'Bavaria, Germany',
-        color: '#FBBF24',
-        tagline: 'Unfiltered wheat ale famous for banana and clove yeast character and lively fizz.',
-        profile: [
-          { label: 'Banana & Clove', tier: 'Signature', weight: 5, color: '#FACC15', desc: 'Classic weizen yeast esters and spice.' },
-          { label: 'Wheat Bread', tier: 'Core', weight: 4, color: '#F59E0B', desc: 'Soft wheat and pale malt backbone.' },
-          { label: 'Lively Fizz', tier: 'Defined', weight: 3, color: '#38BDF8', desc: 'Brisk carbonation lifts aroma.' },
-          { label: 'Low Bitterness', tier: 'Accent', weight: 2, color: '#4ADE80', desc: 'Minimal hop presence.' }
-        ]
-      },
-      {
-        id: 'belgian-dubbel',
-        name: 'Belgian Dubbel',
-        family: 'Wheat & Belgian',
-        origin: 'Belgium',
-        color: '#9A3412',
-        tagline: 'Mahogany abbey ale layered with fig, raisin, candi sugar, and spicy yeast.',
-        profile: [
-          { label: 'Fig & Raisin', tier: 'Core', weight: 4, color: '#9A3412', desc: 'Rich dark fruit and yeast esters.' },
-          { label: 'Candi Sugar', tier: 'Core', weight: 4, color: '#D97706', desc: 'Caramelized sugar warmth and dryness.' },
-          { label: 'Abbey Spice', tier: 'Defined', weight: 3, color: '#EA580C', desc: 'Gentle peppery spice and fruit.' },
-          { label: 'Soft Hops', tier: 'Accent', weight: 2, color: '#65A30D', desc: 'Light hop balance.' }
-        ]
-      },
-      {
-        id: 'saison',
-        name: 'Saison',
-        family: 'Sours & Farmhouse',
-        origin: 'Wallonia, Belgium',
-        color: '#FDE047',
-        tagline: 'Dry, peppery, citrus-accented farmhouse ale with lively carbonation.',
-        profile: [
-          { label: 'Peppery Yeast', tier: 'Core', weight: 4, color: '#CA8A04', desc: 'Spicy farmhouse yeast and fruit.' },
-          { label: 'Bone-Dry Finish', tier: 'Core', weight: 4, color: '#84CC16', desc: 'High attenuation leaves a dry finish.' },
-          { label: 'Citrus & Herb', tier: 'Defined', weight: 3, color: '#22C55E', desc: 'Lemon zest and herbal lift.' },
-          { label: 'Sparkling Fizz', tier: 'Defined', weight: 3, color: '#38BDF8', desc: 'Brisk, refreshing carbonation.' }
-        ]
-      },
-      {
-        id: 'flanders-red',
-        name: 'Flanders Red',
-        family: 'Sours & Farmhouse',
-        origin: 'West Flanders, Belgium',
-        color: '#881337',
-        tagline: 'Ruby-garnet sour ale featuring cherry acidity, oak warmth, and caramel malt.',
-        profile: [
-          { label: 'Tart Cherry', tier: 'Signature', weight: 5, color: '#E11D48', desc: 'Bright sour cherry and berry acidity.' },
-          { label: 'Oak Foeder', tier: 'Core', weight: 4, color: '#92400E', desc: 'Seasoned oak aging adds depth.' },
-          { label: 'Caramel Malt', tier: 'Defined', weight: 3, color: '#B45309', desc: 'Amber malt anchors the tartness.' },
-          { label: 'Vinous Finish', tier: 'Defined', weight: 3, color: '#BE123C', desc: 'Wine-like tart-sweet balance.' }
-        ]
-      }
-    ];
+      // Documented beer styles with qualitative sensory tiers (1..5) and factual brewing guidelines.
+      const BEERS = [
+        {
+          id: 'czech-pilsner',
+          name: 'Czech Pilsner',
+          family: 'Lagers & Pilsners',
+          origin: 'Plzeň, Bohemia',
+          glassType: 'footed-pilsner',
+          glassLabel: 'Footed Pilsner Glass',
+          fermentation: 'Bottom-fermenting cold lager (decoction mash)',
+          guidelines: 'Typical BJCP Czech Pale / Premium Pale Lager: ~3.8–5.5% ABV, ~20–45 IBU, ~3–6 SRM',
+          ingredients: 'Moravian pale malt, Saaz noble hops, soft water',
+          history: 'Originated in 1842 at Bürgerliches Brauhaus (Pilsner Urquell) in Plzeň using Josef Groll’s bottom-fermenting yeast, soft water, and decoction mashing.',
+          color: '#EAB308',
+          tagline: 'Soft decoction malt richness with spicy Saaz noble hops and a snappy finish.',
+          profile: [
+            { label: 'Saaz Hop Spice', tier: 'Prominent', weight: 4, color: '#16A34A', desc: 'Herbal, spicy noble hop aroma with smooth bitterness.' },
+            { label: 'Decoction Malt', tier: 'Core', weight: 4, color: '#F59E0B', desc: 'Golden honey-bread malt depth from decoction mashing.' },
+            { label: 'Cold Lagering', tier: 'Defined', weight: 3, color: '#0284C7', desc: 'Clean cold conditioning and crisp snap.' },
+            { label: 'Creamy Head', tier: 'Accent', weight: 2, color: '#D97706', desc: 'Dense, billowy foam cap.' }
+          ]
+        },
+        {
+          id: 'munich-helles',
+          name: 'Munich Helles',
+          family: 'Lagers & Pilsners',
+          origin: 'Bavaria, Germany',
+          glassType: 'stein-mug',
+          glassLabel: 'Bavarian Stein / Mug',
+          fermentation: 'Bottom-fermenting cold lager',
+          guidelines: 'Typical BJCP Munich Helles: ~4.7–5.4% ABV, ~16–22 IBU, ~3–5 SRM',
+          ingredients: 'German Pilsner malt, noble hops (Hallertau/Tettnang)',
+          history: 'Introduced in Munich in 1894 (notably at Spaten) to offer a malt-forward golden lager alongside pale Pilsners.',
+          color: '#FACC15',
+          tagline: 'Malt-forward golden Bavarian lager showcasing sweet bready malt and gentle hops.',
+          profile: [
+            { label: 'Bready Malt', tier: 'Signature', weight: 5, color: '#F59E0B', desc: 'Freshly baked bread dough and light floral honey.' },
+            { label: 'Gentle Hops', tier: 'Accent', weight: 2, color: '#22C55E', desc: 'Subtle herbal-floral hop restraint.' },
+            { label: 'Clean Finish', tier: 'Core', weight: 4, color: '#0EA5E9', desc: 'Polished cold-lagered drinkability.' },
+            { label: 'Lively Fizz', tier: 'Defined', weight: 3, color: '#EAB308', desc: 'Bright carbonation over a medium-light body.' }
+          ]
+        },
+        {
+          id: 'german-bock',
+          name: 'Traditional Bock',
+          family: 'Lagers & Pilsners',
+          origin: 'Einbeck / Bavaria, Germany',
+          glassType: 'stein-mug',
+          glassLabel: 'Stein / Goblet Glass',
+          fermentation: 'Bottom-fermenting cold lager',
+          guidelines: 'Typical BJCP Bock: ~6.3–7.2% ABV, ~20–27 IBU, ~14–22 SRM',
+          ingredients: 'Munich & Pilsner malts, German noble hops',
+          history: 'Traces back to strong beer brewed in the Hanseatic town of Einbeck and adopted into Munich brewing traditions.',
+          color: '#B45309',
+          tagline: 'Amber-copper lager built on toasted Munich malt, warm caramel, and restrained hops.',
+          profile: [
+            { label: 'Toasted Munich', tier: 'Signature', weight: 5, color: '#B45309', desc: 'Warm toasted crust and hazelnut malt.' },
+            { label: 'Caramel Malt', tier: 'Core', weight: 4, color: '#D97706', desc: 'Soft toffee richness balanced by malt structure.' },
+            { label: 'Lager Smoothness', tier: 'Defined', weight: 3, color: '#38BDF8', desc: 'Cold fermentation keeps rich malt tidy.' },
+            { label: 'Light Hop Grip', tier: 'Accent', weight: 2, color: '#15803D', desc: 'Mild noble hop balance.' }
+          ]
+        },
+        {
+          id: 'west-coast-ipa',
+          name: 'West Coast IPA',
+          family: 'Ales & IPAs',
+          origin: 'Pacific Coast, USA',
+          glassType: 'tulip-ipa',
+          glassLabel: 'Tulip / IPA Glass',
+          fermentation: 'Top-fermenting ale',
+          guidelines: 'Typical American / West Coast IPA: ~5.5–7.5% ABV, ~40–70+ IBU, ~6–14 SRM',
+          ingredients: 'Pale two-row malt, light crystal/caramel touches, American resinous/citrus hops',
+          history: 'Evolved in California and the Pacific Northwest during the American craft era using Cascade, Centennial, Chinook, and Columbus hops for pine and citrus character.',
+          color: '#EA580C',
+          tagline: 'Bright citrus and pine resin hops over a dry pale malt frame with firm bitterness.',
+          profile: [
+            { label: 'Pine & Citrus', tier: 'Signature', weight: 5, color: '#16A34A', desc: 'Grapefruit peel, lemon zest, and evergreen resin.' },
+            { label: 'Firm Bitterness', tier: 'Core', weight: 4, color: '#EA580C', desc: 'Resinous bitterness with a dry finish.' },
+            { label: 'Dry Pale Malt', tier: 'Defined', weight: 3, color: '#FBBF24', desc: 'Crisp cracker malt without heavy sweetness.' },
+            { label: 'Clean Ale Yeast', tier: 'Accent', weight: 2, color: '#6366F1', desc: 'Low ester profile highlights hop oils.' }
+          ]
+        },
+        {
+          id: 'hazy-neipa',
+          name: 'Hazy IPA',
+          family: 'Ales & IPAs',
+          origin: 'New England, USA',
+          glassType: 'tulip-ipa',
+          glassLabel: 'Tulip / IPA Glass',
+          fermentation: 'Top-fermenting ale',
+          guidelines: 'Typical BJCP Hazy IPA: ~6.0–9.0% ABV, ~25–60 IBU, ~3–7 SRM',
+          ingredients: 'Pale malt, flaked oats and/or wheat, late/dry-hopped fruity hops',
+          history: 'Developed in New England (notably Vermont and Massachusetts) emphasizing late and dry hop additions, oat/wheat adjuncts, and persistent haze.',
+          color: '#F59E0B',
+          tagline: 'Juicy tropical fruit hops, soft oat-and-wheat mouthfeel, and low perceived harshness.',
+          profile: [
+            { label: 'Tropical Hops', tier: 'Signature', weight: 5, color: '#F97316', desc: 'Mango, papaya, and candied citrus aroma.' },
+            { label: 'Oat & Wheat Silk', tier: 'Core', weight: 4, color: '#FDE047', desc: 'Flaked grains create a plush, cloudy texture.' },
+            { label: 'Fruity Esters', tier: 'Defined', weight: 3, color: '#EC4899', desc: 'Soft orchard and tropical yeast fruit.' },
+            { label: 'Soft Bitterness', tier: 'Accent', weight: 2, color: '#22C55E', desc: 'Low astringency and smooth finish.' }
+          ]
+        },
+        {
+          id: 'english-bitter',
+          name: 'English Bitter',
+          family: 'Ales & IPAs',
+          origin: 'England, UK',
+          glassType: 'nonic-pint',
+          glassLabel: 'Nonic Pint Glass',
+          fermentation: 'Top-fermenting British ale (often cask-conditioned)',
+          guidelines: 'Typical BJCP Ordinary / Best / Strong Bitter: ~3.2–6.2% ABV, ~25–50 IBU, ~8–16 SRM',
+          ingredients: 'Pale ale malt, crystal/invert sugar, East Kent Goldings / Fuggle hops',
+          history: 'Emergence in British cask ale pubs as lighter, hop-accented draught ale compared to heavier stock ales.',
+          color: '#D97706',
+          tagline: 'Sessionable amber-copper ale pairing earthy British hops with biscuit malt.',
+          profile: [
+            { label: 'Biscuit Malt', tier: 'Core', weight: 4, color: '#D97706', desc: 'Toasted biscuit and light caramel warmth.' },
+            { label: 'Earthy Hops', tier: 'Defined', weight: 3, color: '#4D7C0F', desc: 'Woody, spicy, and floral UK hop notes.' },
+            { label: 'Gentle Esters', tier: 'Defined', weight: 3, color: '#F59E0B', desc: 'Subtle orchard fruit from ale yeast.' },
+            { label: 'Session Balance', tier: 'Core', weight: 4, color: '#0284C7', desc: 'Easy-drinking finish built for pubs.' }
+          ]
+        },
+        {
+          id: 'irish-stout',
+          name: 'Irish Dry Stout',
+          family: 'Stouts & Porters',
+          origin: 'Dublin, Ireland',
+          glassType: 'nonic-pint',
+          glassLabel: 'Pint Glass',
+          fermentation: 'Top-fermenting ale',
+          guidelines: 'Typical BJCP Irish Stout: ~4.0–4.5% ABV, ~25–45 IBU, ~25–40 SRM',
+          ingredients: 'Pale malt, unmalted roasted barley, flaked barley, hops',
+          history: 'Rooted in 18th- and 19th-century London porter traditions adapted in Dublin, using roasted barley for dry roast notes.',
+          color: '#292524',
+          tagline: 'Roast-barley espresso and dark cocoa notes with a remarkably dry finish.',
+          profile: [
+            { label: 'Roasted Barley', tier: 'Signature', weight: 5, color: '#57534E', desc: 'Espresso and dry cocoa character.' },
+            { label: 'Dry Finish', tier: 'Core', weight: 4, color: '#A8A29E', desc: 'Clean attenuation keeps the finish crisp.' },
+            { label: 'Creamy Texture', tier: 'Defined', weight: 3, color: '#E7E5E4', desc: 'Smooth body and dense foam.' },
+            { label: 'Mild Hops', tier: 'Accent', weight: 2, color: '#16A34A', desc: 'Restrained hop bitterness.' }
+          ]
+        },
+        {
+          id: 'baltic-porter',
+          name: 'Baltic Porter',
+          family: 'Stouts & Porters',
+          origin: 'Baltic Region',
+          glassType: 'goblet',
+          glassLabel: 'Goblet Glass',
+          fermentation: 'Bottom-fermenting cold lager',
+          guidelines: 'Typical BJCP Baltic Porter: ~6.5–9.5% ABV, ~20–40 IBU, ~17–30+ SRM',
+          ingredients: 'Pale, Munich, crystal, and dark/roasted malts, lager yeast',
+          history: 'Evolved around the Baltic Sea from British porters exported in the 18th and 19th centuries, adapted to cool lager fermentation and cold conditioning.',
+          color: '#1C1917',
+          tagline: 'Dark-fruit, toffee, and dark chocolate lager with cold-fermented polish.',
+          profile: [
+            { label: 'Dark Fruit & Toffee', tier: 'Core', weight: 4, color: '#92400E', desc: 'Plum, raisin, and brown sugar depth.' },
+            { label: 'Dark Cocoa', tier: 'Core', weight: 4, color: '#52525B', desc: 'Smooth chocolate and gentle roast.' },
+            { label: 'Cold Lagering', tier: 'Defined', weight: 3, color: '#0EA5E9', desc: 'Cool conditioning smooths rich malt.' },
+            { label: 'Warm Body', tier: 'Defined', weight: 3, color: '#B45309', desc: 'Full, enveloping mouthfeel.' }
+          ]
+        },
+        {
+          id: 'hefeweizen',
+          name: 'Hefeweizen',
+          family: 'Wheat & Belgian',
+          origin: 'Bavaria, Germany',
+          glassType: 'weizen',
+          glassLabel: 'Tall Weizen Glass',
+          fermentation: 'Top-fermenting wheat ale',
+          guidelines: 'Typical BJCP Weissbier: ~4.3–5.6% ABV, ~8–15 IBU, ~2–8 SRM',
+          ingredients: 'At least 50% malted wheat, Pilsner/Munich barley malt, weizen yeast, noble hops',
+          history: 'Traditional southern German wheat beer (Weissbier) whose banana (isoamyl acetate) and clove (4-vinyl guaiacol) aromatics come from weizen yeast strains.',
+          color: '#FBBF24',
+          tagline: 'Unfiltered wheat ale famous for banana and clove yeast character and lively fizz.',
+          profile: [
+            { label: 'Banana & Clove', tier: 'Signature', weight: 5, color: '#FACC15', desc: 'Classic weizen yeast esters and spice.' },
+            { label: 'Wheat Bread', tier: 'Core', weight: 4, color: '#F59E0B', desc: 'Soft wheat and pale malt backbone.' },
+            { label: 'Lively Fizz', tier: 'Defined', weight: 3, color: '#38BDF8', desc: 'Brisk carbonation lifts aroma.' },
+            { label: 'Low Bitterness', tier: 'Accent', weight: 2, color: '#4ADE80', desc: 'Minimal hop presence.' }
+          ]
+        },
+        {
+          id: 'belgian-dubbel',
+          name: 'Belgian Dubbel',
+          family: 'Wheat & Belgian',
+          origin: 'Belgium',
+          glassType: 'goblet',
+          glassLabel: 'Abbey Goblet Glass',
+          fermentation: 'Top-fermenting abbey/Trappist ale',
+          guidelines: 'Typical BJCP Belgian Dubbel: ~6.0–7.6% ABV, ~15–25 IBU, ~10–17 SRM',
+          ingredients: 'Pilsner/pale malts, dark Belgian candi sugar, abbey yeast, hops',
+          history: 'Developed in Belgian monastic brewing (notably Westmalle in the 19th century and 1926 reformulation), combining dark candi sugar and fruit-and-spice yeast esters.',
+          color: '#9A3412',
+          tagline: 'Mahogany abbey ale layered with fig, raisin, candi sugar, and spicy yeast.',
+          profile: [
+            { label: 'Fig & Raisin', tier: 'Core', weight: 4, color: '#9A3412', desc: 'Rich dark fruit and yeast esters.' },
+            { label: 'Candi Sugar', tier: 'Core', weight: 4, color: '#D97706', desc: 'Caramelized sugar warmth and dryness.' },
+            { label: 'Abbey Spice', tier: 'Defined', weight: 3, color: '#EA580C', desc: 'Gentle peppery spice and fruit.' },
+            { label: 'Soft Hops', tier: 'Accent', weight: 2, color: '#65A30D', desc: 'Light hop balance.' }
+          ]
+        },
+        {
+          id: 'saison',
+          name: 'Saison',
+          family: 'Sours & Farmhouse',
+          origin: 'Wallonia, Belgium',
+          glassType: 'flute-tulip',
+          glassLabel: 'Tulip / Flute Glass',
+          fermentation: 'Warm top-fermenting farmhouse ale',
+          guidelines: 'Typical BJCP Saison: ~5.0–7.0% ABV, ~20–35 IBU, ~5–14 SRM',
+          ingredients: 'Pilsner malt, wheat/spelt or other grains, Continental hops, farmhouse yeast',
+          history: 'Historically brewed in French-speaking Wallonia on farms for seasonal agricultural workers, fermenting cleanly and dryly at warm temperatures.',
+          color: '#FDE047',
+          tagline: 'Dry, peppery, citrus-accented farmhouse ale with lively carbonation.',
+          profile: [
+            { label: 'Peppery Yeast', tier: 'Core', weight: 4, color: '#CA8A04', desc: 'Spicy farmhouse yeast and fruit.' },
+            { label: 'Bone-Dry Finish', tier: 'Core', weight: 4, color: '#84CC16', desc: 'High attenuation leaves a dry finish.' },
+            { label: 'Citrus & Herb', tier: 'Defined', weight: 3, color: '#22C55E', desc: 'Lemon zest and herbal lift.' },
+            { label: 'Sparkling Fizz', tier: 'Defined', weight: 3, color: '#38BDF8', desc: 'Brisk, refreshing carbonation.' }
+          ]
+        },
+        {
+          id: 'flanders-red',
+          name: 'Flanders Red',
+          family: 'Sours & Farmhouse',
+          origin: 'West Flanders, Belgium',
+          glassType: 'goblet',
+          glassLabel: 'Tulip / Goblet Glass',
+          fermentation: 'Mixed fermentation with oak foeder aging',
+          guidelines: 'Typical BJCP Flanders Red Ale: ~4.6–6.5% ABV, ~10–25 IBU, ~10–17 SRM',
+          ingredients: 'Pale/Munich/red malts, maize/corn, aged hops, Saccharomyces, Lactobacillus & Brettanomyces',
+          history: 'Traditional West Flanders sour ale matured in large oak casks (foeders) where lactic acid bacteria and wild yeast develop cherry-like acidity and vinous complexity.',
+          color: '#881337',
+          tagline: 'Ruby-garnet sour ale featuring cherry acidity, oak warmth, and caramel malt.',
+          profile: [
+            { label: 'Tart Cherry', tier: 'Signature', weight: 5, color: '#E11D48', desc: 'Bright sour cherry and berry acidity.' },
+            { label: 'Oak Foeder', tier: 'Core', weight: 4, color: '#92400E', desc: 'Seasoned oak aging adds depth.' },
+            { label: 'Caramel Malt', tier: 'Defined', weight: 3, color: '#B45309', desc: 'Amber malt anchors the tartness.' },
+            { label: 'Vinous Finish', tier: 'Defined', weight: 3, color: '#BE123C', desc: 'Wine-like tart-sweet balance.' }
+          ]
+        }
+      ];
 
-    const STORE_KEY = 'beerpie_icon_v1';
+      const STORE_KEY = 'beerpie_v5_state';
+      const todayKey = () => new Date().toISOString().slice(0, 10);
 
-    const todayKey = () => {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    };
-
-    const loadState = () => {
-      const base = {
+      const defaultState = () => ({
         dark: true,
         xp: 0,
         streak: 0,
@@ -664,742 +860,1119 @@
         exportsCount: 0,
         modesCompleted: [],
         unlockedBadges: []
-      };
-      try {
-        return { ...base, ...JSON.parse(localStorage.getItem(STORE_KEY) || '{}') };
-      } catch {
-        return base;
-      }
-    };
-
-    let state = loadState();
-    const saveState = () => {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(state));
-      } catch {}
-    };
-
-    const rt = {
-      mode: 'classic',
-      focus: 'mixed',
-      family: 'All Styles',
-      atlasFamily: 'All Styles',
-      atlasQuery: '',
-      questions: [],
-      idx: 0,
-      score: 0,
-      combo: 0,
-      bestCombo: 0,
-      roundXp: 0,
-      answered: false,
-      exploded: 0,
-      history: [],
-      finished: false,
-      blitzLeft: 60,
-      blitzTimer: null,
-      confirmReset: false
-    };
-
-    const toast = (msg) => {
-      const stack = document.getElementById('toastStack');
-      const el = document.createElement('div');
-      el.className = 'toast-enter px-3.5 py-2.5 rounded-xl bg-stone-800 border border-amber-500/40 text-xs font-semibold text-amber-100 shadow-lg';
-      el.textContent = msg;
-      stack.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 180);
-      }, 2100);
-    };
-
-    const sunSvg = `<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />`;
-    const moonSvg = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />`;
-
-    const applyTheme = () => {
-      const isDark = Boolean(state.dark);
-      document.documentElement.classList.toggle('dark', isDark);
-      document.body.className = isDark
-        ? 'min-h-screen bg-stone-950 text-stone-100 antialiased selection:bg-amber-500/25 overflow-x-hidden'
-        : 'min-h-screen bg-stone-100 text-stone-900 antialiased selection:bg-amber-500/25 overflow-x-hidden';
-
-      const header = document.getElementById('topHeader');
-      header.className = isDark
-        ? 'sticky top-0 z-30 border-b border-stone-800/80 bg-stone-950/85 backdrop-blur-md'
-        : 'sticky top-0 z-30 border-b border-stone-200 bg-white/85 backdrop-blur-md';
-
-      document.getElementById('themeIcon').innerHTML = isDark ? sunSvg : moonSvg;
-
-      ['pieCard', 'answerCard', 'summaryPanel'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const hidden = el.classList.contains('hidden');
-        el.className = `${id === 'lg:col-span-7' ? 'lg:col-span-7 ' : id === 'lg:col-span-5' ? 'lg:col-span-5 ' : ''}${
-          isDark
-            ? 'bg-stone-900/75 border border-stone-800/90 rounded-3xl p-3 sm:p-5 flex flex-col items-center justify-between shadow-sm'
-            : 'bg-white border border-stone-200 rounded-3xl p-3 sm:p-5 flex flex-col items-center justify-between shadow-sm'
-        }${hidden ? ' hidden' : ''}`;
       });
 
-      const strip = document.getElementById('sliceStrip');
-      strip.className = isDark
-        ? 'w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-stone-950/80 border border-stone-800 flex items-center justify-between gap-3'
-        : 'w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-stone-100 border border-stone-200 flex items-center justify-between gap-3';
-
-      if (rt.questions[rt.idx]) renderPie(rt.questions[rt.idx].beer);
-    };
-
-    const touchStreak = () => {
-      const t = todayKey();
-      if (state.lastDate === t) return;
-      if (!state.lastDate) {
-        state.streak = 1;
-      } else {
-        const diff = Math.round((new Date(t + 'T00:00:00') - new Date(state.lastDate + 'T00:00:00')) / 86400000);
-        state.streak = diff === 1 ? state.streak + 1 : 1;
-      }
-      state.lastDate = t;
-    };
-
-    const currentRank = () => {
-      let cur = RANKS[0];
-      RANKS.forEach((r) => {
-        if (state.xp >= r.minXp) cur = r;
-      });
-      return cur;
-    };
-
-    const checkBadges = () => {
-      let changed = false;
-      BADGES.forEach((b) => {
-        if (!state.unlockedBadges.includes(b.id) && b.check(state)) {
-          state.unlockedBadges.push(b.id);
-          changed = true;
-          toast(`${b.icon} ${b.title}`);
+      const loadState = () => {
+        try {
+          return { ...defaultState(), ...(JSON.parse(localStorage.getItem(STORE_KEY)) || {}) };
+        } catch {
+          return defaultState();
         }
-      });
-      if (changed) saveState();
-    };
-
-    const syncHud = () => {
-      const poolLen = rt.family === 'All Styles' ? BEERS.length : BEERS.filter((b) => b.family === rt.family).length;
-      document.getElementById('drawerRankLabel').textContent = currentRank().name;
-      document.getElementById('drawerXpMeta').textContent = `${state.xp} XP • 🔥 ${state.streak}d • ${state.unlockedBadges.length}/${BADGES.length} Badges`;
-      document.getElementById('drawerFlightSummary').textContent = `${poolLen} Styles • ${rt.family}`;
-
-      if (rt.finished) return;
-      const total = rt.mode === 'blitz' ? '∞' : rt.questions.length;
-      const rightTag = rt.mode === 'blitz' ? `⏱${rt.blitzLeft}s` : `×${Math.max(1, rt.combo + 1)}`;
-      document.getElementById('hudPill').textContent = `${rt.idx + 1}/${total} • ${rightTag}`;
-      const pct = rt.mode === 'blitz'
-        ? Math.max(5, Math.round(((60 - rt.blitzLeft) / 60) * 100))
-        : Math.round(((rt.idx + 1) / Math.max(1, rt.questions.length)) * 100);
-      document.getElementById('topProgressBar').style.width = `${pct}%`;
-    };
-
-    const setDrawerOpen = (open) => {
-      document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
-      document.getElementById('menuDrawer').classList.toggle('translate-x-full', !open);
-      if (open) syncHud();
-    };
-
-    const showSection = (name) => {
-      setDrawerOpen(false);
-      document.getElementById('quizView').classList.toggle('hidden', name !== 'quiz');
-      document.getElementById('atlasView').classList.toggle('hidden', name !== 'atlas');
-      document.getElementById('xpView').classList.toggle('hidden', name !== 'xp');
-      if (name === 'atlas') renderAtlas();
-      if (name === 'xp') renderXp();
-    };
-
-    const seededRand = (seed) => {
-      let h = 2166136261 >>> 0;
-      for (let i = 0; i < seed.length; i++) {
-        h ^= seed.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return () => {
-        h += 0x6D2B79F5;
-        let t = Math.imul(h ^ (h >>> 15), 1 | h);
-        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
-    };
 
-    const shuffle = (arr, rnd = Math.random) => {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(rnd() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    };
-
-    const makeQuestion = (beer, rnd, qIndex) => {
-      const focus = rt.focus === 'mixed' ? ['style', 'origin', 'profile'][qIndex % 3] : rt.focus;
-      const distractors = shuffle(BEERS.filter((b) => b.id !== beer.id), rnd).slice(0, 3);
-
-      if (focus === 'origin') {
-        return {
-          beer,
-          hideName: false,
-          prompt: `Origin of ${beer.name}?`,
-          sub: beer.tagline,
-          options: shuffle([
-            { id: beer.id, label: beer.origin, sub: beer.family, correct: true },
-            ...distractors.map((d) => ({ id: d.id, label: d.origin, sub: d.family, correct: false }))
-          ], rnd)
-        };
-      }
-
-      if (focus === 'profile') {
-        const p0 = beer.profile[0];
-        const p1 = beer.profile[1];
-        return {
-          beer,
-          hideName: true,
-          prompt: `${p0.label} + ${p1.label}`,
-          sub: p0.desc,
-          options: shuffle([
-            { id: beer.id, label: beer.name, sub: beer.origin, correct: true },
-            ...distractors.map((d) => ({ id: d.id, label: d.name, sub: d.origin, correct: false }))
-          ], rnd)
-        };
-      }
-
-      return {
-        beer,
-        hideName: true,
-        prompt: 'Identify this beer style',
-        sub: beer.tagline,
-        options: shuffle([
-          { id: beer.id, label: beer.name, sub: beer.origin, correct: true },
-          ...distractors.map((d) => ({ id: d.id, label: d.name, sub: d.origin, correct: false }))
-        ], rnd)
+      let state = loadState();
+      const saveState = () => {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch {}
       };
-    };
 
-    const startRound = () => {
-      clearInterval(rt.blitzTimer);
-      rt.blitzTimer = null;
-      rt.finished = false;
-      rt.answered = false;
-      rt.score = 0;
-      rt.combo = 0;
-      rt.bestCombo = 0;
-      rt.roundXp = 0;
-      rt.idx = 0;
-      rt.history = [];
-      rt.exploded = 0;
+      const rt = {
+        mode: 'classic',
+        focus: 'mixed',
+        family: 'All Styles',
+        atlasFamily: 'All Styles',
+        atlasLetter: 'ALL',
+        atlasExpanded: {},
+        atlasQuery: '',
+        questions: [],
+        idx: 0,
+        maxReachedIdx: 0,
+        recordsByIdx: {},
+        score: 0,
+        combo: 0,
+        bestCombo: 0,
+        roundXp: 0,
+        answered: false,
+        exploded: 0,
+        history: [],
+        finished: false,
+        blitzLeft: 60,
+        blitzTimer: null,
+        confirmReset: false
+      };
 
-      const rnd = rt.mode === 'daily' ? seededRand(`beerpie-${todayKey()}`) : Math.random;
-      const pool = rt.family === 'All Styles' ? BEERS : BEERS.filter((b) => b.family === rt.family);
-      const count = rt.mode === 'daily' ? 10 : rt.mode === 'blitz' ? 24 : rt.mode === 'sudden' ? BEERS.length : Math.min(8, pool.length);
+      const toast = (msg) => {
+        try {
+          const stack = document.getElementById('toastStack');
+          if (!stack) return;
+          const el = document.createElement('div');
+          el.className = 'toast-enter px-3.5 py-2.5 rounded-xl bg-stone-800 border border-amber-500/40 text-xs font-semibold text-amber-100 shadow-lg';
+          el.textContent = msg;
+          stack.appendChild(el);
+          setTimeout(() => {
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 180);
+          }, 2100);
+        } catch {}
+      };
 
-      const picks = [];
-      let bag = shuffle(pool, rnd);
-      while (picks.length < count) {
-        if (!bag.length) bag = shuffle(BEERS, rnd);
-        picks.push(bag.pop());
-      }
-      rt.questions = picks.map((b, i) => makeQuestion(b, rnd, i));
+      const sunSvg = `<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />`;
+      const moonSvg = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />`;
 
-      document.getElementById('summaryPanel').classList.add('hidden');
-      document.getElementById('quizGrid').classList.remove('hidden');
+      // Bespoke beer + serving glass SVGs rendered exclusively inside the Beer Atlas.
+      const renderBeerGlassSvg = (beer, isDark = true) => {
+        const glassStroke = isDark ? '#E7E5E4' : '#292524';
+        const glassTint = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(28,25,23,0.05)';
+        const headFill = beer.id === 'hazy-neipa' || beer.id === 'hefeweizen' ? '#FFFBEB' : '#FAFAF9';
+        const brewColor = beer.color;
+        const isHazy = beer.id === 'hazy-neipa' || beer.id === 'hefeweizen';
 
-      if (rt.mode === 'blitz') {
-        rt.blitzLeft = 60;
-        rt.blitzTimer = setInterval(() => {
-          rt.blitzLeft -= 1;
-          syncHud();
-          if (rt.blitzLeft <= 0) finishRound('Time Up');
-        }, 1000);
-      }
+        if (beer.glassType === 'weizen') {
+          return `
+            <svg viewBox="0 0 64 84" class="w-full h-full overflow-visible" role="img" aria-label="${beer.name} in ${beer.glassLabel}">
+              <path d="M19 10 L45 10 C45 24 39 34 39 48 C39 62 43 72 44 77 L20 77 C21 72 25 62 25 48 C25 34 19 24 19 10 Z" fill="${glassTint}" stroke="${glassStroke}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M22 22 C26 32 27 40 27 48 C27 60 24 69 23 74 L41 74 C40 69 37 60 37 48 C37 40 38 32 42 22 Z" fill="${brewColor}" opacity="${isHazy ? '0.92' : '0.86'}"/>
+              <path d="M19 10 C19 6 24 5 28 7 C30 4 34 4 36 7 C40 5 45 6 45 10 C45 15 43 20 42 23 C37 21 27 21 22 23 C21 20 19 15 19 10 Z" fill="${headFill}" stroke="${glassStroke}" stroke-width="1.5"/>
+              <line x1="17" y1="77" x2="47" y2="77" stroke="${glassStroke}" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
 
-      renderQuestion();
-    };
+        if (beer.glassType === 'footed-pilsner') {
+          return `
+            <svg viewBox="0 0 64 84" class="w-full h-full overflow-visible" role="img" aria-label="${beer.name} in ${beer.glassLabel}">
+              <path d="M18 11 L46 11 L39 58 L35 64 L35 75 L46 78 L18 78 L29 75 L29 64 L25 58 Z" fill="${glassTint}" stroke="${glassStroke}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M20 21 L44 21 L38 57 L26 57 Z" fill="${brewColor}" opacity="0.88"/>
+              <path d="M18 11 C18 7 23 6 27 8 C30 5 34 5 37 8 C41 6 46 7 46 11 L44 21 L20 21 Z" fill="${headFill}" stroke="${glassStroke}" stroke-width="1.5"/>
+            </svg>
+          `;
+        }
 
-    const renderQuestion = () => {
-      if (rt.finished) return;
-      const q = rt.questions[rt.idx];
-      if (!q) return finishRound('Flight Complete');
+        if (beer.glassType === 'stein-mug') {
+          return `
+            <svg viewBox="0 0 68 84" class="w-full h-full overflow-visible" role="img" aria-label="${beer.name} in ${beer.glassLabel}">
+              <path d="M46 24 C56 24 59 31 59 42 C59 53 55 60 46 60" fill="none" stroke="${glassStroke}" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="14" y="14" width="32" height="62" rx="5" fill="${glassTint}" stroke="${glassStroke}" stroke-width="2.2"/>
+              <rect x="16.5" y="25" width="27" height="48.5" rx="3" fill="${brewColor}" opacity="0.88"/>
+              <path d="M14 14 C14 9 19 8 23 10 C27 7 33 7 37 10 C41 8 46 9 46 14 L46 25 L14 25 Z" fill="${headFill}" stroke="${glassStroke}" stroke-width="1.6"/>
+            </svg>
+          `;
+        }
 
-      rt.answered = false;
-      rt.exploded = 0;
-      document.getElementById('answerBar').classList.add('hidden');
-      document.getElementById('familyTag').textContent = q.beer.family;
-      document.getElementById('originTag').textContent = q.hideName ? q.beer.origin.split(',')[0] : 'Origin';
-      document.getElementById('qTitle').textContent = q.prompt;
-      document.getElementById('qSub').textContent = q.sub;
+        if (beer.glassType === 'goblet') {
+          return `
+            <svg viewBox="0 0 64 84" class="w-full h-full overflow-visible" role="img" aria-label="${beer.name} in ${beer.glassLabel}">
+              <path d="M16 12 L48 12 C48 29 41 41 34 45 L34 73 L45 77 L19 77 L30 73 L30 45 C23 41 16 29 16 12 Z" fill="${glassTint}" stroke="${glassStroke}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M18.5 22 L45.5 22 C44.5 33 39 40 32 43 C25 40 19.5 33 18.5 22 Z" fill="${brewColor}" opacity="0.9"/>
+              <path d="M16 12 C16 8 22 7 26 9 C30 6 34 6 38 9 C42 7 48 8 48 12 L45.5 22 L18.5 22 Z" fill="${headFill}" stroke="${glassStroke}" stroke-width="1.5"/>
+            </svg>
+          `;
+        }
 
-      const grid = document.getElementById('choicesGrid');
-      grid.innerHTML = '';
-      const keys = ['A', 'B', 'C', 'D'];
+        if (beer.glassType === 'tulip-ipa') {
+          return `
+            <svg viewBox="0 0 64 84" class="w-full h-full overflow-visible" role="img" aria-label="${beer.name} in ${beer.glassLabel}">
+              <path d="M21 11 C17 17 16 25 20 33 C23 39 28 43 29 48 L29 73 L20 77 L44 77 L35 73 L35 48 C36 43 41 39 44 33 C48 25 47 17 43 11 Z" fill="${glassTint}" stroke="${glassStroke}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M21 21 C20 26 20.5 30 22 33 C25 38 29 42 32 45 C35 42 39 38 42 33 C43.5 30 44 26 43 21 Z" fill="${brewColor}" opacity="${isHazy ? '0.93' : '0.88'}"/>
+              <path d="M21 11 C24 8 28 8 32 10 C36 8 40 8 43 11 L43 21 L21 21 Z" fill="${headFill}" stroke="${glassStroke}" stroke-width="1.5"/>
+            </svg>
+          `;
+        }
 
-      q.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.id = opt.id;
-        btn.className = 'choice-btn w-full text-left p-3 sm:p-3.5 rounded-2xl border border-stone-800 bg-stone-950/75 hover:border-amber-400 transition-all flex items-center gap-3';
-        btn.innerHTML = `
-          <span class="w-7 h-7 rounded-xl bg-stone-900 border border-stone-700 text-xs font-bold text-amber-400 flex items-center justify-center shrink-0">${keys[i]}</span>
-          <div class="min-w-0 flex-1">
-            <div class="text-sm font-semibold truncate">${opt.label}</div>
-            <div class="text-[11px] text-stone-400 truncate">${opt.sub}</div>
-          </div>
+        if (beer.glassType === 'flute-tulip') {
+          return `
+            <svg viewBox="0 0 64 84" class="w-full h-full overflow-visible" role="img" aria-label="${beer.name} in ${beer.glassLabel}">
+              <path d="M22 10 L42 10 C43 23 40 37 34 45 L34 73 L45 77 L19 77 L30 73 L30 45 C24 37 21 23 22 10 Z" fill="${glassTint}" stroke="${glassStroke}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M23.5 20 L40.5 20 C40 31 37.5 39 32 44 C26.5 39 24 31 23.5 20 Z" fill="${brewColor}" opacity="0.88"/>
+              <path d="M22 10 C25 7 29 7 32 9 C35 7 39 7 42 10 L40.5 20 L23.5 20 Z" fill="${headFill}" stroke="${glassStroke}" stroke-width="1.5"/>
+            </svg>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 64 84" class="w-full h-full overflow-visible" role="img" aria-label="${beer.name} in ${beer.glassLabel}">
+            <path d="M18 11 L46 11 L43 52 C43 55 44 57 44 60 L41 77 L23 77 L20 60 C20 57 21 55 21 52 Z" fill="${glassTint}" stroke="${glassStroke}" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 21 L44 21 L41.5 52 C41.5 55 42.2 57 42.2 60 L39.5 74.5 L24.5 74.5 L21.8 60 C21.8 57 22.5 55 22.5 52 Z" fill="${brewColor}" opacity="0.9"/>
+            <path d="M18 11 C18 7 23 6 27 8 C30 5 34 5 37 8 C41 6 46 7 46 11 L44 21 L20 21 Z" fill="${headFill}" stroke="${glassStroke}" stroke-width="1.5"/>
+          </svg>
         `;
-        btn.addEventListener('click', () => onPick(opt));
-        grid.appendChild(btn);
-      });
+      };
 
-      syncHud();
-      renderPie(q.beer);
-      setSliceStrip(q.beer.profile[0]);
-    };
+      const applyTheme = () => {
+        try {
+          const isDark = Boolean(state.dark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.body.className = isDark
+            ? 'min-h-screen bg-stone-950 text-stone-100 antialiased selection:bg-amber-500/25 overflow-x-hidden'
+            : 'min-h-screen bg-stone-100 text-stone-900 antialiased selection:bg-amber-500/25 overflow-x-hidden';
 
-    const pt = (cx, cy, r, deg) => {
-      const rad = ((deg - 90) * Math.PI) / 180;
-      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
-    };
+          const header = document.getElementById('topHeader');
+          if (header) {
+            header.className = isDark
+              ? 'sticky top-0 z-30 border-b border-stone-800/80 bg-stone-950/85 backdrop-blur-md'
+              : 'sticky top-0 z-30 border-b border-stone-200 bg-white/85 backdrop-blur-md';
+          }
 
-    const wedge = (cx, cy, r, a0, a1) => {
-      const s = pt(cx, cy, r, a1);
-      const e = pt(cx, cy, r, a0);
-      const lg = a1 - a0 <= 180 ? '0' : '1';
-      return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${lg} 0 ${e.x} ${e.y} Z`;
-    };
+          const themeIcon = document.getElementById('themeIcon');
+          if (themeIcon) themeIcon.innerHTML = isDark ? sunSvg : moonSvg;
 
-    const renderPie = (beer) => {
-      const sLayer = document.getElementById('sliceLayer');
-      const lLayer = document.getElementById('leaderLayer');
-      const cLayer = document.getElementById('calloutLayer');
-      sLayer.innerHTML = '';
-      lLayer.innerHTML = '';
-      cLayer.innerHTML = '';
+          const pieCard = document.getElementById('pieCard');
+          if (pieCard) {
+            pieCard.className = `lg:col-span-7 ${
+              isDark ? 'bg-stone-900/75 border border-stone-800/90' : 'bg-white border border-stone-200'
+            } rounded-3xl p-3 sm:p-5 flex flex-col items-center justify-between shadow-sm`;
+          }
 
-      const total = beer.profile.reduce((acc, p) => acc + p.weight, 0);
-      const cx = 280;
-      const cy = 200;
-      const r = 92;
-      const mainText = state.dark ? '#F5F5F4' : '#1C1917';
-      const subText = state.dark ? '#A8A29E' : '#57534E';
-      const strokeBg = state.dark ? '#1C1917' : '#FFFFFF';
+          const answerCard = document.getElementById('answerCard');
+          if (answerCard) {
+            answerCard.className = `lg:col-span-5 ${
+              isDark ? 'bg-stone-900/75 border border-stone-800/90' : 'bg-white border border-stone-200'
+            } rounded-3xl p-4 sm:p-5 space-y-4 shadow-sm`;
+          }
 
-      let angle = 0;
-      beer.profile.forEach((p, i) => {
-        const span = (p.weight / total) * 360;
-        const a0 = angle;
-        const a1 = angle + span;
-        const mid = a0 + span / 2;
-        angle = a1;
+          const summaryPanel = document.getElementById('summaryPanel');
+          if (summaryPanel) {
+            const hidden = summaryPanel.classList.contains('hidden');
+            summaryPanel.className = `${
+              isDark ? 'bg-stone-900/90 border border-stone-800' : 'bg-white border border-stone-200'
+            } rounded-3xl p-5 sm:p-7 space-y-5${hidden ? ' hidden' : ''}`;
+          }
 
-        const active = i === rt.exploded;
-        const shift = active ? 16 : 4;
-        const rad = ((mid - 90) * Math.PI) / 180;
-        const dx = Math.cos(rad) * shift;
-        const dy = Math.sin(rad) * shift;
+          const strip = document.getElementById('sliceStrip');
+          if (strip) {
+            strip.className = isDark
+              ? 'w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-stone-950/80 border border-stone-800 flex items-center justify-between gap-3'
+              : 'w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-stone-100 border border-stone-200 flex items-center justify-between gap-3';
+          }
 
-        const selectSlice = () => {
-          rt.exploded = i;
-          renderPie(beer);
-          setSliceStrip(p);
-        };
+          const scBox = document.getElementById('scorecardBox');
+          if (scBox) {
+            scBox.className = isDark
+              ? 'rounded-2xl bg-stone-950/90 border border-stone-800 p-3.5 space-y-2.5 text-xs'
+              : 'rounded-2xl bg-stone-100 border border-stone-200 p-3.5 space-y-2.5 text-xs';
+          }
 
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', wedge(cx + dx, cy + dy, r, a0, a1));
-        path.setAttribute('fill', p.color);
-        path.setAttribute('stroke', strokeBg);
-        path.setAttribute('stroke-width', '2.5');
-        path.setAttribute('class', 'pie-slice');
-        path.addEventListener('click', selectSlice);
-        sLayer.appendChild(path);
+          const activeBeer = (rt.questions[rt.idx] && rt.questions[rt.idx].beer) || BEERS[0];
+          renderPie(activeBeer);
+          if (!document.getElementById('atlasView').classList.contains('hidden')) renderAtlas();
+        } catch {}
+      };
 
-        const p1 = pt(cx + dx, cy + dy, r + 2, mid);
-        const p2 = pt(cx + dx, cy + dy, r + 24, mid);
-        const right = Math.cos(rad) >= 0;
-        const lx = right ? Math.min(544, p2.x + 16) : Math.max(16, p2.x - 16);
-        const ly = p2.y;
-
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-        line.setAttribute('points', `${p1.x},${p1.y} ${p2.x},${p2.y} ${lx},${ly}`);
-        line.setAttribute('fill', 'none');
-        line.setAttribute('stroke', active ? p.color : '#78716C');
-        line.setAttribute('stroke-width', active ? '2.4' : '1.4');
-        lLayer.appendChild(line);
-
-        const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t1.setAttribute('x', right ? lx + 6 : lx - 6);
-        t1.setAttribute('y', ly - 2);
-        t1.setAttribute('text-anchor', right ? 'start' : 'end');
-        t1.setAttribute('fill', mainText);
-        t1.setAttribute('font-size', '11.5');
-        t1.setAttribute('font-weight', active ? '700' : '600');
-        t1.style.cursor = 'pointer';
-        t1.textContent = p.label;
-        t1.addEventListener('click', selectSlice);
-
-        const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t2.setAttribute('x', right ? lx + 6 : lx - 6);
-        t2.setAttribute('y', ly + 12);
-        t2.setAttribute('text-anchor', right ? 'start' : 'end');
-        t2.setAttribute('fill', subText);
-        t2.setAttribute('font-size', '10');
-        t2.style.cursor = 'pointer';
-        t2.textContent = p.tier;
-        t2.addEventListener('click', selectSlice);
-
-        cLayer.appendChild(t1);
-        cLayer.appendChild(t2);
-      });
-    };
-
-    const setSliceStrip = (p) => {
-      document.getElementById('sliceDot').style.backgroundColor = p.color;
-      document.getElementById('sliceName').textContent = p.label;
-      document.getElementById('sliceTier').textContent = p.tier;
-      document.getElementById('sliceNote').textContent = p.desc;
-    };
-
-    const onPick = (opt) => {
-      if (rt.answered || rt.finished) return;
-      rt.answered = true;
-      const q = rt.questions[rt.idx];
-      const right = q.options.find((o) => o.correct);
-      const ok = Boolean(opt.correct);
-
-      document.querySelectorAll('.choice-btn').forEach((b) => {
-        b.disabled = true;
-        if (b.dataset.id === right.id) {
-          b.className = 'choice-btn w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-950/40 flex items-center gap-3';
-        } else if (b.dataset.id === opt.id) {
-          b.className = 'choice-btn w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-rose-500 bg-rose-950/40 flex items-center gap-3';
+      const touchStreak = () => {
+        const t = todayKey();
+        if (state.lastDate === t) return;
+        if (!state.lastDate) {
+          state.streak = 1;
         } else {
-          b.className = 'choice-btn w-full text-left p-3 sm:p-3.5 rounded-2xl border border-stone-800/60 opacity-50 flex items-center gap-3';
+          const diff = Math.round((new Date(t + 'T00:00:00') - new Date(state.lastDate + 'T00:00:00')) / 86400000);
+          state.streak = diff === 1 ? state.streak + 1 : 1;
         }
-      });
+        state.lastDate = t;
+      };
 
-      let pts = 0;
-      if (ok) {
-        rt.score += 1;
-        rt.combo += 1;
-        rt.bestCombo = Math.max(rt.bestCombo, rt.combo);
-        pts = 20 + Math.min(25, (rt.combo - 1) * 5);
-        rt.roundXp += pts;
-        state.xp += pts;
-        state.correctTotal += 1;
-        touchStreak();
-        saveState();
-        syncHud();
-      } else {
-        rt.combo = 0;
-      }
-
-      rt.history.push({ beer: q.beer, ok, chosen: opt.label, right: right.label });
-      const bar = document.getElementById('answerBar');
-      bar.classList.remove('hidden');
-      const st = document.getElementById('answerStatus');
-      st.textContent = ok ? `✓ ${q.beer.name}` : `✕ ${right.label}`;
-      st.className = `text-xs sm:text-sm font-bold truncate ${ok ? 'text-emerald-400' : 'text-rose-400'}`;
-      document.getElementById('answerXp').textContent = `+${pts} XP`;
-      document.getElementById('nextBtn').textContent = (rt.mode === 'sudden' && !ok) || rt.idx + 1 >= rt.questions.length ? 'Summary →' : 'Next →';
-    };
-
-    const nextStep = () => {
-      const last = rt.history[rt.history.length - 1];
-      if ((rt.mode === 'sudden' && last && !last.ok) || rt.idx + 1 >= rt.questions.length) {
-        return finishRound('Flight Complete');
-      }
-      rt.idx += 1;
-      renderQuestion();
-    };
-
-    const finishRound = (title) => {
-      if (rt.finished) return;
-      rt.finished = true;
-      clearInterval(rt.blitzTimer);
-      rt.blitzTimer = null;
-
-      state.roundsPlayed += 1;
-      if (!state.modesCompleted.includes(rt.mode)) state.modesCompleted.push(rt.mode);
-      touchStreak();
-      saveState();
-      syncHud();
-      checkBadges();
-
-      document.getElementById('quizGrid').classList.add('hidden');
-      document.getElementById('summaryPanel').classList.remove('hidden');
-
-      const n = rt.history.length;
-      const acc = n ? Math.round((rt.score / n) * 100) : 0;
-      document.getElementById('sumTitle').textContent = title;
-      document.getElementById('sumStatsLine').textContent = `${rt.score}/${n} • ${acc}% • +${rt.roundXp} XP • 🔥${rt.bestCombo}`;
-      document.getElementById('shareBox').value = `🍺 BeerPie (${rt.mode}) ${rt.score}/${n} (${acc}%) +${rt.roundXp}XP\n${rt.history.map((h) => (h.ok ? '🟨' : '⬛')).join('')}`;
-
-      const list = document.getElementById('sumList');
-      list.innerHTML = '';
-      rt.history.forEach((h, i) => {
-        const d = document.createElement('div');
-        d.className = 'p-2.5 rounded-xl bg-stone-950/80 border border-stone-800 text-xs flex items-center justify-between gap-2';
-        d.innerHTML = `<span class="font-semibold truncate">${h.ok ? '✓' : '✕'} Q${i + 1}: ${h.beer.name}</span><span class="text-stone-400 truncate">${h.chosen}</span>`;
-        list.appendChild(d);
-      });
-    };
-
-    const renderAtlas = () => {
-      const pills = document.getElementById('atlasFamilyPills');
-      pills.innerHTML = '';
-      FAMILIES.forEach((f) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `px-2.5 py-1 rounded-xl text-xs font-semibold ${
-          rt.atlasFamily === f ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
-        }`;
-        b.textContent = f;
-        b.addEventListener('click', () => {
-          rt.atlasFamily = f;
-          renderAtlas();
+      const currentRank = () => {
+        let cur = RANKS[0];
+        RANKS.forEach((r) => {
+          if (state.xp >= r.minXp) cur = r;
         });
-        pills.appendChild(b);
-      });
+        return cur;
+      };
 
-      const q = rt.atlasQuery.trim().toLowerCase();
-      const items = BEERS.filter(
-        (b) => (rt.atlasFamily === 'All Styles' || b.family === rt.atlasFamily) &&
-          (!q || `${b.name} ${b.origin} ${b.family}`.toLowerCase().includes(q))
-      );
-      const wrap = document.getElementById('atlasCards');
-      wrap.innerHTML = '';
+      const checkBadges = () => {
+        let changed = false;
+        BADGES.forEach((b) => {
+          if (!state.unlockedBadges.includes(b.id) && b.check(state)) {
+            state.unlockedBadges.push(b.id);
+            changed = true;
+            toast(`${b.icon} ${b.title}`);
+          }
+        });
+        if (changed) saveState();
+      };
 
-      items.forEach((beer) => {
-        const card = document.createElement('div');
-        card.className = 'bg-stone-900/80 border border-stone-800 rounded-2xl p-4 space-y-3';
-        const bars = beer.profile
+      const buildSummaryText = () => {
+        const n = rt.history.length;
+        const acc = n ? Math.round((rt.score / n) * 100) : 0;
+        const icons = rt.history.map((h) => (h.ok ? '🟨' : '⬛')).join('');
+        return `🍺 BeerPie (${rt.mode}) ${rt.score}/${n} (${acc}%) +${rt.roundXp}XP${icons ? `\n${icons}` : ''}`;
+      };
+
+      const syncHud = () => {
+        try {
+          const poolLen = rt.family === 'All Styles' ? BEERS.length : BEERS.filter((b) => b.family === rt.family).length;
+          document.getElementById('drawerRankLabel').textContent = currentRank().name;
+          document.getElementById('drawerXpMeta').textContent = `${state.xp} XP • 🔥 ${state.streak}d • ${state.unlockedBadges.length}/${BADGES.length} Badges`;
+          document.getElementById('drawerFlightSummary').textContent = `${poolLen} Styles • ${rt.family}`;
+          document.getElementById('drawerShareBox').value = buildSummaryText();
+
+          if (rt.finished) return;
+          const total = rt.mode === 'blitz' ? '∞' : Math.max(1, rt.questions.length);
+          const rightTag = rt.mode === 'blitz' ? `⏱${rt.blitzLeft}s` : `×${Math.max(1, rt.combo + 1)}`;
+          document.getElementById('hudPill').textContent = `${rt.idx + 1}/${total} • ${rightTag}`;
+          const pct = rt.mode === 'blitz'
+            ? Math.max(5, Math.round(((60 - rt.blitzLeft) / 60) * 100))
+            : Math.round(((rt.idx + 1) / Math.max(1, rt.questions.length)) * 100);
+          document.getElementById('topProgressBar').style.width = `${pct}%`;
+        } catch {}
+      };
+
+      const setDrawerOpen = (open) => {
+        document.getElementById('drawerBackdrop').classList.toggle('hidden', !open);
+        document.getElementById('menuDrawer').classList.toggle('translate-x-full', !open);
+        if (open) syncHud();
+      };
+
+      const showSection = (name) => {
+        setDrawerOpen(false);
+        document.getElementById('quizView').classList.toggle('hidden', name !== 'quiz');
+        document.getElementById('atlasView').classList.toggle('hidden', name !== 'atlas');
+        document.getElementById('xpView').classList.toggle('hidden', name !== 'xp');
+        if (name === 'atlas') renderAtlas();
+        if (name === 'xp') renderXp();
+      };
+
+      const seededRand = (seed) => {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < seed.length; i++) {
+          h ^= seed.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return () => {
+          h += 0x6D2B79F5;
+          let t = Math.imul(h ^ (h >>> 15), 1 | h);
+          t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      };
+
+      const shuffle = (arr, rnd = Math.random) => {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(rnd() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+
+      // Spoiler-free question builder: never reveals style names, origins, families, or ingredient/tasting cues prior to answering.
+      const makeQuestion = (beer, rnd, qIndex) => {
+        const focus = rt.focus === 'mixed' ? ['style', 'origin', 'profile'][qIndex % 3] : rt.focus;
+        const distractors = shuffle(BEERS.filter((b) => b.id !== beer.id), rnd).slice(0, 3);
+
+        if (focus === 'origin') {
+          return {
+            beer,
+            headerBadge: 'Origin & Tradition',
+            headerHint: 'Tap slice to inspect',
+            prompt: 'Which origin matches this wheel?',
+            sub: 'Select the matching option from the four choices.',
+            options: shuffle([
+              { id: beer.id, label: beer.origin, correct: true },
+              ...distractors.map((d) => ({ id: d.id, label: d.origin, correct: false }))
+            ], rnd)
+          };
+        }
+
+        if (focus === 'profile') {
+          return {
+            beer,
+            headerBadge: 'Brewing Character',
+            headerHint: 'Tap slice to inspect',
+            prompt: 'Which style fits this wheel?',
+            sub: 'Tap any slice on the wheel to inspect its note, then choose.',
+            options: shuffle([
+              { id: beer.id, label: beer.name, correct: true },
+              ...distractors.map((d) => ({ id: d.id, label: d.name, correct: false }))
+            ], rnd)
+          };
+        }
+
+        return {
+          beer,
+          headerBadge: 'Identify Style',
+          headerHint: 'Tap slice to inspect',
+          prompt: 'Identify this beer style',
+          sub: 'Select the matching option from the four choices.',
+          options: shuffle([
+            { id: beer.id, label: beer.name, correct: true },
+            ...distractors.map((d) => ({ id: d.id, label: d.name, correct: false }))
+          ], rnd)
+        };
+      };
+
+      const startRound = () => {
+        try {
+          clearInterval(rt.blitzTimer);
+          rt.blitzTimer = null;
+          rt.finished = false;
+          rt.answered = false;
+          rt.score = 0;
+          rt.combo = 0;
+          rt.bestCombo = 0;
+          rt.roundXp = 0;
+          rt.idx = 0;
+          rt.maxReachedIdx = 0;
+          rt.recordsByIdx = {};
+          rt.history = [];
+          rt.exploded = 0;
+
+          const basePool = rt.family === 'All Styles' ? BEERS : BEERS.filter((b) => b.family === rt.family);
+          const pool = basePool.length >= 4 ? basePool : BEERS;
+          const rnd = rt.mode === 'daily' ? seededRand(`beerpie-daily-${todayKey()}`) : Math.random;
+          const count = rt.mode === 'daily' ? 10 : rt.mode === 'blitz' ? 24 : 8;
+
+          const deck = [];
+          while (deck.length < count) {
+            deck.push(...shuffle(pool, rnd));
+          }
+          rt.questions = deck.slice(0, count).map((b, i) => makeQuestion(b, rnd, i));
+
+          document.getElementById('summaryPanel').classList.add('hidden');
+          document.getElementById('quizGrid').classList.remove('hidden');
+
+          if (rt.mode === 'blitz') {
+            rt.blitzLeft = 60;
+            rt.blitzTimer = setInterval(() => {
+              rt.blitzLeft -= 1;
+              syncHud();
+              if (rt.blitzLeft <= 0) finishRound("Time's Up");
+            }, 1000);
+          }
+
+          renderQuestion();
+        } catch {
+          rt.questions = BEERS.slice(0, 8).map((b, i) => makeQuestion(b, Math.random, i));
+          rt.idx = 0;
+          renderQuestion();
+        }
+      };
+
+      const renderScorecard = (rec, beer) => {
+        document.getElementById('scStyleName').textContent = beer.name;
+        document.getElementById('scMetaLine').textContent = `${beer.origin} • ${beer.family}`;
+        const pill = document.getElementById('scOutcomePill');
+        pill.textContent = rec.ok ? 'Correct' : 'Missed';
+        pill.className = `text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 ${
+          rec.ok ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+        }`;
+
+        document.getElementById('scTagline').textContent = beer.tagline;
+        document.getElementById('scFermentation').textContent = beer.fermentation;
+        document.getElementById('scGuidelines').textContent = beer.guidelines;
+        document.getElementById('scIngredients').textContent = beer.ingredients;
+        document.getElementById('scHistory').textContent = beer.history;
+
+        const sensoryWrap = document.getElementById('scSensoryList');
+        sensoryWrap.innerHTML = beer.profile
           .map(
             (p) => `
-          <div class="space-y-1">
-            <div class="flex justify-between text-[11px]"><span class="font-medium">${p.label}</span><span class="text-stone-400">${p.tier}</span></div>
-            <div class="h-1.5 rounded-full bg-stone-950 overflow-hidden"><div class="h-full rounded-full" style="width:${p.weight * 20}%;background:${p.color}"></div></div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-stone-900/80 border border-stone-800/80 flex items-center justify-between gap-1.5">
+            <span class="flex items-center gap-1.5 min-w-0">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${p.color}"></span>
+              <span class="truncate font-medium text-stone-200">${p.label}</span>
+            </span>
+            <span class="text-[10px] text-stone-400 shrink-0">${p.tier}</span>
           </div>
         `
           )
           .join('');
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${beer.color}"></span>
-              <div class="min-w-0">
-                <div class="font-display font-bold text-base truncate">${beer.name}</div>
-                <div class="text-[11px] text-amber-400 truncate">${beer.origin}</div>
+      };
+
+      const syncLevelNavButtons = () => {
+        const hasPrev = rt.idx > 0;
+        const canBrowseNext = rt.idx < rt.maxReachedIdx;
+        const prevAnswered = document.getElementById('prevLevelBtn');
+        const nextVisited = document.getElementById('browseNextBtn');
+        const prevIdle = document.getElementById('prevLevelIdleBtn');
+        const nextIdle = document.getElementById('nextLevelIdleBtn');
+        const posLabel = document.getElementById('levelPositionLabel');
+
+        if (prevAnswered) prevAnswered.disabled = !hasPrev;
+        if (nextVisited) nextVisited.disabled = !canBrowseNext;
+        if (prevIdle) prevIdle.disabled = !hasPrev;
+        if (nextIdle) nextIdle.disabled = !canBrowseNext;
+        if (posLabel) posLabel.textContent = `Level ${rt.idx + 1} of ${rt.questions.length}`;
+      };
+
+      const goToLevel = (targetIdx) => {
+        if (targetIdx < 0 || targetIdx >= rt.questions.length) return;
+        if (targetIdx > rt.maxReachedIdx) return;
+
+        if (rt.finished) {
+          rt.finished = false;
+          document.getElementById('summaryPanel').classList.add('hidden');
+          document.getElementById('quizGrid').classList.remove('hidden');
+        }
+
+        rt.idx = targetIdx;
+        renderQuestion();
+      };
+
+      const renderQuestion = () => {
+        try {
+          if (rt.finished) return;
+          if (!Array.isArray(rt.questions) || !rt.questions.length) {
+            rt.questions = BEERS.slice(0, 8).map((b, i) => makeQuestion(b, Math.random, i));
+          }
+          const q = rt.questions[rt.idx] || rt.questions[0];
+          if (!q) return;
+
+          const existingRec = rt.recordsByIdx[rt.idx] || null;
+          rt.answered = Boolean(existingRec);
+          rt.exploded = 0;
+
+          document.getElementById('familyTag').textContent = q.headerBadge;
+          document.getElementById('originTag').textContent = q.headerHint;
+          document.getElementById('qTitle').textContent = q.prompt;
+          document.getElementById('qSub').textContent = q.sub;
+
+          const grid = document.getElementById('choicesGrid');
+          grid.innerHTML = '';
+          const keys = ['A', 'B', 'C', 'D'];
+          const right = q.options.find((o) => o.correct) || q.options[0];
+
+          q.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const p = q.options[i];
+            btn.dataset.id = p.id;
+            btn.disabled = Boolean(existingRec);
+
+            let btnClass = 'choice-btn w-full text-left px-2.5 py-2.5 sm:p-3 rounded-2xl border border-stone-800 bg-stone-950/75 hover:border-amber-400 transition-all flex items-center gap-2 min-w-0';
+            if (existingRec) {
+              if (p.id === right.id) {
+                btnClass = 'choice-btn w-full text-left px-2.5 py-2.5 sm:p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-950/40 flex items-center gap-2 min-w-0';
+              } else if (p.id === existingRec.chosenId) {
+                btnClass = 'choice-btn w-full text-left px-2.5 py-2.5 sm:p-3 rounded-2xl border-2 border-rose-500 bg-rose-950/40 flex items-center gap-2 min-w-0';
+              } else {
+                btnClass = 'choice-btn w-full text-left px-2.5 py-2.5 sm:p-3 rounded-2xl border border-stone-800/60 opacity-50 flex items-center gap-2 min-w-0';
+              }
+            }
+
+            // Primary style/origin label only (no secondary subscript) so full names read cleanly
+            btn.className = btnClass;
+            btn.innerHTML = `
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-stone-900 border border-stone-700 text-xs font-bold text-amber-400 flex items-center justify-center shrink-0">${keys[i]}</span>
+              <div class="text-xs sm:text-sm font-semibold leading-snug break-words">${p.label}</div>
+            `;
+            btn.addEventListener('click', () => onPick(p));
+            grid.appendChild(btn);
+          });
+
+          const bar = document.getElementById('answerBar');
+          const idleBar = document.getElementById('unansweredNavBar');
+
+          if (existingRec) {
+            bar.classList.remove('hidden');
+            idleBar.classList.add('hidden');
+            const st = document.getElementById('answerStatus');
+            st.textContent = existingRec.ok ? `✓ ${q.beer.name}` : `✕ ${right.label}`;
+            st.className = `text-xs sm:text-sm font-bold truncate ${existingRec.ok ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('answerXp').textContent = `+${existingRec.pts} XP`;
+            document.getElementById('answerComboBadge').textContent = `×${existingRec.comboAtPick}`;
+            renderScorecard(existingRec, q.beer);
+
+            const isLastStep = (rt.mode === 'sudden' && !existingRec.ok) || rt.idx + 1 >= rt.questions.length;
+            document.getElementById('nextBtn').textContent = isLastStep ? 'Finish Flight →' : 'Next Level →';
+          } else {
+            bar.classList.add('hidden');
+            idleBar.classList.remove('hidden');
+          }
+
+          syncLevelNavButtons();
+          syncHud();
+          renderPie(q.beer);
+          setSliceStrip(q.beer.profile[0]);
+        } catch {
+          const fallbackBeer = BEERS[0];
+          renderPie(fallbackBeer);
+          setSliceStrip(fallbackBeer.profile[0]);
+        }
+      };
+
+      const pt = (cx, cy, r, deg) => {
+        const rad = ((deg - 90) * Math.PI) / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      };
+
+      const wedge = (cx, cy, r, a0, a1) => {
+        const s = pt(cx, cy, r, a1);
+        const e = pt(cx, cy, r, a0);
+        const lg = a1 - a0 <= 180 ? '0' : '1';
+        return `M ${cx} ${cy} L ${s.x} ${s.y} A ${r} ${r} 0 ${lg} 0 ${e.x} ${e.y} Z`;
+      };
+
+      const renderPie = (beer) => {
+        const sLayer = document.getElementById('sliceLayer');
+        const lLayer = document.getElementById('leaderLayer');
+        const cLayer = document.getElementById('calloutLayer');
+        if (!sLayer || !lLayer || !cLayer) return;
+
+        sLayer.innerHTML = '';
+        lLayer.innerHTML = '';
+        cLayer.innerHTML = '';
+
+        const targetBeer = beer && Array.isArray(beer.profile) && beer.profile.length ? beer : BEERS[0];
+        const total = targetBeer.profile.reduce((acc, p) => acc + (Number(p.weight) || 1), 0) || 1;
+        const cx = 280;
+        const cy = 210;
+        const r = 114;
+        const mainText = state.dark ? '#F5F5F4' : '#1C1917';
+        const subText = state.dark ? '#D6D3D1' : '#44403C';
+        const strokeBg = state.dark ? '#1C1917' : '#FFFFFF';
+
+        let angle = 0;
+        targetBeer.profile.forEach((p, i) => {
+          const span = ((Number(p.weight) || 1) / total) * 360;
+          const a0 = angle;
+          const a1 = angle + span;
+          const mid = a0 + span / 2;
+          angle = a1;
+
+          const active = i === rt.exploded;
+          const shift = active ? 18 : 5;
+          const rad = ((mid - 90) * Math.PI) / 180;
+          const dx = Math.cos(rad) * shift;
+          const dy = Math.sin(rad) * shift;
+
+          const selectSlice = () => {
+            rt.exploded = i;
+            renderPie(targetBeer);
+            setSliceStrip(p);
+          };
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', wedge(cx + dx, cy + dy, r, a0, a1));
+          path.setAttribute('fill', p.color || '#F59E0B');
+          path.setAttribute('stroke', strokeBg);
+          path.setAttribute('stroke-width', '2.5');
+          path.setAttribute('class', 'pie-slice');
+          path.addEventListener('click', selectSlice);
+          sLayer.appendChild(path);
+
+          const p1 = pt(cx + dx, cy + dy, r + 2, mid);
+          const p2 = pt(cx + dx, cy + dy, r + 24, mid);
+          const right = Math.cos(rad) >= 0;
+          const lx = right ? Math.min(548, p2.x + 14) : Math.max(12, p2.x - 14);
+          const ly = Math.max(24, Math.min(396, p2.y));
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+          line.setAttribute('points', `${p1.x},${p1.y} ${p2.x},${p2.y} ${lx},${ly}`);
+          line.setAttribute('fill', 'none');
+          line.setAttribute('stroke', active ? (p.color || '#F59E0B') : '#78716C');
+          line.setAttribute('stroke-width', active ? '2.5' : '1.5');
+          lLayer.appendChild(line);
+
+          const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          t1.setAttribute('x', right ? lx + 5 : lx - 5);
+          t1.setAttribute('y', ly - 2);
+          t1.setAttribute('text-anchor', right ? 'start' : 'end');
+          t1.setAttribute('fill', mainText);
+          t1.setAttribute('font-size', '13.5');
+          t1.setAttribute('font-weight', active ? '700' : '600');
+          t1.style.cursor = 'pointer';
+          t1.textContent = p.label;
+          t1.addEventListener('click', selectSlice);
+
+          const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          t2.setAttribute('x', right ? lx + 5 : lx - 5);
+          t2.setAttribute('y', ly + 13);
+          t2.setAttribute('text-anchor', right ? 'start' : 'end');
+          t2.setAttribute('fill', subText);
+          t2.setAttribute('font-size', '11.5');
+          t2.style.cursor = 'pointer';
+          t2.textContent = p.tier;
+          t2.addEventListener('click', selectSlice);
+
+          cLayer.appendChild(t1);
+          cLayer.appendChild(t2);
+        });
+      };
+
+      const setSliceStrip = (p) => {
+        if (!p) return;
+        document.getElementById('sliceDot').style.backgroundColor = p.color || '#F59E0B';
+        document.getElementById('sliceName').textContent = p.label;
+        document.getElementById('sliceTier').textContent = p.tier;
+        document.getElementById('sliceNote').textContent = p.desc;
+      };
+
+      const onPick = (opt) => {
+        if (rt.answered || rt.finished || rt.recordsByIdx[rt.idx]) return;
+        rt.answered = true;
+        const q = rt.questions[rt.idx];
+        const right = q.options.find((o) => o.correct) || q.options[0];
+        const ok = Boolean(opt.correct);
+
+        document.querySelectorAll('.choice-btn').forEach((b) => {
+          b.disabled = true;
+          if (b.dataset.id === right.id) {
+            b.className = 'choice-btn w-full text-left px-2.5 py-2.5 sm:p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-950/40 flex items-center gap-2 min-w-0';
+          } else if (b.dataset.id === opt.id) {
+            b.className = 'choice-btn w-full text-left px-2.5 py-2.5 sm:p-3 rounded-2xl border-2 border-rose-500 bg-rose-950/40 flex items-center gap-2 min-w-0';
+          } else {
+            b.className = 'choice-btn w-full text-left px-2.5 py-2.5 sm:p-3 rounded-2xl border border-stone-800/60 opacity-50 flex items-center gap-2 min-w-0';
+          }
+        });
+
+        let pts = 0;
+        if (ok) {
+          rt.score += 1;
+          rt.combo += 1;
+          rt.bestCombo = Math.max(rt.bestCombo, rt.combo);
+          pts = 20 + Math.min(25, (rt.combo - 1) * 5);
+          rt.roundXp += pts;
+          state.xp += pts;
+          state.correctTotal += 1;
+          touchStreak();
+          saveState();
+          syncHud();
+        } else {
+          rt.combo = 0;
+        }
+
+        const rec = {
+          levelIdx: rt.idx,
+          beer: q.beer,
+          ok,
+          pts,
+          comboAtPick: Math.max(1, rt.combo),
+          chosenId: opt.id,
+          chosen: opt.label,
+          right: right.label
+        };
+        rt.recordsByIdx[rt.idx] = rec;
+        rt.history.push(rec);
+        if (rt.idx + 1 < rt.questions.length && !(rt.mode === 'sudden' && !ok)) {
+          rt.maxReachedIdx = Math.max(rt.maxReachedIdx, rt.idx + 1);
+        }
+
+        const bar = document.getElementById('answerBar');
+        document.getElementById('unansweredNavBar').classList.add('hidden');
+        bar.classList.remove('hidden');
+        const st = document.getElementById('answerStatus');
+        st.textContent = ok ? `✓ ${q.beer.name}` : `✕ ${right.label}`;
+        st.className = `text-xs sm:text-sm font-bold truncate ${ok ? 'text-emerald-400' : 'text-rose-400'}`;
+        document.getElementById('answerXp').textContent = `+${pts} XP`;
+        document.getElementById('answerComboBadge').textContent = `×${rec.comboAtPick}`;
+        renderScorecard(rec, q.beer);
+        document.getElementById('nextBtn').textContent = (rt.mode === 'sudden' && !ok) || rt.idx + 1 >= rt.questions.length ? 'Finish Flight →' : 'Next Level →';
+        syncLevelNavButtons();
+        syncHud();
+      };
+
+      const nextStep = () => {
+        const rec = rt.recordsByIdx[rt.idx];
+        if ((rt.mode === 'sudden' && rec && !rec.ok) || rt.idx + 1 >= rt.questions.length) {
+          return finishRound('Flight Complete');
+        }
+        rt.idx += 1;
+        rt.maxReachedIdx = Math.max(rt.maxReachedIdx, rt.idx);
+        renderQuestion();
+      };
+
+      const finishRound = (title) => {
+        if (rt.finished) return;
+        rt.finished = true;
+        clearInterval(rt.blitzTimer);
+        rt.blitzTimer = null;
+
+        state.roundsPlayed += 1;
+        if (!state.modesCompleted.includes(rt.mode)) state.modesCompleted.push(rt.mode);
+        touchStreak();
+        saveState();
+        syncHud();
+        checkBadges();
+
+        document.getElementById('quizGrid').classList.add('hidden');
+        document.getElementById('summaryPanel').classList.remove('hidden');
+
+        const n = rt.history.length;
+        const acc = n ? Math.round((rt.score / n) * 100) : 0;
+        document.getElementById('sumTitle').textContent = title;
+        document.getElementById('sumStatsLine').textContent = `${rt.score}/${n} • ${acc}% • +${rt.roundXp} XP • 🔥${rt.bestCombo}`;
+        document.getElementById('shareBox').value = buildSummaryText();
+
+        const list = document.getElementById('sumList');
+        list.innerHTML = '';
+        rt.history.forEach((h, i) => {
+          const d = document.createElement('div');
+          d.className = 'p-2.5 rounded-xl bg-stone-950/80 border border-stone-800 text-xs flex items-center justify-between gap-2';
+          d.innerHTML = `<span class="font-semibold truncate">${h.ok ? '✓' : '✕'} Q${i + 1}: ${h.beer.name}</span><span class="text-stone-400 truncate">${h.chosen}</span>`;
+          list.appendChild(d);
+        });
+      };
+
+      const renderAtlas = () => {
+        const isDark = Boolean(state.dark);
+        const pills = document.getElementById('atlasFamilyPills');
+        pills.innerHTML = '';
+        FAMILIES.forEach((f) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `px-2.5 py-1 rounded-xl text-xs font-semibold ${
+            rt.atlasFamily === f
+              ? 'bg-amber-400 text-stone-950'
+              : isDark
+              ? 'bg-stone-800 text-stone-300 hover:bg-stone-700'
+              : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+          }`;
+          b.textContent = f;
+          b.addEventListener('click', () => {
+            rt.atlasFamily = f;
+            renderAtlas();
+          });
+          pills.appendChild(b);
+        });
+
+        const sortedAll = [...BEERS].sort((a, b) => a.name.localeCompare(b.name));
+        const availableLetters = new Set(sortedAll.map((b) => b.name.charAt(0).toUpperCase()));
+
+        const alphaBar = document.getElementById('atlasAlphaBar');
+        alphaBar.innerHTML = '';
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = `px-2 py-0.5 rounded-lg text-[11px] font-bold ${
+          rt.atlasLetter === 'ALL'
+            ? 'bg-amber-400 text-stone-950'
+            : isDark
+            ? 'bg-stone-800 text-stone-300 hover:bg-stone-700'
+            : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+        }`;
+        allBtn.textContent = 'A–Z';
+        allBtn.addEventListener('click', () => {
+          rt.atlasLetter = 'ALL';
+          renderAtlas();
+        });
+        alphaBar.appendChild(allBtn);
+
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((ch) => {
+          const hasMatch = availableLetters.has(ch);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = !hasMatch;
+          btn.className = `w-6 h-6 rounded-lg text-[11px] font-bold flex items-center justify-center ${
+            rt.atlasLetter === ch
+              ? 'bg-amber-400 text-stone-950'
+              : hasMatch
+              ? isDark
+                ? 'bg-stone-800 text-stone-200 hover:bg-stone-700'
+                : 'bg-stone-200 text-stone-800 hover:bg-stone-300'
+              : 'opacity-30 cursor-not-allowed'
+          }`;
+          btn.textContent = ch;
+          btn.addEventListener('click', () => {
+            rt.atlasLetter = rt.atlasLetter === ch ? 'ALL' : ch;
+            renderAtlas();
+          });
+          alphaBar.appendChild(btn);
+        });
+
+        const q = rt.atlasQuery.trim().toLowerCase();
+        const items = sortedAll.filter(
+          (b) =>
+            (rt.atlasFamily === 'All Styles' || b.family === rt.atlasFamily) &&
+            (rt.atlasLetter === 'ALL' || b.name.charAt(0).toUpperCase() === rt.atlasLetter) &&
+            (!q || `${b.name} ${b.origin} ${b.family} ${b.fermentation} ${b.guidelines} ${b.ingredients} ${b.history}`.toLowerCase().includes(q))
+        );
+
+        const wrap = document.getElementById('atlasCards');
+        wrap.innerHTML = '';
+
+        if (!items.length) {
+          wrap.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-stone-400">No matching beer styles found.</div>';
+          return;
+        }
+
+        items.forEach((beer) => {
+          const isOpen = Boolean(rt.atlasExpanded[beer.id]);
+          const card = document.createElement('div');
+          card.className = `${
+            isDark ? 'bg-stone-900/80 border-stone-800' : 'bg-white border-stone-200'
+          } border rounded-2xl p-4 space-y-3`;
+
+          const bars = beer.profile
+            .map(
+              (p) => `
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]"><span class="font-medium">${p.label}</span><span class="text-stone-400">${p.tier}</span></div>
+              <div class="h-1.5 rounded-full ${isDark ? 'bg-stone-950' : 'bg-stone-200'} overflow-hidden">
+                <div class="h-full rounded-full" style="width:${p.weight * 20}%;background:${p.color}"></div>
               </div>
             </div>
-            <button type="button" title="Export PNG" aria-label="Export PNG" class="png-btn w-8 h-8 rounded-xl bg-stone-800 hover:bg-amber-400 hover:text-stone-950 text-xs font-bold flex items-center justify-center transition-colors">⬇</button>
-          </div>
-          <div class="space-y-1.5">${bars}</div>
-        `;
-        card.querySelector('.png-btn').addEventListener('click', () => exportPng(beer));
-        wrap.appendChild(card);
-      });
-    };
+          `
+            )
+            .join('');
 
-    const exportPng = (beer) => {
-      const c = document.createElement('canvas');
-      c.width = 680;
-      c.height = 380;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#1C1917';
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = beer.color;
-      ctx.fillRect(0, 0, c.width, 12);
-      ctx.fillStyle = '#FDE68A';
-      ctx.font = 'bold 13px Inter, sans-serif';
-      ctx.fillText(`BEERPIE • ${beer.family.toUpperCase()}`, 32, 46);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 28px Georgia, serif';
-      ctx.fillText(beer.name, 32, 82);
-      ctx.fillStyle = '#A8A29E';
-      ctx.font = '14px Inter, sans-serif';
-      ctx.fillText(beer.origin, 32, 108);
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-12 h-14 rounded-xl ${
+                  isDark ? 'bg-stone-950/90 border border-stone-800' : 'bg-stone-100 border border-stone-200'
+                } p-1 shrink-0 flex items-center justify-center">${renderBeerGlassSvg(beer, isDark)}</div>
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-base truncate">${beer.name}</div>
+                  <div class="text-[11px] text-amber-500 truncate">${beer.origin} • ${beer.glassLabel}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" title="Brewing Facts" aria-label="Toggle Brewing Facts" class="facts-btn px-2 h-8 rounded-xl ${
+                  isDark ? 'bg-stone-800 hover:bg-stone-700 text-stone-200' : 'bg-stone-200 hover:bg-stone-300 text-stone-800'
+                } text-[11px] font-semibold transition-colors">${isOpen ? 'Less' : 'Facts'}</button>
+                <button type="button" title="Export PNG" aria-label="Export PNG" class="png-btn w-8 h-8 rounded-xl ${
+                  isDark ? 'bg-stone-800 text-stone-200' : 'bg-stone-200 text-stone-800'
+                } hover:bg-amber-400 hover:text-stone-950 text-xs font-bold flex items-center justify-center transition-colors">⬇</button>
+              </div>
+            </div>
+            <div class="space-y-1.5">${bars}</div>
+            <div class="${isOpen ? '' : 'hidden'} pt-2.5 border-t ${
+              isDark ? 'border-stone-800/90 text-stone-300' : 'border-stone-200 text-stone-700'
+            } space-y-2 text-[11px] leading-relaxed">
+              <div class="flex items-center gap-3 p-2 rounded-xl ${
+                isDark ? 'bg-stone-950/80 border border-stone-800/80' : 'bg-stone-100 border border-stone-200'
+              }">
+                <div class="w-12 h-14 shrink-0 flex items-center justify-center">${renderBeerGlassSvg(beer, isDark)}</div>
+                <div class="min-w-0 space-y-0.5">
+                  <div class="font-semibold text-amber-500">Serving Glass: ${beer.glassLabel}</div>
+                  <div><span class="font-semibold">Fermentation:</span> ${beer.fermentation}</div>
+                </div>
+              </div>
+              <div><span class="font-semibold text-amber-500">Guidelines:</span> ${beer.guidelines}</div>
+              <div><span class="font-semibold text-amber-500">Ingredients:</span> ${beer.ingredients}</div>
+              <div><span class="font-semibold text-amber-500">History:</span> ${beer.history}</div>
+            </div>
+          `;
 
-      let y = 146;
-      beer.profile.forEach((p) => {
-        ctx.fillStyle = '#F5F5F4';
-        ctx.font = 'bold 14px Inter, sans-serif';
-        ctx.fillText(`${p.label} · ${p.tier}`, 32, y);
-        ctx.fillStyle = '#292524';
-        ctx.fillRect(300, y - 13, 340, 16);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(300, y - 13, Math.min(340, p.weight * 68), 16);
-        y += 42;
-      });
-      ctx.fillStyle = '#78716C';
-      ctx.font = '12px Inter, sans-serif';
-      ctx.fillText('Qualitative sensory swatch — BeerPie', 32, 354);
+          card.querySelector('.facts-btn').addEventListener('click', () => {
+            rt.atlasExpanded[beer.id] = !rt.atlasExpanded[beer.id];
+            renderAtlas();
+          });
+          card.querySelector('.png-btn').addEventListener('click', () => exportPng(beer));
+          wrap.appendChild(card);
+        });
+      };
 
-      const a = document.createElement('a');
-      a.download = `${beer.id}.png`;
-      a.href = c.toDataURL('image/png');
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      state.exportsCount += 1;
-      saveState();
-      checkBadges();
-      toast(`⬇ ${beer.name}`);
-    };
+      const exportPng = (beer) => {
+        const c = document.createElement('canvas');
+        c.width = 680;
+        c.height = 380;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#1C1917';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = beer.color;
+        ctx.fillRect(0, 0, c.width, 12);
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.fillText(`BEERPIE • ${beer.family.toUpperCase()}`, 32, 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 28px Georgia, serif';
+        ctx.fillText(beer.name, 32, 82);
+        ctx.fillStyle = '#A8A29E';
+        ctx.font = '14px Inter, sans-serif';
+        ctx.fillText(`${beer.origin} • ${beer.guidelines}`, 32, 108);
 
-    const renderXp = () => {
-      let cur = RANKS[0];
-      let nxt = null;
-      RANKS.forEach((r, i) => {
-        if (state.xp >= r.minXp) {
-          cur = r;
-          nxt = RANKS[i + 1] || null;
-        }
-      });
-      document.getElementById('xpRankName').textContent = cur.name;
-      document.getElementById('xpTotalText').textContent = `${state.xp} XP`;
-      document.getElementById('xpStreakText').textContent = `🔥 ${state.streak}d`;
-      document.getElementById('xpNextLabel').textContent = nxt ? `${state.xp} / ${nxt.minXp} XP → ${nxt.name}` : 'Max Rank';
-      const pct = nxt ? Math.min(100, Math.max(0, Math.round(((state.xp - cur.minXp) / (nxt.minXp - cur.minXp)) * 100))) : 100;
-      document.getElementById('xpBarFill').style.width = `${pct}%`;
-      document.getElementById('xpMiniStats').textContent = `Rounds: ${state.roundsPlayed} • Hits: ${state.correctTotal} • Exports: ${state.exportsCount}`;
+        let y = 146;
+        beer.profile.forEach((p) => {
+          ctx.fillStyle = '#F5F5F4';
+          ctx.font = 'bold 14px Inter, sans-serif';
+          ctx.fillText(`${p.label} · ${p.tier}`, 32, y);
+          ctx.fillStyle = '#292524';
+          ctx.fillRect(300, y - 13, 340, 16);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(300, y - 13, Math.min(340, p.weight * 68), 16);
+          y += 42;
+        });
+        ctx.fillStyle = '#78716C';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('Qualitative sensory swatch — BeerPie', 32, 354);
 
-      const bWrap = document.getElementById('badgesWrap');
-      bWrap.innerHTML = '';
-      BADGES.forEach((b) => {
-        const un = state.unlockedBadges.includes(b.id);
-        const el = document.createElement('div');
-        el.className = `p-3 rounded-2xl border ${
-          un ? 'border-amber-500/60 bg-amber-950/25' : 'border-stone-800 bg-stone-900/50 opacity-50'
-        } flex items-center gap-2.5`;
-        el.innerHTML = `<span class="text-xl">${b.icon}</span><div><div class="text-xs font-bold">${b.title}</div><div class="text-[10px] text-stone-400">${un ? 'Unlocked' : 'Locked'}</div></div>`;
-        bWrap.appendChild(el);
-      });
-    };
+        const a = document.createElement('a');
+        a.download = `${beer.id}.png`;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        state.exportsCount += 1;
+        saveState();
+        checkBadges();
+        toast(`⬇ ${beer.name}`);
+      };
 
-    const rebuildDrawerFamilies = () => {
-      const box = document.getElementById('drawerFamilyList');
-      box.innerHTML = '';
-      FAMILIES.forEach((f) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${
-          rt.family === f ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-200 hover:bg-stone-700'
-        }`;
-        b.textContent = f;
-        b.addEventListener('click', () => {
-          rt.family = f;
-          rebuildDrawerFamilies();
+      const renderXp = () => {
+        let cur = RANKS[0];
+        let nxt = null;
+        RANKS.forEach((r, i) => {
+          if (state.xp >= r.minXp) {
+            cur = r;
+            nxt = RANKS[i + 1] || null;
+          }
+        });
+        document.getElementById('xpRankName').textContent = cur.name;
+        document.getElementById('xpTotalText').textContent = `${state.xp} XP`;
+        document.getElementById('xpStreakText').textContent = `🔥 ${state.streak}d`;
+        document.getElementById('xpNextLabel').textContent = nxt ? `${state.xp} / ${nxt.minXp} XP → ${nxt.name}` : 'Max Rank';
+        const pct = nxt ? Math.min(100, Math.max(0, Math.round(((state.xp - cur.minXp) / (nxt.minXp - cur.minXp)) * 100))) : 100;
+        document.getElementById('xpBarFill').style.width = `${pct}%`;
+        document.getElementById('xpMiniStats').textContent = `Rounds: ${state.roundsPlayed} • Hits: ${state.correctTotal} • Exports: ${state.exportsCount}`;
+
+        const bWrap = document.getElementById('badgesWrap');
+        bWrap.innerHTML = '';
+        BADGES.forEach((b) => {
+          const un = state.unlockedBadges.includes(b.id);
+          const el = document.createElement('div');
+          el.className = `p-3 rounded-2xl border ${
+            un ? 'border-amber-500/60 bg-amber-950/25' : 'border-stone-800 bg-stone-900/50 opacity-50'
+          } flex items-center gap-2.5`;
+          el.innerHTML = `<span class="text-xl">${b.icon}</span><div><div class="text-xs font-bold">${b.title}</div><div class="text-[10px] text-stone-400">${un ? 'Unlocked' : 'Locked'}</div></div>`;
+          bWrap.appendChild(el);
+        });
+      };
+
+      const rebuildDrawerFamilies = () => {
+        const box = document.getElementById('drawerFamilyList');
+        box.innerHTML = '';
+        FAMILIES.forEach((f) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `w-full text-left px-3 py-2 rounded-xl text-xs font-semibold ${
+            rt.family === f ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-200 hover:bg-stone-700'
+          }`;
+          b.textContent = f;
+          b.addEventListener('click', () => {
+            rt.family = f;
+            rebuildDrawerFamilies();
+            setDrawerOpen(false);
+            showSection('quiz');
+            startRound();
+          });
+          box.appendChild(b);
+        });
+      };
+
+      const copyTextFromBox = (boxId) => {
+        const box = document.getElementById(boxId);
+        box.select();
+        box.setSelectionRange(0, box.value.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch {}
+        toast(ok ? '📋 Copied' : 'Select & copy');
+      };
+
+      const wireEvents = () => {
+        document.getElementById('brandBtn').addEventListener('click', () => {
+          showSection('quiz');
+          startRound();
+        });
+        document.getElementById('drawerNewFlightBtn').addEventListener('click', () => {
           setDrawerOpen(false);
           showSection('quiz');
           startRound();
         });
-        box.appendChild(b);
-      });
-    };
-
-    // Event Wiring
-    document.getElementById('brandBtn').addEventListener('click', () => {
-      showSection('quiz');
-      startRound();
-    });
-    document.getElementById('drawerNewFlightBtn').addEventListener('click', () => {
-      setDrawerOpen(false);
-      showSection('quiz');
-      startRound();
-    });
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      state.dark = !state.dark;
-      saveState();
-      applyTheme();
-    });
-    document.getElementById('atlasIconBtn').addEventListener('click', () => showSection('atlas'));
-    document.getElementById('drawerXpBtn').addEventListener('click', () => showSection('xp'));
-    document.getElementById('menuDrawerBtn').addEventListener('click', () => {
-      rebuildDrawerFamilies();
-      setDrawerOpen(true);
-    });
-    document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawerOpen(false));
-    document.getElementById('drawerBackdrop').addEventListener('click', () => setDrawerOpen(false));
-    document.getElementById('drawerOpenAtlasBtn').addEventListener('click', () => showSection('atlas'));
-    document.getElementById('backFromAtlasBtn').addEventListener('click', () => showSection('quiz'));
-    document.getElementById('backFromXpBtn').addEventListener('click', () => showSection('quiz'));
-
-    document.querySelectorAll('.d-mode').forEach((b) => {
-      b.addEventListener('click', () => {
-        rt.mode = b.dataset.mode;
-        document.querySelectorAll('.d-mode').forEach((x) => {
-          x.className = `d-mode px-3 py-2 rounded-xl text-xs font-semibold ${
-            x.dataset.mode === rt.mode ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-200 hover:bg-stone-700'
-          }`;
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          state.dark = !state.dark;
+          saveState();
+          applyTheme();
         });
-        setDrawerOpen(false);
-        showSection('quiz');
-        startRound();
-      });
-    });
-
-    document.querySelectorAll('.d-focus').forEach((b) => {
-      b.addEventListener('click', () => {
-        rt.focus = b.dataset.focus;
-        document.querySelectorAll('.d-focus').forEach((x) => {
-          x.className = `d-focus px-3 py-2 rounded-xl text-xs font-semibold ${
-            x.dataset.focus === rt.focus ? 'bg-stone-100 text-stone-950' : 'bg-stone-800 text-stone-200 hover:bg-stone-700'
-          }`;
+        document.getElementById('atlasIconBtn').addEventListener('click', () => showSection('atlas'));
+        document.getElementById('drawerXpBtn').addEventListener('click', () => showSection('xp'));
+        document.getElementById('menuDrawerBtn').addEventListener('click', () => {
+          rebuildDrawerFamilies();
+          setDrawerOpen(true);
         });
-        setDrawerOpen(false);
-        showSection('quiz');
-        startRound();
-      });
-    });
+        document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawerOpen(false));
+        document.getElementById('drawerBackdrop').addEventListener('click', () => setDrawerOpen(false));
+        document.getElementById('drawerOpenAtlasBtn').addEventListener('click', () => showSection('atlas'));
+        document.getElementById('backFromAtlasBtn').addEventListener('click', () => showSection('quiz'));
+        document.getElementById('backFromXpBtn').addEventListener('click', () => showSection('quiz'));
 
-    document.getElementById('nextBtn').addEventListener('click', nextStep);
-    document.getElementById('replayBtn').addEventListener('click', startRound);
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      const box = document.getElementById('shareBox');
-      box.select();
-      box.setSelectionRange(0, box.value.length);
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch {}
-      toast(ok ? '📋 Copied' : 'Select & copy');
-    });
+        document.querySelectorAll('.d-mode').forEach((b) => {
+          b.addEventListener('click', () => {
+            rt.mode = b.dataset.mode;
+            document.querySelectorAll('.d-mode').forEach((x) => {
+              x.className = `d-mode px-3 py-2 rounded-xl text-xs font-semibold ${
+                x.dataset.mode === rt.mode ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-200 hover:bg-stone-700'
+              }`;
+            });
+            setDrawerOpen(false);
+            showSection('quiz');
+            startRound();
+          });
+        });
 
-    document.getElementById('atlasJumpBtn').addEventListener('click', () => {
-      const q = rt.questions[rt.idx];
-      if (q) {
-        rt.atlasQuery = q.beer.name;
-        document.getElementById('atlasSearch').value = q.beer.name;
-      }
-      showSection('atlas');
-    });
-    document.getElementById('atlasSearch').addEventListener('input', (e) => {
-      rt.atlasQuery = e.target.value;
-      renderAtlas();
-    });
+        document.querySelectorAll('.d-focus').forEach((b) => {
+          b.addEventListener('click', () => {
+            rt.focus = b.dataset.focus;
+            document.querySelectorAll('.d-focus').forEach((x) => {
+              x.className = `d-focus px-3 py-2 rounded-xl text-xs font-semibold ${
+                x.dataset.focus === rt.focus ? 'bg-stone-100 text-stone-950' : 'bg-stone-800 text-stone-200 hover:bg-stone-700'
+              }`;
+            });
+            setDrawerOpen(false);
+            showSection('quiz');
+            startRound();
+          });
+        });
 
-    document.getElementById('resetDataBtn').addEventListener('click', (e) => {
-      if (!rt.confirmReset) {
-        rt.confirmReset = true;
-        e.target.textContent = 'Confirm?';
-        setTimeout(() => {
+        document.getElementById('nextBtn').addEventListener('click', nextStep);
+        document.getElementById('prevLevelBtn').addEventListener('click', () => goToLevel(rt.idx - 1));
+        document.getElementById('browseNextBtn').addEventListener('click', () => goToLevel(rt.idx + 1));
+        document.getElementById('prevLevelIdleBtn').addEventListener('click', () => goToLevel(rt.idx - 1));
+        document.getElementById('nextLevelIdleBtn').addEventListener('click', () => goToLevel(rt.idx + 1));
+        document.getElementById('sumPrevBtn').addEventListener('click', () => goToLevel(Math.max(0, rt.questions.length - 1)));
+        document.getElementById('replayBtn').addEventListener('click', startRound);
+        document.getElementById('copyBtn').addEventListener('click', () => copyTextFromBox('shareBox'));
+        document.getElementById('drawerCopyBtn').addEventListener('click', () => copyTextFromBox('drawerShareBox'));
+
+        document.getElementById('atlasJumpBtn').addEventListener('click', () => {
+          const q = rt.questions[rt.idx];
+          if (q) {
+            rt.atlasQuery = q.beer.name;
+            document.getElementById('atlasSearch').value = q.beer.name;
+          }
+          showSection('atlas');
+        });
+        document.getElementById('atlasSearch').addEventListener('input', (e) => {
+          rt.atlasQuery = e.target.value;
+          renderAtlas();
+        });
+
+        document.getElementById('resetDataBtn').addEventListener('click', (e) => {
+          if (!rt.confirmReset) {
+            rt.confirmReset = true;
+            e.target.textContent = 'Confirm?';
+            setTimeout(() => {
+              rt.confirmReset = false;
+              e.target.textContent = 'Reset';
+            }, 3000);
+            return;
+          }
           rt.confirmReset = false;
           e.target.textContent = 'Reset';
-        }, 3000);
-        return;
-      }
-      rt.confirmReset = false;
-      e.target.textContent = 'Reset';
-      localStorage.removeItem(STORE_KEY);
-      state = loadState();
-      applyTheme();
-      syncHud();
-      renderXp();
-      toast('Reset');
-    });
+          localStorage.removeItem(STORE_KEY);
+          state = loadState();
+          applyTheme();
+          syncHud();
+          renderXp();
+          toast('Reset');
+        });
+      };
 
-    applyTheme();
-    startRound();
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          wireEvents();
+          applyTheme();
+          startRound();
+        } catch {
+          try {
+            renderPie(BEERS[0]);
+            setSliceStrip(BEERS[0].profile[0]);
+          } catch {}
+        }
+      });
+    })();
   </script>
 </body>
 </html>
