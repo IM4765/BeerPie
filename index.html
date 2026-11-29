@@ -562,6 +562,34 @@
       user-select: none;
     }
 
+    .compare-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(6px, 1.2vw, 12px);
+      width: 100%;
+    }
+
+    .compare-pie-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .compare-pie-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(10px, 1.3vw, 11.5px);
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
     .pie-slice {
       cursor: pointer;
       stroke: var(--chart-bg);
@@ -792,6 +820,16 @@
 
           <div class="chart-box">
             <svg id="beerPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Commercial beer formulation pie chart"></svg>
+            <div id="comparePiesBox" class="hidden compare-charts-grid" aria-label="Side-by-side beer formulation comparison charts">
+              <div class="compare-pie-card">
+                <span class="compare-pie-label">Pie Left</span>
+                <svg id="compareLeftPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Left beer formulation pie chart"></svg>
+              </div>
+              <div class="compare-pie-card">
+                <span class="compare-pie-label">Pie Right</span>
+                <svg id="compareRightPieSvg" class="beer-pie-svg" viewBox="0 0 760 410" role="img" aria-label="Right beer formulation pie chart"></svg>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -2381,9 +2419,24 @@
 
       function renderPieChartForCurrentRound() {
         try {
-          const svg = document.getElementById("beerPieSvg");
-          const beer = getCurrentBeer();
-          buildPieIntoSvg(svg, beer, state.mode === "compare");
+          const singleSvg = document.getElementById("beerPieSvg");
+          const compareBox = document.getElementById("comparePiesBox");
+          const leftSvg = document.getElementById("compareLeftPieSvg");
+          const rightSvg = document.getElementById("compareRightPieSvg");
+
+          if (state.mode === "compare") {
+            singleSvg?.classList.add("hidden");
+            compareBox?.classList.remove("hidden");
+            const leftBeer = BEERS[roundState.compareLeftIndex] || getCurrentBeer();
+            const rightBeer = BEERS[roundState.compareRightIndex] || BEERS[(roundState.compareLeftIndex + 1) % BEERS.length];
+            buildPieIntoSvg(leftSvg, leftBeer, true);
+            buildPieIntoSvg(rightSvg, rightBeer, true);
+          } else {
+            compareBox?.classList.add("hidden");
+            singleSvg?.classList.remove("hidden");
+            const beer = getCurrentBeer();
+            buildPieIntoSvg(singleSvg, beer, false);
+          }
         } catch (err) {
           console.error("Pie chart render error:", err);
         }
@@ -2514,6 +2567,7 @@
         } else {
           modeBadge.textContent = "COMP";
           promptEl.textContent = "Compare Two Pies";
+          mcqBox.innerHTML = "";
           compareBox.classList.remove("hidden");
           document.getElementById("comparePickA").disabled = false;
           document.getElementById("comparePickB").disabled = false;
