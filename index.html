@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     /* =======================================================================
-       THEME TOKENS & STYLING (4 TAPROOM ATMOSPHERES)
+       THEME TOKENS & TAPROOM LIGHTING ATMOSPHERES
        ======================================================================= */
     :root {
       --bg-primary: #090b10;
@@ -110,20 +110,20 @@
       transform: scale(0.97);
     }
 
-    /* Reliable non-zero height & aspect ratio for SVG pie charts (#pieSvg & #atlasPieSvg) */
+    /* Explicit SVG dimensions & aspect ratio so #pieSvg and #atlasPieSvg always render visibly */
     .pie-chart-svg {
       display: block;
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       height: auto;
-      aspect-ratio: 720 / 360;
-      min-height: 250px;
+      aspect-ratio: 760 / 360;
+      min-height: 260px;
       overflow: visible;
     }
 
     .pie-slice-group,
     .callout-group {
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
       cursor: pointer;
     }
     .pie-slice-group:hover path {
@@ -162,7 +162,7 @@
 </head>
 <body data-theme="speakeasy" class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- Toast Notification Banner -->
+  <!-- Toast Banner -->
   <div id="toastBanner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-2xl border border-white/15 bg-slate-900/95 text-white backdrop-blur-md flex items-center gap-2 max-w-[92vw]">
     <span id="toastIcon">🍺</span>
     <span id="toastText" class="truncate">Notification</span>
@@ -176,7 +176,7 @@
         <button id="modalCloseBtn" class="w-8 h-8 rounded-lg surface-elevated text-slate-300 hover:text-white font-bold" aria-label="Close summary">✕</button>
       </div>
       <h2 id="modalTitle" class="font-serif-title text-3xl font-bold text-white">Time Up!</h2>
-      <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-300">Here is your brewing ratio performance breakdown.</p>
+      <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-300">Here is your brewing grist &amp; ratio performance breakdown.</p>
       <div class="grid grid-cols-3 gap-2 text-center">
         <div class="p-3 rounded-xl surface-elevated">
           <div class="text-[10px] uppercase text-slate-400">Score</div>
@@ -205,16 +205,16 @@
         <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl shrink-0 flex items-center justify-center border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-black/40 to-orange-500/15 shadow-md">
           <svg class="w-5 h-5 sm:w-7 sm:h-7" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="beerGoldGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <linearGradient id="beerPieEmblemGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FEF3C7"/>
                 <stop offset="50%" stop-color="#F59E0B"/>
                 <stop offset="100%" stop-color="#B45309"/>
               </linearGradient>
             </defs>
-            <circle cx="20" cy="20" r="15" stroke="url(#beerGoldGrad)" stroke-width="1.4" stroke-opacity="0.65"/>
-            <path d="M 11 14 H 26 V 30 H 11 Z" fill="#F59E0B" fill-opacity="0.85" stroke="url(#beerGoldGrad)" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="15" stroke="url(#beerPieEmblemGrad)" stroke-width="1.4" stroke-opacity="0.65"/>
+            <path d="M 11 14 H 26 V 30 H 11 Z" fill="#F59E0B" fill-opacity="0.85" stroke="url(#beerPieEmblemGrad)" stroke-width="1.5"/>
             <path d="M 10 14 C 10 10, 15 9, 18.5 11 C 21 9, 27 10, 27 14 Z" fill="#FFFBEB"/>
-            <path d="M 26 17 H 30 C 31.8 17, 32.5 25, 30 26.5 H 26" stroke="url(#beerGoldGrad)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M 26 17 H 30 C 31.8 17, 32.5 25, 30 26.5 H 26" stroke="url(#beerPieEmblemGrad)" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="min-w-0">
@@ -222,7 +222,7 @@
             <h1 class="brand-wordmark font-bold text-xs sm:text-xl leading-none whitespace-nowrap">BEERPIE</h1>
             <span id="headerTotalBadge" class="hidden md:inline-flex text-[10px] font-mono-code uppercase tracking-wider px-1.5 py-0.5 rounded accent-pill">552</span>
           </div>
-          <p class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">Global Beer Ratio &amp; Brewing Color Atlas</p>
+          <p class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">552-Style Global Beer Ratio &amp; Brewing Color Atlas</p>
         </div>
       </div>
 
@@ -232,14 +232,14 @@
         <button id="navAtlasBtn" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap">Atlas (<span id="navAtlasCount">552</span>)</button>
       </nav>
 
-      <!-- Share & Drawer Triggers -->
+      <!-- Share & Slide-Out Cellarhand Drawer Trigger -->
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <button id="shareBtn" title="Share Progress" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95" aria-label="Share">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
           </svg>
         </button>
-        <button id="openDrawerBtn" title="Menu, Modes, Filters &amp; Themes" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95 flex items-center gap-1.5" aria-label="Menu">
+        <button id="openDrawerBtn" title="Cellarhand Drawer: Modes, SRM, Categories, Themes &amp; Badges" class="p-2 sm:p-2.5 rounded-xl surface-elevated hover:border-white/25 text-slate-200 transition active:scale-95 flex items-center gap-1.5" aria-label="Cellarhand Drawer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -269,12 +269,12 @@
       <!-- Main Puzzle Card -->
       <div class="surface-card p-3 sm:p-6 relative overflow-hidden space-y-2.5 sm:space-y-3">
 
-        <!-- Top Status & Quick Controls -->
+        <!-- Top Status & Quick Action Strip -->
         <div class="flex items-center justify-between gap-1.5 flex-wrap">
           <div class="flex items-center gap-1.5 text-xs font-mono-code">
             <span class="px-2.5 py-1 rounded-xl surface-elevated text-amber-400 font-semibold">★ <span id="hudScore">0</span></span>
             <span class="px-2.5 py-1 rounded-xl surface-elevated text-emerald-400 font-semibold">🔥 <span id="hudStreak">0</span></span>
-            <button id="activePoolPillBtn" title="Open Category &amp; Mode Menu" class="px-2.5 py-1 rounded-xl surface-elevated text-[11px] font-sans font-medium text-slate-300 hover:border-amber-400/50 truncate max-w-[145px] sm:max-w-[230px]">
+            <button id="activePoolPillBtn" title="Open Cellarhand Drawer" class="px-2.5 py-1 rounded-xl surface-elevated text-[11px] font-sans font-medium text-slate-300 hover:border-amber-400/50 truncate max-w-[148px] sm:max-w-[235px]">
               <span id="activePoolLabel">All 552</span>
             </button>
           </div>
@@ -284,31 +284,31 @@
               <span id="quickInputIcon">⌨️</span>
               <span id="quickInputLabel">Typing</span>
             </button>
-            <button id="fanOutBtn" title="Explode / Fan Out Slices" class="px-2.5 py-1 rounded-xl surface-elevated hover:border-white/25 text-[11px] font-semibold text-slate-200 flex items-center gap-1 transition">
+            <button id="fanOutBtn" title="Fan Out Slices" class="px-2.5 py-1 rounded-xl surface-elevated hover:border-white/25 text-[11px] font-semibold text-slate-200 flex items-center gap-1 transition">
               <span>💥</span>
-              <span id="fanOutBtnText" class="hidden sm:inline">Fan Out</span>
+              <span id="fanOutBtnText">Fan Out Slices</span>
             </button>
           </div>
         </div>
 
-        <!-- SVG Pie Chart (#pieSvg) with Leader Callouts -->
+        <!-- Solid SVG Pie Chart (#pieSvg) with External Leader Callouts -->
         <div class="flex flex-col items-center justify-center">
-          <div class="relative w-full max-w-[720px] min-h-[250px] sm:min-h-[340px] flex items-center justify-center select-none">
-            <svg id="pieSvg" viewBox="-360 -180 720 360" width="720" height="360" class="pie-chart-svg drop-shadow-2xl"></svg>
+          <div class="relative w-full max-w-[760px] min-h-[260px] sm:min-h-[345px] flex items-center justify-center select-none">
+            <svg id="pieSvg" viewBox="-380 -180 760 360" width="760" height="360" class="pie-chart-svg drop-shadow-2xl"></svg>
           </div>
 
-          <!-- Slice Inspector Strip -->
-          <div id="sliceInspectorPill" class="mt-1 px-3 py-1 rounded-full surface-elevated text-[11px] sm:text-xs flex items-center gap-2 text-slate-300 border border-white/10 max-w-full">
+          <!-- Slice Inspector Pill -->
+          <div id="sliceInspectorPill" class="mt-1 px-3 py-1 rounded-full surface-elevated text-xs flex items-center gap-2 text-slate-200 border border-white/10 max-w-full">
             <span id="sliceSwatchDot" class="w-2.5 h-2.5 rounded-full inline-block bg-slate-500 shrink-0"></span>
             <span id="sliceInspectorText" class="truncate">Tap slice or label to inspect ingredient &amp; 0.1% micro-addition</span>
           </div>
         </div>
 
-        <!-- Origin, Glass & ABV Hint Strip -->
-        <div id="originGlassHintBox" class="hidden p-2.5 rounded-xl accent-pill text-[11px] sm:text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+        <!-- Origin & Glass Lifeline Strip -->
+        <div id="originGlassHintBox" class="hidden p-2.5 rounded-xl accent-pill text-xs flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
           <span>🌍 <strong id="hintOriginVal">—</strong></span>
           <span>🍺 <strong id="hintGlassVal">—</strong></span>
-          <span>📊 <strong id="hintAbvMethodVal">—</strong></span>
+          <span>📊 <strong id="hintAbvSrmVal">—</strong></span>
         </div>
 
         <!-- Lifelines Row -->
@@ -354,8 +354,8 @@
             <div class="flex items-center gap-2 min-w-0">
               <span id="verdictBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">Correct!</span>
               <div class="min-w-0">
-                <h3 id="revealedName" class="font-serif-title text-2xl sm:text-3xl font-bold text-white leading-tight truncate">West Coast IPA</h3>
-                <p id="revealedMeta" class="text-[11px] text-slate-400 truncate">American &amp; Modern IPAs • California, USA • 6.8% ABV</p>
+                <h3 id="revealedName" class="font-serif-title text-2xl sm:text-3xl font-bold text-white leading-tight truncate">Czech Pilsner</h3>
+                <p id="revealedMeta" class="text-[11px] text-slate-400 truncate">German &amp; Central European Lagers • Plzeň • 4.8% ABV • 4 SRM</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -414,7 +414,7 @@
       <div class="surface-card p-3 sm:p-4 space-y-2.5">
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
-            <input id="atlasSearchInput" type="text" placeholder="Search all 552 beer styles, malts, hops, origins, vessels..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <input id="atlasSearchInput" type="text" placeholder="Search all 552 beer styles, malts, hops, yeast, origins, vessels..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
             </svg>
@@ -430,9 +430,9 @@
       <div id="atlasDetailCard" class="surface-card p-3.5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-white/10">
           <div class="min-w-0">
-            <span id="atlasBeerCategory" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold accent-pill mb-1">American &amp; Modern IPAs</span>
-            <h2 id="atlasBeerTitle" class="font-serif-title text-2xl sm:text-4xl font-bold text-white truncate">West Coast IPA</h2>
-            <p id="atlasBeerSubtitle" class="text-xs text-slate-400 mt-0.5">California, USA • 6.8% ABV</p>
+            <span id="atlasBeerCategory" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold accent-pill mb-1">German &amp; Central European Lagers</span>
+            <h2 id="atlasBeerTitle" class="font-serif-title text-2xl sm:text-4xl font-bold text-white truncate">Czech Pilsner</h2>
+            <p id="atlasBeerSubtitle" class="text-xs text-slate-400 mt-0.5">Plzeň • 4.8% ABV • 4 SRM</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="atlasPrevBtn" class="px-2.5 py-1.5 rounded-xl surface-elevated hover:border-white/30 text-xs font-semibold text-white">◀</button>
@@ -443,13 +443,13 @@
         </div>
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
-          <!-- Theme-Adaptive Glassware Canvas -->
+          <!-- Theme-Adaptive Canvas Beer Vessel -->
           <div class="xl:col-span-4 rounded-2xl bg-black/35 border border-white/10 p-3.5 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Vessel &amp; Pour</span>
-              <span id="atlasGlassBadge" class="text-[10px] font-mono-code text-amber-300 text-right truncate">Pilsner Glass • Cold Pour</span>
+              <span id="atlasGlassBadge" class="text-[10px] font-mono-code text-amber-300 text-right truncate">Pilsner Glass • 4 SRM</span>
             </div>
-            <div class="flex items-center justify-center my-1 min-h-[240px]">
+            <div class="flex items-center justify-center my-1 min-h-[245px]">
               <canvas id="atlasGlassCanvas" width="320" height="250" class="w-full max-w-[320px] h-[250px] rounded-xl"></canvas>
             </div>
             <p id="atlasBeerNotes" class="text-xs text-slate-300 leading-relaxed bg-white/5 p-2.5 rounded-xl border border-white/5"></p>
@@ -465,14 +465,14 @@
               </div>
             </div>
             <div class="flex flex-col md:flex-row items-center gap-2.5 my-auto py-1">
-              <div class="w-full md:w-[66%] min-h-[250px] flex items-center justify-center">
-                <svg id="atlasPieSvg" viewBox="-360 -180 720 360" width="720" height="360" class="pie-chart-svg cursor-pointer"></svg>
+              <div class="w-full md:w-[66%] min-h-[260px] flex items-center justify-center">
+                <svg id="atlasPieSvg" viewBox="-380 -180 760 360" width="760" height="360" class="pie-chart-svg cursor-pointer"></svg>
               </div>
-              <div id="atlasLegendList" class="flex-1 w-full space-y-1 max-h-[255px] overflow-y-auto pr-0.5"></div>
+              <div id="atlasLegendList" class="flex-1 w-full space-y-1 max-h-[260px] overflow-y-auto pr-0.5"></div>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs">
-              <div class="truncate"><span class="text-slate-400">Fermentation:</span> <strong id="atlasMethodVal" class="text-white">Ale Fermented</strong></div>
-              <div class="truncate"><span class="text-slate-400">Profile:</span> <strong id="atlasGarnishVal" class="text-white">Pine, Citrus &amp; Crisp Bitterness</strong></div>
+              <div class="truncate"><span class="text-slate-400">Yeast / Ferm:</span> <strong id="atlasYeastVal" class="text-white">Lager Yeast</strong></div>
+              <div class="truncate"><span class="text-slate-400">Hops / Profile:</span> <strong id="atlasHopsVal" class="text-white">Saaz Noble Hops</strong></div>
             </div>
           </div>
         </div>
@@ -489,15 +489,15 @@
     </section>
   </main>
 
-  <!-- ==================== SLIDE-OUT BREWMASTER DRAWER ==================== -->
+  <!-- ==================== SLIDE-OUT CELLARHAND DRAWER ==================== -->
   <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 bg-black/70 backdrop-blur-sm z-40"></div>
   <aside id="brewmasterDrawer" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md z-50 border-l border-white/15 overflow-y-auto p-4 sm:p-5 space-y-4" style="background-color: var(--bg-secondary);">
     <div class="flex items-center justify-between border-b border-white/10 pb-3">
       <div>
-        <h2 class="font-serif-title text-2xl font-bold text-white">Brewmaster Menu</h2>
-        <p class="text-[11px] text-slate-400">Modes, input style, category pool, taproom themes &amp; badges</p>
+        <h2 class="font-serif-title text-2xl font-bold text-white">Cellarhand Drawer</h2>
+        <p class="text-[11px] text-slate-400">Modes, input style, SRM &amp; category filters, themes &amp; badges</p>
       </div>
-      <button id="closeDrawerBtn" class="w-9 h-9 rounded-xl surface-elevated text-slate-300 hover:text-white flex items-center justify-center font-bold" aria-label="Close menu">✕</button>
+      <button id="closeDrawerBtn" class="w-9 h-9 rounded-xl surface-elevated text-slate-300 hover:text-white flex items-center justify-center font-bold" aria-label="Close drawer">✕</button>
     </div>
 
     <!-- Game Mode Selector -->
@@ -520,10 +520,21 @@
       </div>
     </div>
 
+    <!-- SRM Color Profile Filter -->
+    <div class="space-y-1.5">
+      <label for="drawerSrmSelect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">SRM Color Profile</label>
+      <select id="drawerSrmSelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
+        <option value="all">All SRM Color Profiles</option>
+        <option value="pale">Pale &amp; Straw (1–6 SRM)</option>
+        <option value="amber">Amber &amp; Copper (7–17 SRM)</option>
+        <option value="dark">Brown, Stout &amp; Black (18+ SRM)</option>
+      </select>
+    </div>
+
     <!-- Category Pool Filter -->
     <div class="space-y-1.5">
       <div class="flex items-center justify-between">
-        <label for="drawerCategorySelect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Category Pool</label>
+        <label for="drawerCategorySelect" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Category Pool (12 x 46 = 552)</label>
         <button id="drawerResetFiltersBtn" class="text-[11px] text-amber-400 hover:underline font-medium">All 552</button>
       </div>
       <select id="drawerCategorySelect" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400">
@@ -536,8 +547,8 @@
     <div class="p-3.5 rounded-2xl surface-card space-y-2">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-mono-code uppercase tracking-wider text-amber-400">Brewing Rank</span>
-          <h3 id="drawerRankTitle" class="text-base font-bold text-white">Cellarhand Apprentice</h3>
+          <span class="text-[10px] font-mono-code uppercase tracking-wider text-amber-400">Cellarhand Rank</span>
+          <h3 id="drawerRankTitle" class="text-base font-bold text-white">Apprentice Cellarhand</h3>
         </div>
         <span id="drawerXpLabel" class="font-mono-code text-xs text-amber-300 font-semibold">0 / 300 XP</span>
       </div>
@@ -602,80 +613,80 @@
     // 1. COMPLETE 552-STYLE GLOBAL BEER DATABASE (12 CATEGORIES x 46 = 552)
     // =========================================================================
     const CATEGORIES = [
-      "Crisp & Pale Lagers",
-      "Amber, Bock & Dark Lagers",
-      "British & Irish Ales",
-      "Wheat & Belgian Ales",
-      "American & Modern IPAs",
-      "Stouts & Porters",
-      "Sour, Wild & Farmhouse Ales",
-      "Strong, Abbey & Spiced Beers",
-      "East & Southeast Asian Beers",
-      "Middle Eastern, South Asian & African Beers",
-      "Latin American & Caribbean Beers",
-      "Non-Alcoholic & Low-ABV Craft Beers"
+      "German & Central European Lagers",
+      "Belgian/Trappist/Farmhouse Ales",
+      "British/Irish/Scottish Ales",
+      "American & Modern Craft Ales",
+      "Wheat/Rye/Specialty Grains",
+      "Lambic/Wild/Barrel-Aged Beers",
+      "Smoked/Spiced/Gruit/Botanical Beers",
+      "Fruit/Pastry/Experimental Beers",
+      "East & Southeast Asian Brews",
+      "African/Middle Eastern/South Asian Brews",
+      "Latin American & Caribbean Chicha/Beers",
+      "Non-Alcoholic & Hop Water Brews"
     ];
 
     const RAW_SEED_BEERS = [
-      ["Czech Pilsner (Světlý Ležák)", "Crisp & Pale Lagers", "Plzeň, Czechia", 1842, 4.8, "pilsner", "Bottom-Fermented Lager", "Saaz Noble Hop & Soft Malt", "Golden-straw lager born in Plzeň with pillowy white foam, bready Moravian malt, and spicy Saaz hops.", [[76.0, "#FACC15", "Moravian Pilsner Malt"], [14.0, "#E0F2FE", "Soft Plzeň Brewing Water"], [6.5, "#16A34A", "Saaz Noble Hops"], [3.5, "#FFFBEB", "Dense Creamy Foam"]]],
-      ["German Helles", "Crisp & Pale Lagers", "Munich, Germany", 1894, 5.0, "mug", "Bottom-Fermented Lager", "Soft Malt & Gentle Hallertau", "Bavarian pale lager celebrating sweet grain, honeyed malt depth, and restrained noble hop bitterness.", [[79.0, "#FDE047", "German Pilsner Malt"], [13.0, "#E0F2FE", "Munich Brewing Water"], [5.0, "#65A30D", "Hallertau Mittelfrüh Hops"], [3.0, "#FFFBEB", "White Lager Head"]]],
-      ["Dortmunder Export", "Crisp & Pale Lagers", "Dortmund, Germany", 1873, 5.5, "mug", "Bottom-Fermented Lager", "Balanced Malt & Mineral Snap", "Full-bodied German pale export lager with slightly higher sulfate/carbonate mineral balance and crisp finish.", [[74.0, "#FACC15", "Pilsner & Carapils Malt"], [16.0, "#E0F2FE", "Dortmund Mineral Water"], [6.5, "#16A34A", "Noble Continental Hops"], [3.5, "#FFFBEB", "Crisp White Foam"]]],
-      ["Kellerbier / Zwickelbier", "Crisp & Pale Lagers", "Franconia, Germany", 1500, 5.2, "mug", "Unfiltered Lager", "Rustic Grain & Fresh Hop", "Unfiltered cellar lager poured young with hazy yeast suspension, fresh bread dough, and floral hops.", [[75.0, "#EAB308", "Unfiltered Pilsner Malt"], [15.0, "#FEF3C7", "Active Lager Yeast & Water"], [6.5, "#16A34A", "Franconian Hops"], [3.5, "#FFFBEB", "Velvety Cellar Foam"]]],
+      ["Czech Pilsner (Světlý Ležák)", "German & Central European Lagers", "Plzeň, Czechia", 4.8, 4, "pilsner", "Bohemian Lager Yeast", "Saaz Noble Hops", "Crisp golden-straw lager with bready Moravian malt, dense foam, and spicy Saaz bitterness.", [[76.0, "#FACC15", "Floor-Malted Bohemian Pilsner"], [14.0, "#E0F2FE", "Soft Plzeň Brewing Water"], [6.5, "#16A34A", "Saaz Noble Hops"], [3.5, "#FFFBEB", "Dense Lager Foam"]]],
+      ["Munich Helles", "German & Central European Lagers", "Munich, Germany", 5.0, 4, "mug", "Bavarian Lager Yeast", "Hallertau Mittelfrüh", "Sweet bready Bavarian pale lager balancing soft grain with gentle noble hops.", [[79.0, "#FDE047", "German Pilsner Malt"], [13.0, "#E0F2FE", "Munich Brewing Water"], [5.0, "#65A30D", "Hallertau Mittelfrüh Hops"], [3.0, "#FFFBEB", "Crisp White Head"]]],
+      ["Munich Dunkel", "German & Central European Lagers", "Bavaria, Germany", 5.2, 18, "mug", "Munich Lager Yeast", "Hallertau Tradition", "Toasted Munich malt with hints of dark bread crust, cocoa, and smooth lager balance.", [[68.0, "#92400E", "Munich Dark Malt"], [18.0, "#B45309", "Pilsner & Melanoidin Malt"], [8.0, "#3E1F0D", "Carafa Roasted Malt"], [3.5, "#16A34A", "Hallertau Tradition Hops"], [2.5, "#FEF3C7", "Tan Lager Foam"]]],
+      ["Doppelbock", "German & Central European Lagers", "Munich, Germany", 7.6, 22, "tulip", "Bavarian Bock Lager Yeast", "Tettnanger & Hallertau", "Rich, high-gravity monastic lager offering dark plum, toffee, and toasted bread warmth.", [[64.0, "#B45309", "Munich & Vienna Malts"], [24.0, "#D97706", "Pilsner Base Malt"], [6.0, "#78350F", "Caramel & Dark Malt"], [3.5, "#16A34A", "Noble Hops"], [2.5, "#FEF3C7", "Creamy Head"]]],
 
-      ["Munich Dunkel", "Amber, Bock & Dark Lagers", "Bavaria, Germany", 1700, 5.2, "mug", "Bottom-Fermented Lager", "Toasted Crust & Dark Chocolate", "Rich dark Bavarian lager showcasing Munich malt, subtle roasted cacao, and clean lager fermentation.", [[68.0, "#92400E", "Munich Dark Malt"], [18.0, "#B45309", "Pilsner & Melanoidin Malt"], [8.0, "#3E1F0D", "Carafa Roasted Malt"], [3.5, "#16A34A", "Hallertau Hops"], [2.5, "#FEF3C7", "Tan Lager Foam"]]],
-      ["Märzen / Oktoberfest", "Amber, Bock & Dark Lagers", "Munich, Germany", 1841, 5.9, "mug", "Bottom-Fermented Lager", "Toasted Bread & Caramel", "Amber-copper festival lager with rich Vienna and Munich malt character and a smooth, dry-leaning finish.", [[54.0, "#D97706", "Vienna Malt"], [28.0, "#B45309", "Munich Malt"], [11.0, "#FACC15", "Pilsner Malt"], [4.0, "#65A30D", "Tettnanger / Hallertau Hops"], [3.0, "#FEF3C7", "Off-White Foam"]]],
-      ["Traditional Bock", "Amber, Bock & Dark Lagers", "Einbeck / Munich", 1350, 6.6, "mug", "Strong Bottom Lager", "Rich Toffee & Plum", "Malted strong lager with deep amber-mahogany hue, warming alcohol, and toasted grain sweetness.", [[64.0, "#B45309", "Munich & Vienna Malts"], [24.0, "#D97706", "Pilsner Base Malt"], [6.0, "#78350F", "Caramel & Dark Malt"], [3.5, "#16A34A", "Noble Hops"], [2.5, "#FEF3C7", "Creamy Head"]]],
-      ["Schwarzbier", "Amber, Bock & Dark Lagers", "Thuringia / Franconia", 1543, 4.9, "pilsner", "Dark Bottom Lager", "Dark Espresso & Crisp Finish", "Pitch-black German lager that drinks surprisingly light and dry with gentle roast and espresso notes.", [[66.0, "#451A03", "Munich & Pilsner Malt"], [18.0, "#E0F2FE", "Soft Brewing Water"], [10.0, "#1C1917", "Dehusked Roasted Malt"], [3.5, "#16A34A", "Spalt / Hallertau Hops"], [2.5, "#FEF3C7", "Light Mocha Foam"]]],
+      ["Belgian Dubbel", "Belgian/Trappist/Farmhouse Ales", "Westmalle, Belgium", 6.8, 17, "chalice", "Trappist Ale Yeast", "East Kent Goldings", "Mahogany abbey ale rich with dark candi sugar, dried fig, caramel, and peppery yeast.", [[66.0, "#78350F", "Pilsner & Munich Malt"], [18.0, "#451A03", "Dark Belgian Candi Sugar"], [11.0, "#92400E", "Special B & CaraMunich"], [5.0, "#FEF3C7", "Rocky Tan Foam"]]],
+      ["Belgian Tripel", "Belgian/Trappist/Farmhouse Ales", "Westmalle, Belgium", 8.6, 5, "chalice", "High-Attenuation Trappist Yeast", "Saaz & Hallertau", "Golden, spicy, high-gravity abbey ale made deceptively smooth with clear candi sugar.", [[74.0, "#FACC15", "Belgian Pilsner Malt"], [16.0, "#FFFBEB", "Clear Belgian Candi Sugar"], [6.0, "#16A34A", "Saaz & Hallertau Hops"], [4.0, "#FFFBEB", "Dense Moussey Head"]]],
+      ["Belgian Saison", "Belgian/Trappist/Farmhouse Ales", "Wallonia, Belgium", 6.2, 6, "tulip", "Farmhouse Saison Yeast", "Styrian Goldings & Saaz", "Peppery, citrusy farmhouse ale that finishes bone-dry with lively effervescence.", [[74.0, "#FACC15", "Pilsner Malt"], [14.0, "#FEF08A", "Wheat & Spelt"], [7.0, "#16A34A", "Saaz & Styrian Hops"], [5.0, "#FFFBEB", "Lacy White Foam"]]],
+      ["Belgian Quadrupel", "Belgian/Trappist/Farmhouse Ales", "Koningshoeven / Belgium", 10.2, 24, "chalice", "Trappist Ale Yeast", "Styrian Goldings", "Deep mahogany monastic ale layered with raisin, date, brown sugar, and warm spice.", [[66.0, "#78350F", "Pilsner & Munich Malts"], [18.0, "#451A03", "Dark Candi Syrup"], [12.0, "#92400E", "Special B & Caramel Malts"], [4.0, "#FEF3C7", "Rich Tan Foam"]]],
 
-      ["English Bitter / ESB", "British & Irish Ales", "Burton-on-Trent, UK", 1850, 5.4, "pint", "Top-Fermented Ale", "Biscuit Malt & Kentish Goldings", "Sessionable to strong British ale balancing toasted biscuit malt, marmalade fruitiness, and earthy hops.", [[76.0, "#D97706", "Maris Otter Pale Ale Malt"], [11.0, "#B45309", "Crystal & Biscuit Malt"], [8.0, "#16A34A", "East Kent Goldings & Fuggle"], [5.0, "#FFFBEB", "Creamy Cask Head"]]],
-      ["English Mild", "British & Irish Ales", "Midlands, UK", 1800, 3.8, "pint", "Top-Fermented Ale", "Caramel Malt & Gentle Hop", "Low-ABV dark or amber British ale prized for drinkability, soft caramel malt, and subtle earthy spice.", [[74.0, "#92400E", "Pale & Mild Ale Malt"], [14.0, "#78350F", "Crystal & Invert Sugar"], [8.0, "#3E1F0D", "Dark Chocolate Malt"], [4.0, "#FFFBEB", "Soft Ale Head"]]],
-      ["Irish Red Ale", "British & Irish Ales", "Ireland", 1700, 4.6, "pint", "Top-Fermented Ale", "Toffee, Berry & Roasted Barley", "Copper-ruby Irish ale with crisp malt sweetness, a touch of roasted barley, and clean finish.", [[78.0, "#C2410C", "Irish Pale & Red Malt"], [12.0, "#D97706", "Medium Crystal Malt"], [5.0, "#451A03", "Roasted Barley"], [5.0, "#FFFBEB", "Ivory Foam"]]],
-      ["Scottish Heavy / Export", "British & Irish Ales", "Edinburgh, Scotland", 1820, 4.4, "pint", "Top-Fermented Ale", "Heather Malt & Light Peat/Caramel", "Malt-forward Scottish ale with gentle caramel depth, low hop bitterness, and smooth finish.", [[80.0, "#B45309", "Scottish Pale & Amber Malt"], [12.0, "#92400E", "Caramel & Honey Malt"], [4.0, "#65A30D", "Challenger / Goldings Hops"], [4.0, "#FFFBEB", "Creamy Foam"]]],
+      ["English Best Bitter / ESB", "British/Irish/Scottish Ales", "Burton-on-Trent, UK", 5.4, 10, "pint", "English Ale Yeast", "East Kent Goldings & Fuggle", "Sessionable to strong British ale balancing toasted biscuit malt, fruitiness, and earthy hops.", [[76.0, "#D97706", "Maris Otter Pale Ale Malt"], [11.0, "#B45309", "Crystal & Biscuit Malt"], [8.0, "#16A34A", "East Kent Goldings & Fuggle"], [5.0, "#FFFBEB", "Creamy Cask Head"]]],
+      ["Dry Irish Stout", "British/Irish/Scottish Ales", "Dublin, Ireland", 4.2, 35, "pint", "Irish Ale Yeast", "East Kent Goldings", "Ruby-black Irish stout with a velvety surge, roasted barley bite, and creamy head.", [[72.0, "#29150C", "Irish Pale Ale Malt"], [12.0, "#1C1917", "Roasted Barley"], [10.0, "#FEF08A", "Flaked Barley"], [6.0, "#FFFBEB", "Dense Nitro Crema"]]],
+      ["Irish Red Ale", "British/Irish/Scottish Ales", "Ireland", 4.6, 14, "pint", "Irish Ale Yeast", "East Kent Goldings", "Copper-ruby Irish ale with crisp malt sweetness, a touch of roasted barley, and clean finish.", [[78.0, "#C2410C", "Irish Pale & Red Malt"], [12.0, "#D97706", "Medium Crystal Malt"], [5.0, "#451A03", "Roasted Barley"], [5.0, "#FFFBEB", "Ivory Foam"]]],
+      ["Scottish Heavy / Export", "British/Irish/Scottish Ales", "Edinburgh, Scotland", 4.4, 16, "pint", "Scottish Ale Yeast", "Challenger & Goldings", "Malt-forward Scottish ale with gentle caramel depth, low hop bitterness, and smooth finish.", [[80.0, "#B45309", "Scottish Pale & Amber Malt"], [12.0, "#92400E", "Caramel & Honey Malt"], [4.0, "#65A30D", "Challenger / Goldings Hops"], [4.0, "#FFFBEB", "Creamy Foam"]]],
 
-      ["Belgian Witbier", "Wheat & Belgian Ales", "Hoegaarden, Belgium", 1445, 4.9, "weizen", "Top-Fermented Wheat Ale", "Coriander Seed & Bitter Orange Peel", "Cloudy pale wheat ale spiced with freshly cracked coriander and Curacao orange peel.", [[48.0, "#FEF08A", "Unmalted Soft Wheat"], [40.0, "#FDE047", "Belgian Pilsner Malt"], [7.0, "#F97316", "Orange Peel & Coriander"], [5.0, "#FFFBEB", "Billowing White Foam"]]],
-      ["German Hefeweizen", "Wheat & Belgian Ales", "Bavaria, Germany", 1520, 5.3, "weizen", "Top-Fermented Wheat Ale", "Banana Ester & Clove Phenols", "Effervescent Bavarian wheat beer fermented warm for classic clove spice and ripe banana aromatics.", [[56.0, "#FACC15", "German Wheat Malt"], [36.0, "#FDE047", "Pilsner Barley Malt"], [4.0, "#84CC16", "Hallertau Noble Hops"], [4.0, "#FFFBEB", "Tall Fluffy Head"]]],
-      ["Belgian Dubbel", "Wheat & Belgian Ales", "Westmalle, Belgium", 1856, 6.8, "chalice", "Trappist Top-Fermenting", "Dark Candi Sugar, Fig & Raisin", "Mahogany abbey ale rich with dark Belgian candi sugar, dried stone fruit, and peppery yeast.", [[66.0, "#78350F", "Pilsner & Munich Malt"], [18.0, "#451A03", "Dark Belgian Candi Sugar"], [11.0, "#92400E", "Special B & Caramunich"], [5.0, "#FEF3C7", "Rocky Tan Foam"]]],
-      ["Belgian Saison", "Wheat & Belgian Ales", "Wallonia, Belgium", 1750, 6.2, "chalice", "Farmhouse Top-Fermenting", "Peppery Spice, Citrus & Dry Finish", "Rustic Belgian farmhouse ale that finishes bone-dry with spicy yeast esters and bright hop lift.", [[74.0, "#FACC15", "Pilsner Malt"], [14.0, "#FEF08A", "Wheat & Spelt"], [7.0, "#16A34A", "Saaz & Styrian Hops"], [5.0, "#FFFBEB", "Lacy White Foam"]]],
+      ["West Coast IPA", "American & Modern Craft Ales", "California, USA", 6.8, 7, "tulip", "American Chico Ale Yeast", "Cascade, Centennial & Chinook", "Bright, resinous American IPA highlighting pine needles, citrus zest, and a clean bitter finish.", [[82.0, "#D97706", "Two-Row Pale Malt"], [8.0, "#FACC15", "Light Crystal & Munich Malt"], [7.0, "#16A34A", "Cascade, Centennial & Chinook"], [3.0, "#FFFBEB", "White Hop Foam"]]],
+      ["Hazy / New England IPA", "American & Modern Craft Ales", "Vermont, USA", 6.9, 5, "tulip", "New England Ale Yeast", "Citra, Mosaic & Galaxy", "Oat- and wheat-enriched hazy IPA bursting with tropical hop aroma and soft mouthfeel.", [[62.0, "#F59E0B", "Two-Row Pale Malt"], [20.0, "#FEF08A", "Flaked Oats"], [10.0, "#FDE047", "White Wheat Malt"], [5.5, "#16A34A", "Citra, Mosaic & Galaxy Hops"], [2.5, "#FFFBEB", "Creamy Juice Head"]]],
+      ["California Common (Steam Beer)", "American & Modern Craft Ales", "San Francisco, USA", 5.2, 12, "pint", "California Lager Yeast", "Northern Brewer", "Lager yeast fermented at ale temperatures with toasted malt and woody Northern Brewer hops.", [[76.0, "#D97706", "2-Row Pale & Kilned Malt"], [12.0, "#B45309", "Crystal 60L & Victory Malt"], [8.0, "#16A34A", "Northern Brewer Hops"], [4.0, "#FFFBEB", "Creamy Head"]]],
+      ["American Pale Ale (APA)", "American & Modern Craft Ales", "California, USA", 5.4, 8, "pint", "American Ale Yeast", "Cascade & Amarillo", "Bright grapefruit and floral hop aroma supported by clean pale and caramel malts.", [[80.0, "#FACC15", "American 2-Row Pale Malt"], [9.0, "#F59E0B", "Crystal 40L Malt"], [7.5, "#16A34A", "Cascade & Amarillo Hops"], [3.5, "#FFFBEB", "White Foam"]]],
 
-      ["West Coast IPA", "American & Modern IPAs", "California, USA", 1995, 6.8, "tulip", "Dry-Hopped Ale", "Pine, Grapefruit & Crisp Bitterness", "Bright, resinous American IPA highlighting pine needles, citrus zest, and a clean, bitter finish.", [[82.0, "#D97706", "Two-Row Pale Malt"], [8.0, "#FACC15", "Light Crystal & Munich Malt"], [7.0, "#16A34A", "Cascade, Centennial & Chinook"], [3.0, "#FFFBEB", "White Hop Foam"]]],
-      ["Hazy / New England IPA", "American & Modern IPAs", "Vermont, USA", 2012, 6.9, "tulip", "Juicy Dry-Hopped Ale", "Mango, Passionfruit & Soft Mouthfeel", "Oat- and wheat-enriched hazy IPA bursting with tropical hop aroma and low perceived bitterness.", [[62.0, "#F59E0B", "Two-Row Pale Malt"], [20.0, "#FEF08A", "Flaked Oats"], [10.0, "#FDE047", "White Wheat Malt"], [5.5, "#16A34A", "Citra, Mosaic & Galaxy Hops"], [2.5, "#FFFBEB", "Creamy Juice Head"]]],
-      ["Double / Imperial IPA", "American & Modern IPAs", "California, USA", 1994, 8.4, "tulip", "High-Gravity Hoppy Ale", "Dank Resin, Citrus & Warm Malt", "Bold, high-gravity IPA packing assertive hop character balanced by a sturdy malt backbone.", [[78.0, "#D97706", "Pale Ale Malt"], [10.0, "#FDE68A", "Dextrose / Cane Sugar"], [7.0, "#B45309", "Caramel & Munich Malt"], [5.0, "#16A34A", "Heavy Kettle & Dry Hops"]]],
-      ["Session IPA", "American & Modern IPAs", "Pacific Northwest, USA", 2010, 4.5, "pint", "Hop-Forward Session Ale", "Bright Citrus & Easy Drinkability", "Crisp, lower-ABV IPA delivering lively hop aromatics in a light-bodied pint.", [[82.0, "#FACC15", "Pilsner & Two-Row Malt"], [10.0, "#FEF08A", "Carapils / Wheat"], [5.5, "#16A34A", "Mosaic & Amarillo Hops"], [2.5, "#FFFBEB", "Crisp White Foam"]]],
+      ["Bavarian Hefeweizen", "Wheat/Rye/Specialty Grains", "Bavaria, Germany", 5.3, 5, "weizen", "Weihenstephan Wheat Yeast", "Hallertau Perle", "Effervescent Bavarian wheat beer fermented warm for classic clove spice and ripe banana esters.", [[56.0, "#FACC15", "German Wheat Malt"], [36.0, "#FDE047", "Pilsner Barley Malt"], [4.0, "#84CC16", "Hallertau Noble Hops"], [4.0, "#FFFBEB", "Tall Fluffy Head"]]],
+      ["Belgian Witbier", "Wheat/Rye/Specialty Grains", "Hoegaarden, Belgium", 4.9, 3, "weizen", "Belgian Wit Yeast", "Coriander & Orange Peel", "Cloudy pale wheat ale spiced with freshly cracked coriander and Curacao orange peel.", [[48.0, "#FEF08A", "Unmalted Soft Wheat"], [40.0, "#FDE047", "Belgian Pilsner Malt"], [7.0, "#F97316", "Orange Peel & Coriander"], [5.0, "#FFFBEB", "Billowing White Foam"]]],
+      ["German Roggenbier (Rye Beer)", "Wheat/Rye/Specialty Grains", "Bavaria, Germany", 5.4, 19, "weizen", "Hefeweizen Ale Yeast", "Hallertau & Spalt", "Spicy, dark-amber Bavarian rye wheat ale with dark bread and fruity yeast esters.", [[52.0, "#92400E", "Malted German Rye"], [28.0, "#FDE047", "Wheat & Pilsner Malt"], [12.0, "#451A03", "Munich & Roasted Malt"], [4.0, "#16A34A", "Hallertau Hops"], [4.0, "#FEF3C7", "Creamy Head"]]],
+      ["American Rye IPA", "Wheat/Rye/Specialty Grains", "Pacific Northwest, USA", 6.6, 11, "tulip", "American Ale Yeast", "Chinook, Citra & Centennial", "Peppery, zesty rye grain backbone paired with resinous American citrus hops.", [[72.0, "#D97706", "Two-Row Pale Malt"], [16.0, "#B45309", "Flaked & Malted Rye"], [8.5, "#16A34A", "Chinook & Citra Hops"], [3.5, "#FFFBEB", "White Hop Foam"]]],
 
-      ["Dry Irish Stout", "Stouts & Porters", "Dublin, Ireland", 1759, 4.2, "pint", "Nitrogenated / Ale", "Roasted Barley & Coffee Crema", "Ruby-black Irish stout famous for its velvety surge, roasted barley bite, and creamy head.", [[72.0, "#29150C", "Irish Pale Ale Malt"], [12.0, "#1C1917", "Roasted Barley"], [10.0, "#FEF08A", "Flaked Barley"], [6.0, "#FFFBEB", "Dense Nitro Crema"]]],
-      ["Imperial Stout", "Stouts & Porters", "London / Baltic", 1780, 9.5, "snifter", "High-Gravity Dark Ale", "Dark Cacao, Espresso & Bourbon/Oak", "Intense, dark-roast powerhouse layered with bittersweet chocolate, dark fruit, and warming depth.", [[68.0, "#29150C", "Maris Otter & Dark Malt"], [14.0, "#1C1917", "Roasted Barley & Black Malt"], [12.0, "#78350F", "Chocolate & Crystal Malt"], [4.0, "#16A34A", "Generous Bittering Hops"], [2.0, "#D6B899", "Rich Tan Crema"]]],
-      ["Oatmeal Stout", "Stouts & Porters", "United Kingdom", 1890, 5.6, "pint", "Top-Fermented Stout", "Silky Oats, Milk Chocolate & Roast", "Smooth, full-bodied dark ale brewed with flaked oats for a lush, velvety texture.", [[64.0, "#3E1F0D", "Pale Ale Malt"], [18.0, "#FEF3C7", "Flaked Oats"], [12.0, "#1C1917", "Chocolate & Roasted Malt"], [6.0, "#FEF3C7", "Creamy Stout Head"]]],
-      ["Robust Porter", "Stouts & Porters", "London, UK", 1720, 5.7, "pint", "Top-Fermented Dark Ale", "Toffee, Dark Chocolate & Nut", "Hearty dark ale bridging sweet caramel malt and dark roasted grain without heavy astringency.", [[70.0, "#451A03", "Pale & Munich Malt"], [14.0, "#78350F", "Brown & Crystal Malt"], [11.0, "#1C1917", "Chocolate & Black Malt"], [5.0, "#FEF3C7", "Tan Porter Foam"]]],
+      ["Oude Geuze", "Lambic/Wild/Barrel-Aged Beers", "Brussels / Pajottenland", 6.2, 7, "flute", "Wild Brettanomyces & Lacto", "Aged Lambic Hops", "Blend of young and aged spontaneously fermented lambics bottle-conditioned for champagne-like spritz.", [[52.0, "#EAB308", "Aged & Young Lambic Base"], [34.0, "#FEF08A", "Unmalted Wheat & Pilsner"], [8.0, "#16A34A", "Aged Hops & Brettanomyces"], [6.0, "#FFFBEB", "Effervescent White Foam"]]],
+      ["Flanders Red Ale", "Lambic/Wild/Barrel-Aged Beers", "West Flanders, Belgium", 6.2, 15, "tulip", "Mixed Culture & Oak Foudre", "Aged Hops", "Oak-foudre aged sour red ale with dark cherry, balsamic plum, and tannic polish.", [[66.0, "#B45309", "Pilsner & Munich Malt"], [18.0, "#9F1239", "Red & Caramel Malt"], [12.0, "#FDE047", "Flaked Maize & Wheat"], [4.0, "#FFFBEB", "Mixed Culture & Oak"]]],
+      ["Berliner Weisse", "Lambic/Wild/Barrel-Aged Beers", "Berlin, Germany", 3.4, 3, "weizen", "Lactobacillus & Ale Yeast", "Hallertau Mittelfrüh", "Crisp, lactic-tart pale wheat beer with sparkling lemony refreshment.", [[52.0, "#FEF08A", "German Wheat Malt"], [42.0, "#FDE047", "Pilsner Malt"], [3.0, "#84CC16", "Lactobacillus & Mild Hops"], [3.0, "#FFFBEB", "Crisp White Foam"]]],
+      ["Bourbon Barrel Imperial Stout", "Lambic/Wild/Barrel-Aged Beers", "Kentucky / USA", 11.4, 42, "snifter", "High-Gravity Ale Yeast", "Oak, Vanilla & Roasted Malt", "Rich imperial stout rested in charred American whiskey barrels for vanilla, oak, and cacao depth.", [[66.0, "#29150C", "Maris Otter & Dark Malt"], [14.0, "#1C1917", "Roasted Barley & Black Malt"], [12.0, "#78350F", "Bourbon Oak & Chocolate Malt"], [8.0, "#D6B899", "Rich Tan Crema"]]],
 
-      ["Oude Geuze", "Sour, Wild & Farmhouse Ales", "Brussels / Pajottenland", 1700, 6.2, "flute", "Spontaneous / Blended", "Tart Apple, Brett & Oak Funk", "Blend of young and aged spontaneously fermented lambics bottle-conditioned for champagne-like spritz.", [[52.0, "#EAB308", "Aged & Young Lambic Base"], [34.0, "#FEF08A", "Unmalted Wheat & Pilsner"], [8.0, "#16A34A", "Aged Hops & Brettanomyces"], [6.0, "#FFFBEB", "Effervescent White Foam"]]],
-      ["Fruited Lambic (Kriek / Framboise)", "Sour, Wild & Farmhouse Ales", "Belgium", 1850, 5.2, "flute", "Fruit-Macerated Wild Ale", "Tart Cherry / Raspberry & Oak", "Spontaneous wheat lambic macerated with real sour cherries or raspberries for vibrant fruit acidity.", [[62.0, "#9F1239", "Sour Cherry / Berry Maceration"], [30.0, "#FACC15", "Lambic Wheat & Barley Base"], [8.0, "#FB7185", "Pink/Ruby Sparkling Foam"]]],
-      ["Berliner Weisse", "Sour, Wild & Farmhouse Ales", "Berlin, Germany", 1570, 3.4, "weizen", "Lactobacillus Sour Ale", "Lemon Tartness & Crisp Grain", "Pale, refreshing wheat beer soured with lactobacillus for bright citrus-like acidity.", [[52.0, "#FEF08A", "German Wheat Malt"], [42.0, "#FDE047", "Pilsner Malt"], [3.0, "#84CC16", "Lactobacillus & Mild Hops"], [3.0, "#FFFBEB", "Crisp White Foam"]]],
-      ["Gose", "Sour, Wild & Farmhouse Ales", "Goslar / Leipzig", 1600, 4.6, "weizen", "Saline Sour Wheat Ale", "Sea Salt, Coriander & Tart Lemon", "Historic German wheat ale brewed with a touch of sea salt and coriander for savory-tart balance.", [[54.0, "#FDE047", "Wheat & Pilsner Malt"], [38.0, "#E0F2FE", "Brewing Water & Sea Salt"], [5.0, "#84CC16", "Coriander & Tart Acidity"], [3.0, "#FFFBEB", "White Foam"]]],
+      ["Bamberg Rauchbier", "Smoked/Spiced/Gruit/Botanical Beers", "Bamberg, Germany", 5.4, 15, "mug", "Franconian Lager Yeast", "Beechwood Smoke & Hallertau", "Beechwood-smoked malt layered over dark Munich malt for smoky ham-and-malt harmony.", [[64.0, "#B45309", "Beechwood-Smoked Rauchmalz"], [22.0, "#92400E", "Munich Malt"], [10.0, "#57534E", "Peated & Kilned Malt"], [4.0, "#FEF3C7", "Creamy Lager Foam"]]],
+      ["Winter Spiced Ale", "Smoked/Spiced/Gruit/Botanical Beers", "Europe / North America", 7.2, 19, "snifter", "Ale Yeast", "Cinnamon, Ginger, Clove & Orange", "Cozy cold-weather ale spiced with warm baking spices over a rich amber-brown malt base.", [[72.0, "#92400E", "Pale & Amber Malts"], [14.0, "#B45309", "Crystal & Treacle"], [9.0, "#EA580C", "Cinnamon, Ginger & Clove"], [5.0, "#FEF3C7", "Warm Tan Head"]]],
+      ["Medieval Bog Myrtle Gruit", "Smoked/Spiced/Gruit/Botanical Beers", "Northern Europe", 5.8, 12, "tulip", "Wild / Heritage Ale Yeast", "Bog Myrtle, Yarrow & Heather", "Hop-free heritage botanical ale brewed with sweet gale (bog myrtle), yarrow, and heather tips.", [[74.0, "#D97706", "Pale & Oat Malt"], [14.0, "#65A30D", "Bog Myrtle & Yarrow Herb"], [8.0, "#F59E0B", "Heather Honey & Malt"], [4.0, "#FFFBEB", "Soft Herbal Foam"]]],
+      ["Gose (Saline Coriander Wheat)", "Smoked/Spiced/Gruit/Botanical Beers", "Goslar / Leipzig, Germany", 4.6, 4, "weizen", "Lactobacillus & Ale Yeast", "Sea Salt & Coriander Seed", "Historic German wheat ale brewed with sea salt and coriander for savory-tart refreshment.", [[54.0, "#FDE047", "Wheat & Pilsner Malt"], [38.0, "#E0F2FE", "Brewing Water & Sea Salt"], [5.0, "#84CC16", "Coriander & Tart Acidity"], [3.0, "#FFFBEB", "White Foam"]]],
 
-      ["Belgian Tripel", "Strong, Abbey & Spiced Beers", "Westmalle, Belgium", 1934, 8.6, "chalice", "High-Gravity Abbey Ale", "Golden Spice, Pear & White Sugar", "Deceptively smooth golden abbey ale boosted with clear candi sugar, fruity esters, and spicy hops.", [[74.0, "#FACC15", "Pilsner Malt"], [16.0, "#FFFBEB", "Clear Belgian Candi Sugar"], [6.0, "#16A34A", "Saaz & Styrian Hops"], [4.0, "#FFFBEB", "Dense Moussey Head"]]],
-      ["Belgian Quadrupel / Dark Strong", "Strong, Abbey & Spiced Beers", "Belgium", 1991, 10.2, "chalice", "High-Gravity Dark Ale", "Dark Plum, Brown Sugar & Fig", "Rich, warming dark Belgian ale layered with candi syrup, dark fruit, and velvety spice.", [[66.0, "#78350F", "Pilsner & Munich Malts"], [18.0, "#451A03", "Dark Candi Syrup"], [12.0, "#92400E", "Special B & Caramel Malts"], [4.0, "#FEF3C7", "Rich Tan Foam"]]],
-      ["Belgian Golden Strong Ale", "Strong, Abbey & Spiced Beers", "Brabant, Belgium", 1918, 8.5, "tulip", "High-Gravity Pale Ale", "Crisp Pear, Pepper & White Peach", "Lively golden ale with high carbonation, bright fruit esters, and a bone-dry finish.", [[74.0, "#FEF08A", "Belgian Pilsner Malt"], [16.0, "#FFFBEB", "White Candi Sugar"], [6.0, "#16A34A", "Saaz & Hallertau Hops"], [4.0, "#FFFBEB", "Billowing White Foam"]]],
-      ["Winter Spiced Ale", "Strong, Abbey & Spiced Beers", "Europe / North America", 1900, 7.2, "snifter", "Spiced Seasonal Ale", "Cinnamon, Ginger, Clove & Caramel", "Cozy cold-weather ale spiced with warm baking spices over a rich amber-brown malt base.", [[72.0, "#92400E", "Pale & Amber Malts"], [14.0, "#B45309", "Crystal & Treacle"], [9.0, "#EA580C", "Cinnamon, Ginger & Clove"], [5.0, "#FEF3C7", "Warm Tan Head"]]],
+      ["Belgian Kriek (Cherry Lambic)", "Fruit/Pastry/Experimental Beers", "Brussels, Belgium", 5.6, 14, "flute", "Wild Lambic Microflora", "Schaerbeek Sour Cherries", "Spontaneously fermented lambic macerated with real sour cherries for tart fruit balance.", [[62.0, "#9F1239", "Sour Cherry Maceration"], [30.0, "#FACC15", "Lambic Wheat & Barley Base"], [8.0, "#FB7185", "Ruby-Pink Sparkling Foam"]]],
+      ["Imperial Pastry Stout", "Fruit/Pastry/Experimental Beers", "Global Craft", 10.8, 40, "snifter", "High-Gravity Ale Yeast", "Cacao, Vanilla, Coconut & Lactose", "Decadent dark dessert stout layered with cacao nibs, vanilla bean, toasted coconut, and lactose.", [[64.0, "#29150C", "Dark & Roasted Malts"], [14.0, "#3E1F0D", "Cacao Nibs & Chocolate Malt"], [12.0, "#FEF3C7", "Vanilla, Coconut & Lactose"], [10.0, "#1C1917", "Roasted Barley & Stout Base"]]],
+      ["Blood Orange Hazy Pale", "Fruit/Pastry/Experimental Beers", "California / Craft", 5.8, 6, "tulip", "Juicy Ale Yeast", "Blood Orange & Citra Hops", "Vibrant citrus pale ale combining blood orange zest/juice with juicy American hops.", [[72.0, "#F59E0B", "Pale Malt & Flaked Oats"], [16.0, "#EA580C", "Blood Orange Zest & Juice"], [8.5, "#16A34A", "Citra & Mosaic Hops"], [3.5, "#FFFBEB", "White Foam"]]],
+      ["Brut IPA (Champagne-Dry IPA)", "Fruit/Pastry/Experimental Beers", "San Francisco, USA", 6.5, 4, "flute", "High-Attenuation Ale Yeast", "Hallertau Blanc & Nelson Sauvin", "Bone-dry, sparkling modern IPA using brewing enzymes for crisp white-wine dryness.", [[80.0, "#FEF08A", "Pilsner & Rice Malt"], [12.0, "#E0F2FE", "Brewing Water & Enzymes"], [5.5, "#84CC16", "Blanc & Nelson Hops"], [2.5, "#FFFBEB", "Champagne Foam"]]],
 
-      ["Japanese Rice Lager", "East & Southeast Asian Beers", "Tokyo / Sapporo, Japan", 1963, 5.0, "pilsner", "Crisp Adjunct Lager", "Steamed Rice, Clean Malt & Crisp Snap", "Ultra-crisp pale lager incorporating flaked rice for a light body, clean finish, and high refreshment.", [[64.0, "#FACC15", "Pilsner Barley Malt"], [24.0, "#FFFBEB", "Brewing Rice"], [8.5, "#16A34A", "Sorachi Ace & Noble Hops"], [3.5, "#FFFBEB", "Fine Crisp Foam"]]],
-      ["Yuzu Craft Pale Ale", "East & Southeast Asian Beers", "Kyoto / Tokyo, Japan", 2016, 5.4, "tulip", "Citrus-Infused Ale", "Aromatic Yuzu Zest & Pale Malt", "Craft pale ale infused with fragrant Japanese yuzu peel and juice for bright citrus lift.", [[78.0, "#FACC15", "Pale & Pilsner Malt"], [12.0, "#BEF264", "Japanese Yuzu Peel & Juice"], [7.0, "#84CC16", "Aromatic Craft Hops"], [3.0, "#FFFBEB", "White Foam"]]],
-      ["Matcha White Ale", "East & Southeast Asian Beers", "Uji, Japan", 2017, 5.1, "weizen", "Botanical Wheat Ale", "Ceremonial Green Tea & Soft Wheat", "Pale wheat ale gently steeped with ceremonial matcha for earthy green tea notes and a dry finish.", [[54.0, "#FEF08A", "Wheat & Pilsner Malt"], [34.0, "#E0F2FE", "Brewing Water"], [9.0, "#15803D", "Uji Matcha Infusion"], [3.0, "#FFFBEB", "Pale Jade-Tinted Foam"]]],
-      ["Lychee & Jasmine Wheat Beer", "East & Southeast Asian Beers", "Taipei / Shanghai", 2018, 5.2, "tulip", "Botanical Fruit Wheat", "Floral Jasmine & Sweet Lychee", "Fragrant wheat ale layered with jasmine blossom tea and ripe lychee aromatics.", [[58.0, "#FEF08A", "Wheat & Pilsner Malt"], [24.0, "#FFFBEB", "Lychee & Jasmine Tea"], [14.0, "#E0F2FE", "Brewing Water"], [4.0, "#FFFBEB", "White Foam"]]],
+      ["Japanese Rice Lager", "East & Southeast Asian Brews", "Tokyo / Sapporo, Japan", 5.0, 3, "pilsner", "Japanese Lager Yeast", "Sorachi Ace & Noble Hops", "Ultra-crisp pale lager incorporating brewed rice for a light body and clean finish.", [[64.0, "#FACC15", "Pilsner Barley Malt"], [24.0, "#FFFBEB", "Brewing Rice"], [8.5, "#16A34A", "Sorachi Ace & Noble Hops"], [3.5, "#FFFBEB", "Fine Crisp Foam"]]],
+      ["Yuzu Craft Pale Ale", "East & Southeast Asian Brews", "Kyoto / Tokyo, Japan", 5.4, 5, "tulip", "Craft Ale Yeast", "Japanese Yuzu & Citrus Hops", "Craft pale ale infused with fragrant Japanese yuzu peel and juice for bright citrus lift.", [[78.0, "#FACC15", "Pale & Pilsner Malt"], [12.0, "#BEF264", "Japanese Yuzu Peel & Juice"], [7.0, "#84CC16", "Aromatic Craft Hops"], [3.0, "#FFFBEB", "White Foam"]]],
+      ["Uji Matcha White Ale", "East & Southeast Asian Brews", "Uji, Japan", 5.1, 4, "weizen", "Wheat Ale Yeast", "Ceremonial Matcha & Mild Hop", "Pale wheat ale gently steeped with ceremonial matcha for earthy green tea notes.", [[54.0, "#FEF08A", "Wheat & Pilsner Malt"], [34.0, "#E0F2FE", "Brewing Water"], [9.0, "#15803D", "Uji Matcha Infusion"], [3.0, "#FFFBEB", "Jade-Tinted Foam"]]],
+      ["Lychee & Jasmine Wheat Beer", "East & Southeast Asian Brews", "Taipei / Shanghai", 5.2, 4, "tulip", "Wheat Ale Yeast", "Jasmine Blossom & Lychee", "Fragrant wheat ale layered with jasmine blossom tea and sweet lychee aromatics.", [[58.0, "#FEF08A", "Wheat & Pilsner Malt"], [24.0, "#FFFBEB", "Lychee & Jasmine Tea"], [14.0, "#E0F2FE", "Brewing Water"], [4.0, "#FFFBEB", "White Foam"]]],
 
-      ["Hibiscus & Ginger Craft Ale", "Middle Eastern, South Asian & African Beers", "Lagos / Nairobi", 2017, 5.6, "pint", "Botanical Spiced Ale", "Tart Hibiscus & Fiery Fresh Ginger", "Vibrant amber-crimson ale brewed with dried hibiscus petals and freshly crushed ginger root.", [[70.0, "#D97706", "Pale Ale & Wheat Malt"], [16.0, "#9F1239", "Hibiscus Petal Infusion"], [10.0, "#FDE68A", "Fresh Ginger Root"], [4.0, "#FB7185", "Rosy-Tan Foam"]]],
-      ["Cardamom & Chai Spiced Stout", "Middle Eastern, South Asian & African Beers", "Bengaluru / Mumbai", 2018, 6.4, "snifter", "Spiced Dark Ale", "Green Cardamom, Cinnamon & Cacao", "Dark stout infused with crushed green cardamom, cinnamon bark, and roasted malts.", [[68.0, "#3E1F0D", "Pale, Munich & Chocolate Malt"], [16.0, "#1C1917", "Roasted Barley"], [11.0, "#84CC16", "Cardamom & Masala Spice"], [5.0, "#FEF3C7", "Velvety Tan Foam"]]],
-      ["Sorghum African Farmhouse Ale", "Middle Eastern, South Asian & African Beers", "Southern & West Africa", 1500, 4.8, "mug", "Traditional Grain Ale", "Earthy Sorghum, Millet & Tart Grain", "Heritage grain beer rooted in malted sorghum and millet with hearty, earthy warmth.", [[62.0, "#B45309", "Malted Red Sorghum"], [22.0, "#D97706", "Malted Millet & Maize"], [12.0, "#E0F2FE", "Brewing Water"], [4.0, "#FEF3C7", "Creamy Head"]]],
-      ["Rooibos & Honey Amber Ale", "Middle Eastern, South Asian & African Beers", "Cape Town, South Africa", 2016, 5.5, "pint", "Botanical Amber Ale", "Wildflower Honey & Red Rooibos", "Amber ale brewed with Cederberg rooibos tea and fynbos honey for warm herbal sweetness.", [[74.0, "#D97706", "Pale & Caramel Malt"], [14.0, "#DC2626", "Red Rooibos Tea"], [8.0, "#F59E0B", "Wildflower Honey"], [4.0, "#FEF3C7", "Warm Foam"]]],
+      ["Hibiscus & Ginger Craft Ale", "African/Middle Eastern/South Asian Brews", "Lagos / Nairobi", 5.6, 15, "pint", "Craft Ale Yeast", "Dried Hibiscus & Fresh Ginger", "Vibrant amber-crimson ale brewed with dried hibiscus petals and freshly crushed ginger root.", [[70.0, "#D97706", "Pale Ale & Wheat Malt"], [16.0, "#9F1239", "Hibiscus Petal Infusion"], [10.0, "#FDE68A", "Fresh Ginger Root"], [4.0, "#FB7185", "Rosy-Tan Foam"]]],
+      ["Cardamom & Chai Spiced Stout", "African/Middle Eastern/South Asian Brews", "Bengaluru / Mumbai", 6.4, 34, "snifter", "Dark Ale Yeast", "Green Cardamom & Masala Spice", "Dark stout infused with crushed green cardamom, cinnamon bark, and roasted malts.", [[68.0, "#3E1F0D", "Pale, Munich & Chocolate Malt"], [16.0, "#1C1917", "Roasted Barley"], [11.0, "#84CC16", "Cardamom & Masala Spice"], [5.0, "#FEF3C7", "Velvety Tan Foam"]]],
+      ["Sorghum & Millet Heritage Beer", "African/Middle Eastern/South Asian Brews", "Southern & West Africa", 4.8, 16, "mug", "Traditional Heritage Yeast", "Malted Sorghum & Millet", "Heritage grain beer rooted in malted sorghum and millet with hearty earthy warmth.", [[62.0, "#B45309", "Malted Red Sorghum"], [22.0, "#D97706", "Malted Millet & Maize"], [12.0, "#E0F2FE", "Brewing Water"], [4.0, "#FEF3C7", "Creamy Head"]]],
+      ["Rooibos & Fynbos Honey Ale", "African/Middle Eastern/South Asian Brews", "Cape Town, South Africa", 5.5, 13, "pint", "Ale Yeast", "Red Rooibos & Wild Honey", "Amber ale brewed with Cederberg rooibos tea and fynbos honey for warm herbal sweetness.", [[74.0, "#D97706", "Pale & Caramel Malt"], [14.0, "#DC2626", "Red Rooibos Tea"], [8.0, "#F59E0B", "Wildflower Honey"], [4.0, "#FEF3C7", "Warm Foam"]]],
 
-      ["Mexican Vienna Lager", "Latin American & Caribbean Beers", "Mexico City / Guadalajara", 1893, 5.3, "pilsner", "Amber Lager", "Toasted Malt, Corn & Crisp Finish", "Copper-amber lager combining German Vienna malt heritage with smooth Latin American drinkability.", [[74.0, "#D97706", "Vienna & Pilsner Malt"], [16.0, "#FACC15", "Flaked Maize"], [6.5, "#65A30D", "Noble & Cascade Hops"], [3.5, "#FFFBEB", "Creamy White Foam"]]],
-      ["Mango & Chili Tropical IPA", "Latin American & Caribbean Beers", "São Paulo / Mexico City", 2019, 6.2, "tulip", "Tropical Fruit IPA", "Ripe Mango, Citrus & Subtle Chili", "Juicy pale ale pairing tropical mango with bright hops and a gentle pepper warmth.", [[72.0, "#F59E0B", "Pale Ale & Wheat Malt"], [16.0, "#FB923C", "Ripe Mango Puree"], [8.5, "#16A34A", "Citra & Mosaic Hops"], [3.5, "#FFFBEB", "White Foam"]]],
-      ["Hibiscus & Lime Mexican Lager", "Latin American & Caribbean Beers", "Oaxaca / CDMX", 2018, 4.9, "pilsner", "Crisp Fruit Lager", "Jamaica Hibiscus & Bright Lime", "Refreshing pale lager tinted with hibiscus and accented with lime peel.", [[74.0, "#FACC15", "Pilsner & Corn Malt"], [14.0, "#9F1239", "Jamaica Hibiscus"], [8.5, "#84CC16", "Lime Peel & Hop"], [3.5, "#FFFBEB", "Light Pink-White Foam"]]],
-      ["Spiced Rum-Barrel Porter", "Latin American & Caribbean Beers", "Kingston / San Juan", 2017, 7.8, "snifter", "Barrel-Rested Porter", "Vanilla, Molasses & Dark Cacao", "Rich porter rested in Caribbean rum casks for notes of molasses, oak, and warm spice.", [[68.0, "#3E1F0D", "Pale, Munich & Chocolate Malt"], [16.0, "#78350F", "Dark Molasses & Crystal"], [11.0, "#92400E", "Rum Cask Character"], [5.0, "#FEF3C7", "Tan Foam"]]],
+      ["Andean Purple Corn Chicha (Chicha Morada)", "Latin American & Caribbean Chicha/Beers", "Cusco / Andes", 4.5, 20, "tulip", "Traditional / Wild Ferment", "Cinnamon, Clove & Pineapple Peel", "Deep purple-mahogany fermented Andean corn drink spiced with cinnamon, clove, and fruit.", [[64.0, "#78350F", "Purple Maize (Maíz Morado)"], [20.0, "#E0F2FE", "Mountain Spring Water"], [12.0, "#EA580C", "Cinnamon, Clove & Fruit"], [4.0, "#FB7185", "Light Foam"]]],
+      ["Mexican Vienna / Amber Lager", "Latin American & Caribbean Chicha/Beers", "Mexico City / Guadalajara", 5.3, 12, "pilsner", "Amber Lager Yeast", "Noble & Cascade Hops", "Copper-amber lager combining Vienna malt heritage with smooth corn-accented drinkability.", [[74.0, "#D97706", "Vienna & Pilsner Malt"], [16.0, "#FACC15", "Flaked Maize"], [6.5, "#65A30D", "Noble & Cascade Hops"], [3.5, "#FFFBEB", "Creamy White Foam"]]],
+      ["Mango & Chili Tropical IPA", "Latin American & Caribbean Chicha/Beers", "São Paulo / Mexico City", 6.2, 7, "tulip", "Juicy Ale Yeast", "Alphonso Mango & Mild Chili", "Juicy pale ale pairing tropical mango with bright hops and a gentle pepper warmth.", [[72.0, "#F59E0B", "Pale Ale & Wheat Malt"], [16.0, "#FB923C", "Ripe Mango Puree"], [8.5, "#16A34A", "Citra & Mosaic Hops"], [3.5, "#FFFBEB", "White Foam"]]],
+      ["Spiced Rum-Barrel Porter", "Latin American & Caribbean Chicha/Beers", "Kingston / San Juan", 7.8, 32, "snifter", "Barrel-Rested Ale Yeast", "Molasses, Vanilla & Oak", "Rich porter rested in Caribbean rum casks for notes of molasses, oak, and warm spice.", [[68.0, "#3E1F0D", "Pale, Munich & Chocolate Malt"], [16.0, "#78350F", "Dark Molasses & Crystal"], [11.0, "#92400E", "Rum Cask Character"], [5.0, "#FEF3C7", "Tan Foam"]]],
 
-      ["0.0% Hoppy Pilsner", "Non-Alcoholic & Low-ABV Craft Beers", "Global Craft", 2020, 0.0, "pilsner", "Arrested / Dealcoholized Lager", "Crisp Grain & Floral Noble Hop", "Full-flavored alcohol-free pilsner delivering bready malt and noble hop aroma with 0.0% ABV.", [[78.0, "#FACC15", "Pilsner Barley Malt"], [14.0, "#E0F2FE", "Brewing Water"], [5.0, "#16A34A", "Saaz & Hallertau Hops"], [3.0, "#FFFBEB", "Crisp White Foam"]]],
-      ["0.0% Hazy Citra Pale Ale", "Non-Alcoholic & Low-ABV Craft Beers", "Modern Craft", 2021, 0.0, "tulip", "Low-Gravity / Dealcoholized", "Juicy Citrus & Soft Oat Body", "Zero-proof hazy pale ale packed with Citra hop character and a smooth oat-softened body.", [[66.0, "#F59E0B", "Pale Malt & Flaked Oats"], [22.0, "#E0F2FE", "Brewing Water"], [8.5, "#16A34A", "Citra Dry Hops"], [3.5, "#FFFBEB", "Creamy Foam"]]],
-      ["0.0% Roasted Coffee Stout", "Non-Alcoholic & Low-ABV Craft Beers", "Modern Craft", 2021, 0.0, "pint", "Alcohol-Free Dark Ale", "Roasted Barley & Cold-Brew Coffee", "Zero-proof dark stout offering rich roasted malt, coffee depth, and a smooth creamy pour.", [[68.0, "#29150C", "Pale, Chocolate & Roasted Malt"], [18.0, "#E0F2FE", "Brewing Water"], [10.0, "#3E1F0D", "Roasted Coffee & Barley"], [4.0, "#FEF3C7", "Velvety Dark-Tan Foam"]]],
-      ["0.5% Tart Raspberry Sour", "Non-Alcoholic & Low-ABV Craft Beers", "Modern Craft", 2022, 0.5, "flute", "Low-ABV Fruit Sour", "Bright Raspberry & Crisp Acidity", "Low-ABV fruit sour bursting with tart raspberries and refreshing effervescence.", [[62.0, "#E11D48", "Raspberry Puree"], [26.0, "#FDE047", "Wheat & Pilsner Malt"], [8.5, "#E0F2FE", "Brewing Water & Acid"], [3.5, "#FB7185", "Berry-Tinted Foam"]]]
+      ["0.0% Hoppy Pilsner", "Non-Alcoholic & Hop Water Brews", "Global Craft", 0.0, 3, "pilsner", "Arrested / Dealcoholized Lager", "Saaz & Hallertau Noble Hops", "Full-flavored alcohol-free pilsner delivering bready malt and noble hop aroma with 0.0% ABV.", [[78.0, "#FACC15", "Pilsner Barley Malt"], [14.0, "#E0F2FE", "Brewing Water"], [5.0, "#16A34A", "Saaz & Hallertau Hops"], [3.0, "#FFFBEB", "Crisp White Foam"]]],
+      ["Sparkling Citra & Mosaic Hop Water", "Non-Alcoholic & Hop Water Brews", "California / Craft", 0.0, 1, "pilsner", "Zero-Grain / Zero-Yeast Infusion", "Citra, Mosaic & Lime Zest", "Crisp, zero-calorie, grain-free sparkling water steeped with dry hops and citrus zest.", [[86.0, "#E0F2FE", "Filtered Sparkling Water"], [10.0, "#22C55E", "Citra & Mosaic Hop Infusion"], [3.0, "#BEF264", "Natural Citrus Essence"], [1.0, "#FFFBEB", "Effervescent Bubbles"]]],
+      ["0.0% Hazy Citra Pale Ale", "Non-Alcoholic & Hop Water Brews", "Modern Craft", 0.0, 5, "tulip", "Low-Gravity / Dealcoholized", "Citra Dry Hops & Soft Oat Body", "Zero-proof hazy pale ale packed with Citra hop character and a smooth oat-softened body.", [[66.0, "#F59E0B", "Pale Malt & Flaked Oats"], [22.0, "#E0F2FE", "Brewing Water"], [8.5, "#16A34A", "Citra Dry Hops"], [3.5, "#FFFBEB", "Creamy Foam"]]],
+      ["0.5% Tart Raspberry Sour", "Non-Alcoholic & Low-ABV Brews", "Modern Craft", 0.5, 9, "flute", "Low-ABV Fruit Sour", "Tart Raspberry & Crisp Acidity", "Low-ABV fruit sour bursting with tart raspberries and refreshing effervescence.", [[62.0, "#E11D48", "Raspberry Puree"], [26.0, "#FDE047", "Wheat & Pilsner Malt"], [8.5, "#E0F2FE", "Brewing Water & Acid"], [3.5, "#FB7185", "Berry-Tinted Foam"]]]
     ];
 
     const BEERS = [];
@@ -734,28 +745,26 @@
           usedNames.add(candidateName);
 
           const addPct = v[1];
-          const clonedSlices = base[10].map(sl => [sl[0], sl[1], sl[2]]);
+          const clonedSlices = base[9].map(sl => [sl[0], sl[1], sl[2]]);
           clonedSlices.sort((a, b) => b[0] - a[0]);
           if (clonedSlices[0][0] > addPct + 14) {
             clonedSlices[0][0] = Number((clonedSlices[0][0] - addPct).toFixed(2));
             clonedSlices.push([addPct, v[2], v[3]]);
           }
 
-          const isZeroOrLow = Number(base[4]) === 0 || /Non-Alcoholic|Low-ABV/i.test(cat);
-          const newAbv = isZeroOrLow
-            ? (Number(base[4]) === 0 ? 0 : Math.min(0.5, Number(base[4])))
-            : Math.max(2.5, Number((Number(base[4]) + v[4]).toFixed(1)));
+          const isZeroProof = Number(base[3]) === 0 || /Non-Alcoholic|Hop Water/i.test(cat);
+          const newAbv = isZeroProof ? 0 : Math.max(0.5, Number((Number(base[3]) + v[4]).toFixed(1)));
 
           const derived = [
             candidateName,
             cat,
             base[2],
-            base[3],
             newAbv,
+            base[4],
             base[5],
             base[6],
-            `${v[5]} & ${base[7]}`,
-            `${v[0]} take on ${base[0]}: ${base[9]}`,
+            `${v[5]} • ${base[7]}`,
+            `${v[0]} take on ${base[0]}: ${base[8]}`,
             clonedSlices
           ];
           BEERS.push(hydrateBeerTuple(derived, BEERS.length));
@@ -764,7 +773,7 @@
     })();
 
     function hydrateBeerTuple(tuple, index) {
-      const [name, category, origin, year, abv, glass, method, profile, note, rawIngredients] = tuple;
+      const [name, category, origin, abv, srm, rawGlass, yeast, hops, note, rawIngredients] = tuple;
       const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       const abvNum = Number(abv) || 0;
 
@@ -774,16 +783,11 @@
         name: String(ing)
       }));
 
-      // Include micro-additions down to 0.1% so the 2.2° minimum arc floor is exercised
+      // Include a 0.1% micro-addition so the 2.2° visual floor is always exercised
       items.push({
         pct: 0.1,
-        hex: "#A3E635",
-        name: "Late Hop / Aroma Oil Micro-Dose"
-      });
-      items.push({
-        pct: 0.2,
-        hex: "#FEF3C7",
-        name: "Carbonation & Head Retention"
+        hex: "#38BDF8",
+        name: "Water Salts / Aroma Micro-Dose"
       });
 
       const minFloor = 0.1;
@@ -800,17 +804,21 @@
         }
       });
 
+      const srmNum = Number(srm) || 6;
+      const srmBucket = srmNum <= 6 ? "pale" : srmNum <= 17 ? "amber" : "dark";
+
       return {
         id: `${slug}-${index}`,
         name,
         category,
         origin,
-        year,
-        abv: abvNum === 0 ? "0.0% ABV" : `${abvNum}% ABV`,
+        abv: abvNum === 0 ? "0.0% ABV" : `${abvNum.toFixed(1)}% ABV`,
         abvNum,
-        glass: glass || "pint",
-        method,
-        profile,
+        srm: srmNum,
+        srmBucket,
+        glass: rawGlass || "pint",
+        yeast: yeast || "Ale Yeast",
+        hops: hops || "Noble & Craft Hops",
         note,
         slices: items
       };
@@ -826,23 +834,23 @@
     // 2. STATE & PERSISTENCE
     // =========================================================================
     const RANKS = [
-      { minXp: 0, title: "Cellarhand Apprentice", short: "Cellarhand" },
-      { minXp: 300, title: "Assistant Brewer", short: "Brewer" },
-      { minXp: 900, title: "Head Cicerone & Formulator", short: "Cicerone" },
+      { minXp: 0, title: "Apprentice Cellarhand", short: "Cellarhand" },
+      { minXp: 300, title: "Craft Brewer", short: "Brewer" },
+      { minXp: 900, title: "Head Zymurgist", short: "Zymurgist" },
       { minXp: 2000, title: "Master Brewmaster", short: "Brewmaster" },
-      { minXp: 4000, title: "Grand Taproom Alchemist", short: "Alchemist" }
+      { minXp: 4000, title: "Grand Malt & Hop Alchemist", short: "Alchemist" }
     ];
 
     const BADGES = [
       { id: "first", icon: "🍺", name: "First Pour", desc: "Solve 1 beer style", check: s => s.totalSolved >= 1 },
-      { id: "streak5", icon: "🔥", name: "Taproom Rush", desc: "5-beer streak", check: s => s.bestStreak >= 5 },
-      { id: "streak15", icon: "⚡", name: "Speed Pourer", desc: "15-beer streak", check: s => s.bestStreak >= 15 },
-      { id: "master25", icon: "📚", name: "Flight Taster", desc: "Master 25 styles", check: s => s.masteredIds.length >= 25 },
-      { id: "master150", icon: "🌍", name: "Global Cicerone", desc: "Master 150 styles", check: s => s.masteredIds.length >= 150 },
-      { id: "master552", icon: "👑", name: "Grand Malt Alchemist", desc: "Master all 552 styles", check: s => s.masteredIds.length >= 552 }
+      { id: "streak5", icon: "🔥", name: "Taproom Rush", desc: "5-style streak", check: s => s.bestStreak >= 5 },
+      { id: "streak15", icon: "⚡", name: "Brewday Ace", desc: "15-style streak", check: s => s.bestStreak >= 15 },
+      { id: "master25", icon: "📚", name: "Tap List", desc: "Master 25 styles", check: s => s.masteredIds.length >= 25 },
+      { id: "master150", icon: "🌍", name: "World Zymurgist", desc: "Master 150 styles", check: s => s.masteredIds.length >= 150 },
+      { id: "master552", icon: "👑", name: "Grand Global Brewer", desc: "Master all 552 styles", check: s => s.masteredIds.length >= 552 }
     ];
 
-    let stats = loadStorage("bp_stats_v1", {
+    let stats = loadStorage("bp_stats_v4", {
       xp: 0,
       totalSolved: 0,
       totalAttempts: 0,
@@ -850,7 +858,7 @@
       masteredIds: []
     });
 
-    let prefs = loadStorage("bp_prefs_v1", {
+    let prefs = loadStorage("bp_prefs_v4", {
       theme: "speakeasy",
       sound: true,
       haptics: true,
@@ -862,6 +870,7 @@
       gameMode: "classic",
       inputMode: "choice",
       categoryFilter: "all",
+      srmFilter: "all",
       pool: [...BEERS],
       currentBeer: null,
       choices: [],
@@ -895,8 +904,8 @@
         return { ...fallback };
       }
     }
-    function saveStats() { try { localStorage.setItem("bp_stats_v1", JSON.stringify(stats)); } catch (e) {} }
-    function savePrefs() { try { localStorage.setItem("bp_prefs_v1", JSON.stringify(prefs)); } catch (e) {} }
+    function saveStats() { try { localStorage.setItem("bp_stats_v4", JSON.stringify(stats)); } catch (e) {} }
+    function savePrefs() { try { localStorage.setItem("bp_prefs_v4", JSON.stringify(prefs)); } catch (e) {} }
 
     // =========================================================================
     // 3. AUDIO & TOAST HELPERS
@@ -957,7 +966,7 @@
     }
 
     // =========================================================================
-    // 4. SVG PIE CHART ENGINE (12 O'CLOCK START, 2.2° ARC FLOOR, LEADER CALLOUTS)
+    // 4. SVG PIE CHART ENGINE (EXPLICIT SVG NS, 2.2° FLOOR, 13.5PX CALLOUTS)
     // =========================================================================
     const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -1005,32 +1014,32 @@
     function renderSolidPieWithCallouts(svgEl, beer, opts = {}) {
       if (!svgEl || !beer) return;
       try {
-        // Guarantee non-zero viewBox & explicit width/height attributes so charts never collapse
-        svgEl.setAttribute("viewBox", "-360 -180 720 360");
-        svgEl.setAttribute("width", "720");
+        svgEl.setAttribute("xmlns", SVG_NS);
+        svgEl.setAttribute("viewBox", "-380 -180 760 360");
+        svgEl.setAttribute("width", "760");
         svgEl.setAttribute("height", "360");
 
         const {
-          radius = 96,
+          radius = 104,
           exploded = false,
           selectedIdx = null,
           showPercentages = false,
-          calloutSpanX = 132,
-          maxY = 154,
+          calloutSpanX = 142,
+          maxY = 156,
           onSliceTap = null
         } = opts;
 
         svgEl.innerHTML = "";
         const slices = beer.slices || [];
         const sweeps = computeVisualSweeps(slices);
-        let cursorDeg = -90; // 12 o'clock start
+        let cursorDeg = -90;
 
         const nodes = [];
         for (let i = 0; i < slices.length; i++) {
           const sweepDeg = sweeps[i];
           const midDeg = cursorDeg + sweepDeg / 2;
           const isSelected = selectedIdx === i;
-          const offset = isSelected ? 15 : exploded ? (slices[i].pct <= 3 ? 14 : 7) : 0;
+          const offset = isSelected ? 16 : exploded ? (slices[i].pct <= 3 ? 14 : 7) : 0;
           const rad = (midDeg * Math.PI) / 180;
           const dx = Math.cos(rad) * offset;
           const dy = Math.sin(rad) * offset;
@@ -1054,7 +1063,7 @@
             txt.setAttribute("text-anchor", "middle");
             txt.setAttribute("dominant-baseline", "middle");
             txt.setAttribute("fill", getContrastInk(slices[i].hex));
-            txt.setAttribute("font-size", prefs.colorblind && !showPercentages ? "9.5" : "11.5");
+            txt.setAttribute("font-size", prefs.colorblind && !showPercentages ? "9.5" : "12");
             txt.setAttribute("font-weight", "700");
             txt.setAttribute("font-family", "JetBrains Mono, monospace");
             txt.setAttribute("pointer-events", "none");
@@ -1072,7 +1081,7 @@
           svgEl.appendChild(sliceGroup);
 
           const edgePt = polarToXY(dx, dy, radius + 2, midDeg);
-          const elbowPt = polarToXY(dx, dy, radius + 17, midDeg);
+          const elbowPt = polarToXY(dx, dy, radius + 18, midDeg);
           const isRight = Math.cos(rad) >= 0;
 
           nodes.push({
@@ -1089,8 +1098,7 @@
           cursorDeg += sweepDeg;
         }
 
-        // Prevent vertical label collisions on left and right columns
-        const minSpacing = 20;
+        const minSpacing = 21;
         ["right", "left"].forEach(side => {
           const sideNodes = nodes
             .filter(n => (side === "right" ? n.isRight : !n.isRight))
@@ -1127,8 +1135,8 @@
           );
           poly.setAttribute("fill", "none");
           poly.setAttribute("stroke", n.slice.hex);
-          poly.setAttribute("stroke-width", isSelected ? "2.6" : "1.7");
-          poly.setAttribute("stroke-opacity", "0.94");
+          poly.setAttribute("stroke-width", isSelected ? "2.6" : "1.75");
+          poly.setAttribute("stroke-opacity", "0.95");
           calloutG.appendChild(poly);
 
           const dot = document.createElementNS(SVG_NS, "circle");
@@ -1142,15 +1150,15 @@
 
           const textEl = document.createElementNS(SVG_NS, "text");
           textEl.setAttribute("x", n.labelX.toFixed(1));
-          textEl.setAttribute("y", (n.finalY + 4).toFixed(1));
+          textEl.setAttribute("y", (n.finalY + 4.2).toFixed(1));
           textEl.setAttribute("text-anchor", n.isRight ? "start" : "end");
           textEl.setAttribute("fill", isSelected ? "#fbbf24" : "#f1f5f9");
-          textEl.setAttribute("font-size", "13.2");
-          textEl.setAttribute("font-weight", isSelected ? "700" : "500");
+          textEl.setAttribute("font-size", "13.5");
+          textEl.setAttribute("font-weight", isSelected ? "700" : "600");
           textEl.setAttribute("font-family", "Inter, system-ui, sans-serif");
 
           let labelStr = n.slice.name;
-          if (labelStr.length > 25) labelStr = `${labelStr.slice(0, 23)}…`;
+          if (labelStr.length > 26) labelStr = `${labelStr.slice(0, 24)}…`;
           if (showPercentages) {
             labelStr = `${labelStr} (${formatPctLabel(n.slice.pct)})`;
           } else if (prefs.colorblind) {
@@ -1169,7 +1177,7 @@
           svgEl.appendChild(calloutG);
         });
       } catch (err) {
-        console.error("Pie render error:", err);
+        console.error("BeerPie SVG render error:", err);
       }
     }
 
@@ -1226,21 +1234,15 @@
       return `rgb(${clamp(r * factor)}, ${clamp(g * factor)}, ${clamp(b * factor)})`;
     }
 
-    function blendBeerColor(beer) {
-      let r = 0, g = 0, b = 0, total = 0;
-      beer.slices.forEach(s => {
-        if (s.pct < 1) return;
-        const c = hexToRgb(s.hex);
-        const isFoamOrWater = (c.r > 235 && c.g > 235 && c.b > 235) || (c.r > 215 && c.g > 235 && c.b > 245);
-        const weight = isFoamOrWater ? s.pct * 0.22 : s.pct;
-        r += c.r * weight;
-        g += c.g * weight;
-        b += c.b * weight;
-        total += weight;
-      });
-      if (total <= 0) return "#F59E0B";
-      const toHex = n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0");
-      return `#${toHex(r / total)}${toHex(g / total)}${toHex(b / total)}`;
+    function srmToBeerHex(srm) {
+      const n = Number(srm) || 6;
+      if (n <= 2) return "#E0F2FE";
+      if (n <= 4) return "#FDE047";
+      if (n <= 7) return "#FACC15";
+      if (n <= 12) return "#F59E0B";
+      if (n <= 18) return "#B45309";
+      if (n <= 28) return "#451A03";
+      return "#1C1917";
     }
 
     function getVesselGeometry(glassType) {
@@ -1395,10 +1397,9 @@
         ctx.clearRect(0, 0, w, h);
 
         const light = THEME_LIGHTING[prefs.theme] || THEME_LIGHTING.speakeasy;
-        const beerHex = blendBeerColor(beer);
+        const beerHex = srmToBeerHex(beer.srm);
         const geom = getVesselGeometry(beer.glass);
 
-        // Ambient taproom glow & bar counter
         const spot = ctx.createRadialGradient(160, 118, 12, 160, 124, 145);
         spot.addColorStop(0, light.ambientGlow);
         spot.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -1415,7 +1416,6 @@
         ctx.lineTo(w - 24, barY);
         ctx.stroke();
 
-        // Stem & foot if stemmed
         if (geom.stemmed) {
           ctx.fillStyle = "rgba(0,0,0,0.5)";
           ctx.beginPath();
@@ -1434,7 +1434,6 @@
           ctx.fillRect(157.5, geom.bowlBottomY - 2, 5, geom.stemBottomY - geom.bowlBottomY + 2);
         }
 
-        // Glass body fill & outline
         ctx.save();
         ctx.beginPath();
         geom.traceOuter(ctx);
@@ -1458,7 +1457,6 @@
         }
         ctx.restore();
 
-        // Beer liquid & head inside inner bowl
         ctx.save();
         ctx.beginPath();
         geom.traceInner(ctx);
@@ -1471,7 +1469,6 @@
         ctx.fillStyle = liqGrad;
         ctx.fillRect(80, geom.liquidY, 160, geom.bowlBottomY - geom.liquidY + 10);
 
-        // Rising carbonation bubbles
         ctx.fillStyle = "rgba(255, 255, 255, 0.36)";
         for (let b = 0; b < 22; b++) {
           const bx = 160 - geom.liquidRx * 0.68 + ((b * 23) % Math.max(10, Math.round(geom.liquidRx * 1.36)));
@@ -1481,17 +1478,18 @@
           ctx.fill();
         }
 
-        // Foam crown
-        const foamHex = /hibiscus|cherry|raspberry|berry/i.test(beer.name) ? "#FFE4E6" : "#FFFBEB";
-        ctx.fillStyle = foamHex;
-        ctx.fillRect(80, geom.liquidY - 10, 160, 14);
-        ctx.beginPath();
-        ctx.ellipse(160, geom.liquidY - 10, geom.liquidRx, 5, 0, 0, Math.PI * 2);
-        ctx.fill();
+        const isHopWater = /hop water/i.test(beer.name);
+        if (!isHopWater) {
+          const foamHex = /hibiscus|cherry|raspberry|berry|chicha/i.test(beer.name) ? "#FFE4E6" : "#FFFBEB";
+          ctx.fillStyle = foamHex;
+          ctx.fillRect(80, geom.liquidY - 10, 160, 14);
+          ctx.beginPath();
+          ctx.ellipse(160, geom.liquidY - 10, geom.liquidRx, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         ctx.restore();
 
-        // Specular highlight & rim
         ctx.save();
         ctx.strokeStyle = light.specular;
         ctx.lineWidth = 2.4;
@@ -1517,18 +1515,18 @@
     // =========================================================================
     function formatShortCategoryChip(cat) {
       const shortMap = {
-        "Crisp & Pale Lagers": "Pale Lagers",
-        "Amber, Bock & Dark Lagers": "Amber & Dark Lagers",
-        "British & Irish Ales": "British & Irish",
-        "Wheat & Belgian Ales": "Wheat & Belgian",
-        "American & Modern IPAs": "Modern IPAs",
-        "Stouts & Porters": "Stouts & Porters",
-        "Sour, Wild & Farmhouse Ales": "Sour & Farmhouse",
-        "Strong, Abbey & Spiced Beers": "Strong & Abbey",
-        "East & Southeast Asian Beers": "East & SE Asia",
-        "Middle Eastern, South Asian & African Beers": "MENA, S. Asia & Africa",
-        "Latin American & Caribbean Beers": "Latin America",
-        "Non-Alcoholic & Low-ABV Craft Beers": "0.0% & Low-ABV"
+        "German & Central European Lagers": "German & Euro Lagers",
+        "Belgian/Trappist/Farmhouse Ales": "Belgian & Farmhouse",
+        "British/Irish/Scottish Ales": "British, Irish & Scot",
+        "American & Modern Craft Ales": "American & Craft",
+        "Wheat/Rye/Specialty Grains": "Wheat, Rye & Grain",
+        "Lambic/Wild/Barrel-Aged Beers": "Lambic, Wild & Oak",
+        "Smoked/Spiced/Gruit/Botanical Beers": "Smoked, Spiced & Gruit",
+        "Fruit/Pastry/Experimental Beers": "Fruit & Pastry",
+        "East & Southeast Asian Brews": "East & SE Asia",
+        "African/Middle Eastern/South Asian Brews": "Africa, MENA & S. Asia",
+        "Latin American & Caribbean Chicha/Beers": "Latin Am. & Chicha",
+        "Non-Alcoholic & Hop Water Brews": "0.0% & Hop Water"
       };
       return shortMap[cat] || cat;
     }
@@ -1563,21 +1561,27 @@
         }
         drawerCatSel.value = state.categoryFilter;
       }
+      const drawerSrmSel = document.getElementById("drawerSrmSelect");
+      if (drawerSrmSel) drawerSrmSel.value = state.srmFilter;
     }
 
     function applyDeckFilters() {
-      const filtered = BEERS.filter(b => state.categoryFilter === "all" || b.category === state.categoryFilter);
+      const filtered = BEERS.filter(b => {
+        if (state.categoryFilter !== "all" && b.category !== state.categoryFilter) return false;
+        if (state.srmFilter !== "all" && b.srmBucket !== state.srmFilter) return false;
+        return true;
+      });
       if (filtered.length < 4) {
         state.categoryFilter = "all";
+        state.srmFilter = "all";
         state.pool = [...BEERS];
       } else {
         state.pool = filtered;
       }
 
-      document.getElementById("activePoolLabel").textContent =
-        state.categoryFilter === "all"
-          ? `All ${state.pool.length}`
-          : formatShortCategoryChip(state.categoryFilter);
+      const catLabel = state.categoryFilter === "all" ? `All ${state.pool.length}` : formatShortCategoryChip(state.categoryFilter);
+      const srmLabel = state.srmFilter === "all" ? "" : ` • ${state.srmFilter.toUpperCase()}`;
+      document.getElementById("activePoolLabel").textContent = `${catLabel}${srmLabel}`;
 
       renderCategoryChips();
       startRound();
@@ -1659,6 +1663,7 @@
 
       document.getElementById("lifeline5050Btn").disabled = state.usedLifelines["5050"] || state.roundAnswered;
       renderGuessControls();
+      renderQuizPieChart();
     }
 
     function drawNextBeer() {
@@ -1725,12 +1730,12 @@
       const revealPct = state.roundAnswered || state.usedLifelines.pct;
 
       renderSolidPieWithCallouts(svgEl, beer, {
-        radius: 96,
+        radius: 104,
         exploded: state.pieExploded,
         selectedIdx: state.selectedSliceIdx,
         showPercentages: revealPct,
-        calloutSpanX: 132,
-        maxY: 154,
+        calloutSpanX: 142,
+        maxY: 156,
         onSliceTap: (idx, slice) => {
           triggerFeedback("tap");
           state.pieExploded = true;
@@ -1767,7 +1772,7 @@
             >
               <div class="min-w-0">
                 <div class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">${c.name}</div>
-                <div class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">${formatShortCategoryChip(c.category)} • ${c.abv}</div>
+                <div class="hidden sm:block text-[11px] text-slate-400 truncate mt-0.5">${formatShortCategoryChip(c.category)} • ${c.abv} • ${c.srm} SRM</div>
               </div>
               <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-black/35 text-[10px] sm:text-xs font-mono-code text-slate-400 flex items-center justify-center shrink-0">${idx + 1}</span>
             </button>
@@ -1836,9 +1841,9 @@
       } else if (type === "glass") {
         document.getElementById("lifelineGlassBtn").disabled = true;
         const b = state.currentBeer;
-        document.getElementById("hintOriginVal").textContent = `${b.origin} (${b.year})`;
-        document.getElementById("hintGlassVal").textContent = formatVesselLabel(b.glass);
-        document.getElementById("hintAbvMethodVal").textContent = `${b.abv} • ${b.method}`;
+        document.getElementById("hintOriginVal").textContent = b.origin;
+        document.getElementById("hintGlassVal").textContent = formatBeerGlassLabel(b);
+        document.getElementById("hintAbvSrmVal").textContent = `${b.abv} • ${b.srm} SRM`;
         document.getElementById("originGlassHintBox").classList.remove("hidden");
       }
     }
@@ -1940,7 +1945,7 @@
 
       document.getElementById("revealedName").textContent = beer.name;
       document.getElementById("revealedMeta").textContent =
-        `${beer.category} • ${beer.origin} (${beer.year}) • ${beer.abv}`;
+        `${beer.category} • ${beer.origin} • ${beer.abv} • ${beer.srm} SRM`;
 
       document.getElementById("scTime").textContent = `${elapsed.toFixed(1)}s`;
       document.getElementById("scPoints").textContent = isCorrect ? `+${earned}` : "0";
@@ -2007,7 +2012,7 @@
     }
 
     // =========================================================================
-    // 7. 552-STYLE BEER ATLAS & 2X PNG EXPORT
+    // 7. 552-STYLE ATLAS & 2X HIGH-DPI PNG EXPORT
     // =========================================================================
     function switchPrimaryView(viewName) {
       state.view = viewName;
@@ -2041,8 +2046,8 @@
         return (
           b.name.toLowerCase().includes(q) ||
           b.origin.toLowerCase().includes(q) ||
-          b.method.toLowerCase().includes(q) ||
-          b.glass.toLowerCase().includes(q) ||
+          b.yeast.toLowerCase().includes(q) ||
+          b.hops.toLowerCase().includes(q) ||
           b.slices.some(s => s.name.toLowerCase().includes(q))
         );
       });
@@ -2063,20 +2068,20 @@
 
       document.getElementById("atlasBeerCategory").textContent = beer.category;
       document.getElementById("atlasBeerTitle").textContent = beer.name;
-      document.getElementById("atlasBeerSubtitle").textContent = `${beer.origin} (${beer.year}) • ${beer.abv}`;
-      document.getElementById("atlasGlassBadge").textContent = formatVesselLabel(beer.glass);
+      document.getElementById("atlasBeerSubtitle").textContent = `${beer.origin} • ${beer.abv} • ${beer.srm} SRM`;
+      document.getElementById("atlasGlassBadge").textContent = formatBeerGlassLabel(beer);
       document.getElementById("atlasBeerNotes").textContent = beer.note;
-      document.getElementById("atlasMethodVal").textContent = beer.method;
-      document.getElementById("atlasGarnishVal").textContent = beer.profile;
+      document.getElementById("atlasYeastVal").textContent = beer.yeast;
+      document.getElementById("atlasHopsVal").textContent = beer.hops;
 
       renderBeerVesselCanvas(document.getElementById("atlasGlassCanvas"), beer);
       renderSolidPieWithCallouts(document.getElementById("atlasPieSvg"), beer, {
-        radius: 92,
+        radius: 98,
         exploded: state.atlasExploded,
         selectedIdx: state.atlasSelectedIdx,
         showPercentages: true,
-        calloutSpanX: 128,
-        maxY: 150,
+        calloutSpanX: 136,
+        maxY: 152,
         onSliceTap: (idx, slice) => {
           triggerFeedback("tap");
           state.atlasExploded = true;
@@ -2133,7 +2138,7 @@
             <span class="w-7 h-7 rounded-full shrink-0 border border-white/20" style="background: conic-gradient(${gradStops});"></span>
             <div class="min-w-0">
               <div class="text-xs font-bold text-white truncate">${b.name}</div>
-              <div class="text-[10px] text-slate-400 truncate">${formatShortCategoryChip(b.category)} • ${b.abv}</div>
+              <div class="text-[10px] text-slate-400 truncate">${formatShortCategoryChip(b.category)} • ${b.abv} • ${b.srm} SRM</div>
             </div>
           </button>
         `;
@@ -2187,7 +2192,7 @@
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "15px Inter, sans-serif";
-      ctx.fillText(`${beer.origin} (${beer.year})  •  ${beer.abv}  •  ${beer.method}`, 44, 130);
+      ctx.fillText(`${beer.origin}  •  ${beer.abv}  •  ${beer.srm} SRM  •  ${beer.hops}`, 44, 130);
 
       const cx = 210, cy = 335, r = 126;
       const sweeps = computeVisualSweeps(beer.slices);
@@ -2267,6 +2272,7 @@
         document.getElementById("statStreakVal").textContent = stats.bestStreak;
         document.getElementById("statMasteredVal").textContent = `${stats.masteredIds.length}/${BEERS.length}`;
         document.getElementById("drawerCategorySelect").value = state.categoryFilter;
+        document.getElementById("drawerSrmSelect").value = state.srmFilter;
 
         document.getElementById("badgesGrid").innerHTML = BADGES.map(b => {
           const unlocked = b.check(stats);
@@ -2314,18 +2320,18 @@
       document.body.removeChild(ta);
     }
 
-    function formatVesselLabel(glass) {
-      const map = {
-        pilsner: "Pilsner Glass • Cold Pour",
-        weizen: "Weizen Glass • Effervescent",
-        tulip: "Tulip Glass • Aromatic Pour",
-        chalice: "Abbey Chalice • Cellar Pour",
-        snifter: "Tasting Snifter • Warm Pour",
-        flute: "Wild Flute • Sparkling Pour",
-        mug: "Taproom Mug • Frothy Pour",
-        pint: "Imperial Pint • Draft Pour"
+    function formatBeerGlassLabel(beer) {
+      const glassMap = {
+        pilsner: "Pilsner Glass",
+        weizen: "Weizen Glass",
+        tulip: "Tulip Glass",
+        chalice: "Abbey Chalice",
+        snifter: "Snifter Glass",
+        flute: "Sparkling Flute",
+        mug: "Taproom Mug",
+        pint: "Imperial Pint"
       };
-      return map[glass] || "Pint Glass • Draft Pour";
+      return `${glassMap[beer.glass] || "Pint Glass"} • ${beer.srm} SRM`;
     }
 
     // =========================================================================
@@ -2361,12 +2367,17 @@
         setInputMode(state.inputMode === "choice" ? "typing" : "choice");
       });
 
+      document.getElementById("drawerSrmSelect").addEventListener("change", e => {
+        state.srmFilter = e.target.value;
+        applyDeckFilters();
+      });
       document.getElementById("drawerCategorySelect").addEventListener("change", e => {
         state.categoryFilter = e.target.value;
         applyDeckFilters();
       });
       document.getElementById("drawerResetFiltersBtn").addEventListener("click", () => {
         state.categoryFilter = "all";
+        state.srmFilter = "all";
         applyDeckFilters();
         showToast("Showing all 552 beer styles", "🔄");
       });
