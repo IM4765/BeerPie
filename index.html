@@ -1,46 +1,58 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="espresso">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BeerPie — 300 Beer Styles Puzzle &amp; Atlas</title>
+  <title>BeerPie — 300 Beer Styles Puzzle &amp; Style Atlas</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-espresso: #12100e;
-      --bg-card: #1b1713;
-      --bg-elevated: #25201a;
-      --bg-well: #201b16;
-      --border-warm: rgba(245, 239, 230, 0.13);
-      --text-cream: #f5efe6;
-      --text-sand: #b8ab9a;
-      --accent-amber: #d97724;
-      --accent-rust: #e48d3f;
+    :root,
+    html[data-theme="espresso"] {
+      --bg-base: #14110f;
+      --bg-card: #1e1916;
+      --bg-elevated: #27201c;
+      --bg-well: #181310;
+      --border-subtle: #322a24;
+      --border-strong: #4a3e35;
+      --text-primary: #f5efe6;
+      --text-secondary: #b8ab9a;
+      --accent-primary: #d97706;
+      --accent-bright: #f59e0b;
+      --accent-soft: rgba(217, 119, 6, 0.16);
+      --svg-stroke: #181310;
     }
 
-    html:not(.dark) {
-      --bg-espresso: #efe8df;
-      --bg-card: #faf6f0;
-      --bg-elevated: #efe7dc;
-      --bg-well: #e6ddd0;
-      --border-warm: rgba(35, 25, 18, 0.15);
-      --text-cream: #231912;
-      --text-sand: #6a594b;
-      --accent-amber: #c86414;
-      --accent-rust: #d97724;
+    html[data-theme="parchment"] {
+      --bg-base: #f2ebe1;
+      --bg-card: #fbf7f1;
+      --bg-elevated: #efe6d9;
+      --bg-well: #e7ddd0;
+      --border-subtle: #d5c7b4;
+      --border-strong: #b9a68e;
+      --text-primary: #241a12;
+      --text-secondary: #685748;
+      --accent-primary: #c26107;
+      --accent-bright: #d97706;
+      --accent-soft: rgba(194, 97, 7, 0.14);
+      --svg-stroke: #e7ddd0;
+    }
+
+    html[data-theme="slate"] {
+      --bg-base: #0f141b;
+      --bg-card: #171f2b;
+      --bg-elevated: #202b3b;
+      --bg-well: #121822;
+      --border-subtle: #2a374a;
+      --border-strong: #3d4f69;
+      --text-primary: #eef3f9;
+      --text-secondary: #9ba8ba;
+      --accent-primary: #e07a16;
+      --accent-bright: #f59e0b;
+      --accent-soft: rgba(224, 122, 22, 0.16);
+      --svg-stroke: #121822;
     }
 
     * {
@@ -51,78 +63,56 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      background-color: var(--bg-espresso);
-      color: var(--text-cream);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .warm-card {
+    .surface-card {
       background-color: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: 1.15rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.125rem;
     }
 
-    .warm-pill {
+    .surface-pill {
       background-color: var(--bg-elevated);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--border-subtle);
     }
 
-    .chart-frame {
+    .chart-well {
       background-color: var(--bg-well);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--border-subtle);
       border-radius: 0.9rem;
-      width: 100%;
-      padding: 8px 10px 10px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
     }
 
-    .letter-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      color: var(--text-sand);
-    }
-
-    /* Strict 2x2 grid on mobile and desktop */
     .grid-2x2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 0.5rem;
     }
 
     .beer-pie-svg {
       display: block;
       width: 100%;
-      max-width: 680px;
-      height: 270px;
-      margin: 0 auto;
+      height: auto;
+      max-height: 355px;
       overflow: visible;
     }
 
     .compare-pie-svg {
       display: block;
       width: 100%;
-      height: 210px;
+      height: auto;
+      max-height: 235px;
       overflow: visible;
-    }
-
-    @media (min-width: 640px) {
-      .beer-pie-svg {
-        height: 310px;
-      }
-      .compare-pie-svg {
-        height: 245px;
-      }
     }
 
     @keyframes fadeSlide {
       from {
         opacity: 0;
-        transform: translateY(5px);
+        transform: translateY(4px);
       }
       to {
         opacity: 1;
@@ -130,8 +120,50 @@
       }
     }
 
+    @keyframes spotlightToastPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.95);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.82), 0 18px 42px rgba(0, 0, 0, 0.6);
+      }
+      9% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.02);
+        box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25), 0 22px 48px rgba(0, 0, 0, 0.66);
+      }
+      88% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.16), 0 18px 42px rgba(0, 0, 0, 0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -52%) scale(0.98);
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    @keyframes bottomCardPulse {
+      0% {
+        border-color: var(--accent-bright);
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+      }
+      100% {
+        border-color: var(--border-subtle);
+        box-shadow: none;
+      }
+    }
+
     .fade-slide {
       animation: fadeSlide 0.18s ease-out forwards;
+    }
+
+    .spotlight-toast-animate {
+      animation: spotlightToastPop 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .bottom-card-pulse {
+      animation: bottomCardPulse 3s ease-out forwards;
     }
 
     ::-webkit-scrollbar {
@@ -148,296 +180,450 @@
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30">
-  <div id="app" class="min-h-dvh flex flex-col max-w-4xl mx-auto px-3 sm:px-5 py-2.5 sm:py-4 gap-3">
+  <div id="app" class="min-h-dvh flex flex-col max-w-[680px] mx-auto px-2.5 sm:px-4 py-2 sm:py-3.5 gap-2.5">
 
-    <!-- Top Bar -->
+    <!-- Top Header Bar -->
     <header class="flex items-center justify-between gap-2 py-0.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-8 h-8 rounded-xl warm-pill flex items-center justify-center shrink-0" style="color: var(--accent-rust);" aria-hidden="true">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-            <path d="M6 2v2M10 2v2M14 2v2" />
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-7 h-7 rounded-xl surface-pill flex items-center justify-center shrink-0" style="color: var(--accent-bright);" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10H12V2Z" />
+            <path d="M15.5 2.6A10 10 0 0 1 21.4 8.5H15.5V2.6Z" />
           </svg>
         </span>
 
-        <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">BeerPie</h1>
+        <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">BeerPie</h1>
 
-        <div class="px-2.5 py-1 rounded-full warm-pill flex items-center gap-1.5 text-xs font-mono shrink-0">
-          <span id="top-counter" class="font-semibold">1 / 300</span>
-          <span class="opacity-45">·</span>
-          <span id="top-batch" class="font-bold" style="color: var(--accent-rust);">x1</span>
+        <div class="px-2 py-0.5 rounded-full surface-pill flex items-center gap-1.5 text-[11px] font-mono shrink-0">
+          <span id="top-status-count" class="font-semibold">1 / 300</span>
+          <span class="opacity-45">&middot;</span>
+          <span id="top-status-mode" class="font-bold" style="color: var(--accent-bright);">MCQ</span>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Theme Toggle Button (Espresso / Parchment / Slate) -->
         <button
-          id="btn-theme"
+          id="btn-quick-theme"
           type="button"
-          aria-label="Toggle dark or light theme"
-          title="Toggle theme"
-          class="w-9 h-9 rounded-xl warm-pill hover:brightness-110 active:scale-95 transition flex items-center justify-center"
+          aria-label="Switch color theme"
+          title="Switch Theme (Espresso / Parchment / Slate)"
+          class="w-8 h-8 rounded-xl surface-pill hover:brightness-115 active:scale-95 transition flex items-center justify-center"
         >
-          <svg class="w-4 h-4" style="color: var(--accent-rust);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="w-3.5 h-3.5" style="color: var(--accent-bright);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
 
+        <!-- Quick Style Atlas Toggle Button -->
         <button
-          id="btn-view-cycle"
+          id="btn-quick-atlas"
           type="button"
-          aria-label="Cycle puzzle and style atlas"
-          title="Cycle Puzzle / Atlas"
-          class="w-9 h-9 rounded-xl warm-pill hover:brightness-110 active:scale-95 transition flex items-center justify-center"
+          aria-label="Toggle Style Atlas"
+          title="Toggle Style Atlas (300 Beer Styles)"
+          class="w-8 h-8 rounded-xl surface-pill hover:brightness-115 active:scale-95 transition flex items-center justify-center"
         >
-          <svg class="w-4 h-4 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="4" y="4" width="16" height="16" rx="2" />
-            <path d="M8 9h8M8 13h6" />
+          <svg class="w-3.5 h-3.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
           </svg>
         </button>
 
+        <!-- Slide-Out Menu Drawer Trigger -->
         <button
-          id="btn-drawer-open"
+          id="btn-menu-open"
           type="button"
           aria-label="Open menu drawer"
           title="Menu"
-          class="w-9 h-9 rounded-xl warm-pill hover:brightness-110 active:scale-95 transition flex items-center justify-center"
+          class="w-8 h-8 rounded-xl surface-pill hover:brightness-115 active:scale-95 transition flex items-center justify-center"
         >
-          <svg class="w-4 h-4 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="w-3.5 h-3.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
       </div>
     </header>
 
-    <!-- Main Chart & Sensory Profile Card -->
-    <section class="warm-card p-3 sm:p-4 flex flex-col gap-3">
-      <!-- Prev / Next / Randomize Bar -->
+    <!-- CARD 1: Scoped Entry Navigation + Unified SVG Pie Chart -->
+    <section class="surface-card p-2.5 sm:p-3.5 flex flex-col gap-2">
+      <!-- Top Scoped Navigation Controls -->
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
           <button
-            id="btn-prev"
+            id="btn-entry-prev"
             type="button"
-            class="px-3 py-1.5 rounded-full warm-pill hover:brightness-115 active:scale-95 transition text-xs font-semibold flex items-center gap-1"
+            class="px-2.5 py-1 rounded-full surface-pill hover:brightness-115 active:scale-95 transition text-[11px] font-semibold flex items-center gap-1"
           >
             <span>&lt;</span>
             <span>Prev</span>
           </button>
           <button
-            id="btn-next"
+            id="btn-entry-next"
             type="button"
-            class="px-3 py-1.5 rounded-full warm-pill hover:brightness-115 active:scale-95 transition text-xs font-semibold flex items-center gap-1"
+            class="px-2.5 py-1 rounded-full surface-pill hover:brightness-115 active:scale-95 transition text-[11px] font-semibold flex items-center gap-1"
           >
             <span>Next</span>
             <span>&gt;</span>
           </button>
         </div>
 
-        <button
-          id="btn-randomize"
-          type="button"
-          title="Randomize deck order"
-          class="px-3 py-1.5 rounded-full warm-pill hover:brightness-115 active:scale-95 transition text-xs font-mono font-semibold flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-            <path d="M16 16h5v5" />
-          </svg>
-          <span id="nav-counter">1 / 300</span>
-        </button>
-      </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-scale-cycle"
+            type="button"
+            title="Cycle batch scale (x1 to x25)"
+            class="px-2 py-1 rounded-full surface-pill hover:brightness-115 active:scale-95 transition text-[11px] font-mono font-bold"
+            style="color: var(--accent-bright);"
+          >
+            x1
+          </button>
 
-      <!-- Spoiler Reveal Strip (Only shown after answering or in Style Atlas) -->
-      <div id="reveal-strip" class="hidden px-3 py-1.5 rounded-xl warm-pill flex-wrap items-center justify-between gap-2 fade-slide">
-        <div class="min-w-0">
-          <span id="reveal-name" class="text-sm font-extrabold" style="color: var(--accent-rust);"></span>
-          <span id="reveal-meta" class="ml-2 text-xs opacity-75"></span>
+          <button
+            id="btn-shuffle-deck"
+            type="button"
+            title="Shuffle deck order"
+            class="px-2 py-1 rounded-full surface-pill hover:brightness-115 active:scale-95 transition text-[11px] font-mono font-semibold flex items-center gap-1"
+          >
+            <svg class="w-3 h-3 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span id="nav-round-indicator">1 / 300</span>
+          </button>
         </div>
-        <span id="reveal-specs" class="text-xs font-mono font-semibold opacity-85"></span>
       </div>
 
-      <!-- Combined Pie Chart + Ingredient Legend Field (Single Unified Glance Card) -->
-      <div id="single-chart-frame" class="chart-frame select-none">
+      <!-- Post-Answer / Atlas Spoiler Reveal Strip (Strictly hidden before answering in puzzle modes) -->
+      <div id="reveal-banner" class="hidden px-2.5 py-1.5 rounded-xl surface-pill flex-wrap items-center justify-between gap-2 fade-slide">
+        <div class="min-w-0">
+          <span id="reveal-beer-name" class="text-xs sm:text-sm font-extrabold" style="color: var(--accent-bright);"></span>
+          <span id="reveal-beer-meta" class="ml-1.5 text-[11px] opacity-75"></span>
+        </div>
+        <span id="reveal-beer-specs" class="text-[11px] font-mono font-semibold opacity-90"></span>
+      </div>
+
+      <!-- Single Pie Chart Well -->
+      <div id="single-chart-well" class="chart-well p-1.5 sm:p-2.5 select-none">
         <svg
           id="beer-pie-svg"
           class="beer-pie-svg"
-          viewBox="0 0 680 340"
-          width="680"
-          height="340"
+          viewBox="0 0 720 350"
+          width="100%"
+          height="auto"
           role="img"
           aria-label="Beer composition pie chart"
         ></svg>
-
-        <!-- Compact Ingredient Breakdown Chips inside the same chart field -->
-        <div id="combined-ingredient-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 border-t border-white/10"></div>
-
-        <!-- Selected Ingredient Detail Line inside the same chart field -->
-        <div id="slice-inspector" class="px-2.5 py-1.5 rounded-lg bg-black/20 dark:bg-white/[0.03] flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="inspector-swatch" class="w-3 h-3 rounded-xs shrink-0 border border-white/20" style="background: #d97724;"></span>
-            <span id="inspector-title" class="font-bold truncate"></span>
-            <span id="inspector-desc" class="hidden sm:inline opacity-80 truncate"></span>
-          </div>
-          <span id="inspector-meta" class="font-mono font-bold shrink-0" style="color: var(--accent-rust);"></span>
-        </div>
       </div>
 
-      <!-- Compare Two Pies Stage (Used in Compare mode) -->
-      <div id="compare-chart-frame" class="hidden chart-frame select-none flex-col sm:flex-row gap-2.5 items-stretch justify-center">
+      <!-- Compare Two Pies Well (Shown in Compare Mode) -->
+      <div id="compare-chart-well" class="hidden chart-well p-2 select-none flex-col sm:flex-row gap-2 items-stretch">
         <button
-          id="compare-pick-a"
+          id="btn-compare-a"
           type="button"
-          class="flex-1 warm-pill rounded-xl p-2 flex flex-col items-center justify-between gap-1 border-2 border-transparent hover:border-amber-500/60 transition text-left"
+          class="flex-1 surface-pill rounded-xl p-1.5 flex flex-col items-center justify-between gap-1 border-2 border-transparent hover:border-amber-500/60 transition"
         >
-          <span class="px-2 py-0.5 rounded-full warm-card text-[11px] font-mono font-bold" style="color: var(--accent-rust);">Chart 1</span>
+          <span class="px-2 py-0.5 rounded-full surface-card text-[10px] font-mono font-bold" style="color: var(--accent-bright);">Chart 1</span>
           <svg
             id="compare-svg-a"
             class="compare-pie-svg"
-            viewBox="0 0 560 280"
-            width="560"
-            height="280"
+            viewBox="0 0 720 350"
+            width="100%"
+            height="auto"
             role="img"
-            aria-label="Comparison pie chart 1"
+            aria-label="Comparison beer chart 1"
           ></svg>
-          <span id="compare-label-a" class="text-xs font-semibold opacity-80">Select Chart 1</span>
+          <span id="compare-caption-a" class="text-[11px] font-semibold opacity-85">Select Chart 1</span>
         </button>
 
         <button
-          id="compare-pick-b"
+          id="btn-compare-b"
           type="button"
-          class="flex-1 warm-pill rounded-xl p-2 flex flex-col items-center justify-between gap-1 border-2 border-transparent hover:border-amber-500/60 transition text-left"
+          class="flex-1 surface-pill rounded-xl p-1.5 flex flex-col items-center justify-between gap-1 border-2 border-transparent hover:border-amber-500/60 transition"
         >
-          <span class="px-2 py-0.5 rounded-full warm-card text-[11px] font-mono font-bold" style="color: var(--accent-rust);">Chart 2</span>
+          <span class="px-2 py-0.5 rounded-full surface-card text-[10px] font-mono font-bold" style="color: var(--accent-bright);">Chart 2</span>
           <svg
             id="compare-svg-b"
             class="compare-pie-svg"
-            viewBox="0 0 560 280"
-            width="560"
-            height="280"
+            viewBox="0 0 720 350"
+            width="100%"
+            height="auto"
             role="img"
-            aria-label="Comparison pie chart 2"
+            aria-label="Comparison beer chart 2"
           ></svg>
-          <span id="compare-label-b" class="text-xs font-semibold opacity-80">Select Chart 2</span>
+          <span id="compare-caption-b" class="text-[11px] font-semibold opacity-85">Select Chart 2</span>
         </button>
-      </div>
-
-      <!-- Compact Sensory Tasting & Flavor Profile Note (Never starts with "Expect") -->
-      <div class="warm-pill rounded-xl px-3 py-2 flex flex-col gap-0.5">
-        <div class="text-[10px] font-bold uppercase tracking-wider opacity-65">Tasting &amp; Flavor Profile</div>
-        <p id="flavor-profile-text" class="text-xs leading-snug opacity-95"></p>
       </div>
     </section>
 
-    <!-- Bottom Puzzle Panel (2x2 Grid + Score + Hint) -->
-    <section id="puzzle-section" class="warm-card p-3 sm:p-3.5 flex flex-col gap-2.5 fade-slide">
-          <span id="score-readout" class="text-xs font-mono opacity-80">Score: 0</span>
+    <!-- CARD 2: Answer Field Card (Directly Beneath Pie Chart) -->
+    <section id="answer-section" class="surface-card p-2.5 sm:p-3.5 flex flex-col gap-2 fade-slide">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="puzzle-prompt-title" class="text-[11px] sm:text-xs font-bold">Identify the beer style</h2>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono opacity-80">Score: <strong id="score-val" class="font-bold">0</strong></span>
+          <span class="text-[11px] font-mono" style="color: var(--accent-bright);">Streak: <strong id="streak-val" class="font-bold">0</strong></span>
           <button
             id="btn-hint"
             type="button"
-            class="px-3 py-1 rounded-full warm-pill hover:brightness-115 active:scale-95 text-xs font-semibold transition"
-            style="color: var(--accent-rust);"
+            class="px-2.5 py-0.5 rounded-full surface-pill hover:brightness-115 active:scale-95 text-[11px] font-semibold transition"
+            style="color: var(--accent-bright);"
           >
             Hint
           </button>
         </div>
       </div>
 
-      <div id="hint-banner" class="hidden px-3 py-2 rounded-xl border text-xs leading-snug" style="background: rgba(217, 119, 36, 0.12); border-color: rgba(217, 119, 36, 0.35);"></div>
+      <!-- Optional Hint Banner (Category + Region only, zero name spoiler) -->
+      <div id="hint-box" class="hidden px-2.5 py-1.5 rounded-xl border text-[11px] leading-snug" style="background: var(--accent-soft); border-color: rgba(217, 119, 6, 0.38);"></div>
 
-      <!-- Strict 2x2 Grid (A, B, C, D) -->
-      <div id="grid-choices" class="grid-2x2"></div>
+      <!-- Strict 2x2 Choice Grid -->
+      <div id="mcq-grid" class="grid-2x2"></div>
 
       <!-- Type Guess Form -->
-      <form id="type-form" class="hidden flex-col gap-2">
+      <form id="type-guess-form" class="hidden flex-col gap-2">
         <div class="flex gap-2">
           <input
-            id="type-input"
+            id="type-guess-input"
             type="text"
             autocomplete="off"
+            spellcheck="false"
             placeholder="Type the beer style name..."
-            class="flex-1 px-3.5 py-2.5 rounded-xl warm-pill text-sm focus:outline-none focus:border-amber-500 transition"
+            class="flex-1 px-3 py-2 rounded-xl surface-pill text-xs focus:outline-none focus:border-amber-500 transition"
           />
           <button
             type="submit"
-            class="px-4 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm transition shrink-0"
-            style="background-color: var(--accent-amber);"
+            class="px-3.5 py-2 rounded-xl text-white font-bold text-xs transition shrink-0 hover:brightness-110 active:scale-95"
+            style="background-color: var(--accent-primary);"
           >
             Check
           </button>
         </div>
       </form>
 
-      <!-- Feedback Bar -->
-      <div id="feedback-box" class="hidden px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-2">
-        <span id="feedback-text"></span>
+      <!-- Answer Feedback Strip -->
+      <div id="feedback-banner" class="hidden px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between gap-2">
+        <span id="feedback-msg"></span>
         <button
           id="btn-feedback-next"
           type="button"
-          class="px-3 py-1 rounded-lg text-white text-xs font-bold shrink-0"
-          style="background-color: var(--accent-amber);"
+          class="px-2.5 py-1 rounded-lg text-white text-[11px] font-bold shrink-0 hover:brightness-110 active:scale-95"
+          style="background-color: var(--accent-primary);"
         >
           Next &gt;
         </button>
       </div>
     </section>
 
-    <!-- Style Atlas Panel (All 300 Styles) -->
-    <section id="atlas-section" class="hidden warm-card p-3.5 sm:p-4 flex-col gap-3 fade-slide">
+    <!-- CARD 3: Tasting & Flavor Profile Card (Directly Beneath Answer Field) -->
+    <section class="surface-card p-2.5 sm:p-3.5 flex flex-col gap-1">
+      <div class="text-[9px] font-bold uppercase tracking-wider opacity-65">Tasting &amp; Flavor Profile</div>
+      <p id="sensory-profile-text" class="text-[11px] sm:text-xs leading-relaxed opacity-95"></p>
+    </section>
+
+    <!-- CARD 4: Persistent Last Selected Component Card (At Bottom; Hidden in Compare Mode) -->
+    <section id="last-component-section" class="surface-card p-2.5 sm:p-3 flex flex-col gap-1.5 select-none">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[9px] font-bold uppercase tracking-wider opacity-65">Last Selected Component</span>
+        <span id="component-status-label" class="text-[10px] font-mono opacity-65">Tap any pie slice or label to inspect</span>
+      </div>
+
+      <div id="component-empty-state" class="px-2.5 py-1.5 rounded-xl surface-pill text-[11px] opacity-70 text-center">
+        Tap any pie slice or callout label above to inspect its brewing role and share.
+      </div>
+
+      <div id="last-inspected-card" class="hidden rounded-xl border surface-pill px-2.5 py-2 flex-col gap-0.5 transition">
+        <div class="flex items-center justify-between gap-2 w-full">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="inspected-swatch" class="w-2.5 h-2.5 rounded-xs shrink-0 border border-white/25"></span>
+            <span id="inspected-name" class="text-[11px] sm:text-xs font-bold leading-snug break-words"></span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 font-mono">
+            <span id="inspected-tier" class="px-1.5 py-0.5 rounded surface-card text-[9px] font-semibold opacity-90"></span>
+            <span id="inspected-pct" class="text-[11px] sm:text-xs font-extrabold" style="color: var(--accent-bright);"></span>
+          </div>
+        </div>
+        <div class="text-[10px] sm:text-[11px] opacity-85 pl-4 leading-snug">
+          <span id="inspected-role" class="font-semibold opacity-95"></span><span id="inspected-desc"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style Atlas Section (300 Styles, Strictly Alphabetical A-Z) -->
+    <section id="atlas-section" class="hidden surface-card p-3 sm:p-3.5 flex-col gap-2.5 fade-slide">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm sm:text-base font-bold">Style Atlas (300 Beer Styles)</h2>
-          <p class="text-xs opacity-70">Inspect any of the 300 beer styles, scaled ingredients, and flavor notes.</p>
+          <h2 class="text-xs sm:text-sm font-extrabold">Style Atlas (Alphabetical A–Z)</h2>
+          <p class="text-[11px] opacity-70">Inspect any of the 300 styles. Tap an entry to open its full detail card.</p>
         </div>
-        <span id="atlas-batch-tag" class="px-2.5 py-1 rounded-full warm-pill text-xs font-mono font-bold" style="color: var(--accent-rust);">x1</span>
+        <span id="atlas-count-pill" class="px-2 py-0.5 rounded-full surface-pill text-[11px] font-mono font-bold" style="color: var(--accent-bright);">300 styles</span>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2">
         <input
           id="atlas-search-input"
           type="search"
-          placeholder="Search 300 styles, malts, hops, or flavor notes..."
-          class="flex-1 px-3 py-2 rounded-xl warm-pill text-xs sm:text-sm focus:outline-none focus:border-amber-500 transition"
+          placeholder="Search styles, malts, hops, yeast, or flavor notes..."
+          class="flex-1 px-2.5 py-1.5 rounded-xl surface-pill text-xs focus:outline-none focus:border-amber-500 transition"
         />
         <select
-          id="atlas-cat-select"
-          aria-label="Filter by category"
-          class="px-3 py-2 rounded-xl warm-pill text-xs sm:text-sm font-medium focus:outline-none focus:border-amber-500 transition"
-        >
-          <option value="All">All Categories (300)</option>
-        </select>
+          id="atlas-category-select"
+          aria-label="Filter Style Atlas by category"
+          class="px-2.5 py-1.5 rounded-xl surface-pill text-xs font-medium focus:outline-none focus:border-amber-500 transition"
+        ></select>
       </div>
 
-      <div class="flex items-center justify-between text-xs opacity-75">
-        <span id="atlas-total-label">300 styles</span>
+      <!-- Scoped Style Atlas Pagination Controls -->
+      <div class="flex items-center justify-between text-[11px] opacity-80">
+        <span id="atlas-range-text">Showing 1–20 of 300</span>
         <div class="flex items-center gap-1.5">
-          <button id="atlas-prev" type="button" class="px-2.5 py-1 rounded-lg warm-pill hover:brightness-110">Prev</button>
-          <span id="atlas-page-text" class="font-mono">1 / 15</span>
-          <button id="atlas-next" type="button" class="px-2.5 py-1 rounded-lg warm-pill hover:brightness-110">Next</button>
+          <button id="btn-atlas-page-prev" type="button" class="px-2 py-0.5 rounded-lg surface-pill hover:brightness-115 disabled:opacity-35 disabled:pointer-events-none">&lt; Prev</button>
+          <span id="atlas-page-indicator" class="font-mono px-1">1 / 15</span>
+          <button id="btn-atlas-page-next" type="button" class="px-2 py-0.5 rounded-lg surface-pill hover:brightness-115 disabled:opacity-35 disabled:pointer-events-none">Next &gt;</button>
         </div>
       </div>
 
-      <div id="atlas-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[270px] overflow-y-auto pr-1"></div>
+      <div id="atlas-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
     </section>
   </div>
 
-  <!-- Slide-Out Navigation Drawer -->
+  <!-- Foreground Spotlight Toast (3.0s Transient Center Overlay on Slice/Label Click) -->
+  <div
+    id="ingredient-spotlight-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 hidden w-[88vw] max-w-sm rounded-2xl surface-card border-2 border-amber-500/85 p-3 sm:p-3.5 flex-col gap-1"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span id="toast-swatch" class="w-3 h-3 rounded-xs shrink-0 border border-white/25"></span>
+        <span id="toast-name" class="text-xs sm:text-sm font-extrabold leading-tight truncate"></span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0 font-mono">
+        <span id="toast-tier" class="px-1.5 py-0.5 rounded-md surface-pill text-[9px] font-bold"></span>
+        <span id="toast-pct" class="text-xs font-extrabold" style="color: var(--accent-bright);"></span>
+      </div>
+    </div>
+    <div class="text-[11px] leading-snug opacity-90 pl-4.5">
+      <span id="toast-role" class="font-semibold"></span><span id="toast-desc"></span>
+    </div>
+  </div>
+
+  <!-- Style Atlas Detail Modal Card -->
+  <div
+    id="atlas-modal-backdrop"
+    class="fixed inset-0 bg-black/75 z-50 hidden opacity-0 transition-opacity duration-200 flex items-center justify-center p-3 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-style-title"
+  >
+    <div class="surface-card w-full max-w-lg max-h-[90dvh] overflow-y-auto p-4 sm:p-5 flex flex-col gap-3.5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modal-alpha-rank" class="px-2 py-0.5 rounded-full surface-pill text-[11px] font-mono font-bold" style="color: var(--accent-bright);">#1</span>
+            <span id="modal-category-badge" class="px-2.5 py-0.5 rounded-full surface-pill text-[11px] font-semibold opacity-90"></span>
+          </div>
+          <h3 id="modal-style-title" class="text-lg sm:text-xl font-extrabold tracking-tight mt-1"></h3>
+          <p id="modal-origin-text" class="text-xs opacity-75"></p>
+        </div>
+
+        <button
+          id="btn-modal-close-x"
+          type="button"
+          aria-label="Close detail card"
+          class="w-9 h-9 rounded-xl surface-pill hover:brightness-115 active:scale-95 flex items-center justify-center shrink-0 transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Technical Specs Row -->
+      <div class="grid grid-cols-3 gap-2 text-center font-mono">
+        <div class="p-2 rounded-xl surface-pill">
+          <div class="text-[10px] uppercase opacity-60">ABV</div>
+          <div id="modal-abv" class="text-xs sm:text-sm font-bold mt-0.5"></div>
+        </div>
+        <div class="p-2 rounded-xl surface-pill">
+          <div class="text-[10px] uppercase opacity-60">Bitterness</div>
+          <div id="modal-ibu" class="text-xs sm:text-sm font-bold mt-0.5"></div>
+        </div>
+        <div class="p-2 rounded-xl surface-pill">
+          <div class="text-[10px] uppercase opacity-60">Color</div>
+          <div id="modal-srm" class="text-xs sm:text-sm font-bold mt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal Pie Chart -->
+      <div class="chart-well p-2 select-none">
+        <svg
+          id="modal-pie-svg"
+          class="beer-pie-svg"
+          viewBox="0 0 720 350"
+          width="100%"
+          height="auto"
+          role="img"
+          aria-label="Style composition pie chart"
+        ></svg>
+      </div>
+
+      <!-- Tasting & Flavor Profile -->
+      <div class="p-3 rounded-xl surface-pill flex flex-col gap-1">
+        <div class="text-[10px] font-bold uppercase tracking-wider opacity-65">Tasting &amp; Flavor Profile</div>
+        <p id="modal-sensory-text" class="text-xs sm:text-sm leading-relaxed"></p>
+      </div>
+
+      <!-- Brewing & Balance Notes -->
+      <div class="p-3 rounded-xl surface-pill flex flex-col gap-1">
+        <div class="text-[10px] font-bold uppercase tracking-wider opacity-65">Brewing &amp; Balance Notes</div>
+        <p id="modal-brewing-text" class="text-xs leading-relaxed opacity-90"></p>
+      </div>
+
+      <!-- Composition & Batch Scale Breakdown -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider opacity-70">
+          <span>Composition &amp; Batch Scale</span>
+          <span id="modal-batch-volume" class="font-mono" style="color: var(--accent-bright);">20 L Batch (x1)</span>
+        </div>
+        <div id="modal-components-list" class="flex flex-col gap-1.5"></div>
+      </div>
+
+      <!-- Scoped Modal Navigation Footer -->
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="btn-modal-prev" type="button" class="px-3 py-1.5 rounded-xl surface-pill hover:brightness-115 text-xs font-semibold transition">&lt; Prev</button>
+          <button id="btn-modal-next" type="button" class="px-3 py-1.5 rounded-xl surface-pill hover:brightness-115 text-xs font-semibold transition">Next &gt;</button>
+        </div>
+        <button
+          id="btn-modal-close-done"
+          type="button"
+          class="px-4 py-1.5 rounded-xl text-white text-xs font-bold transition hover:brightness-110"
+          style="background-color: var(--accent-primary);"
+        >
+          Close Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Menu Drawer -->
   <div id="drawer-scrim" class="fixed inset-0 bg-black/65 z-40 hidden opacity-0 transition-opacity duration-200"></div>
   <aside
     id="drawer-panel"
-    aria-label="BeerPie Menu"
-    class="fixed top-0 right-0 bottom-0 w-[84vw] max-w-xs warm-card rounded-none rounded-l-2xl z-50 translate-x-full transition-transform duration-200 p-4 flex flex-col justify-between overflow-y-auto"
+    aria-label="BeerPie Menu Drawer"
+    class="fixed top-0 right-0 bottom-0 w-[85vw] max-w-xs surface-card rounded-none rounded-l-2xl z-50 translate-x-full transition-transform duration-200 p-4 flex flex-col justify-between overflow-y-auto"
   >
     <div class="flex flex-col gap-4">
       <div class="flex items-center justify-between">
         <span class="text-sm font-extrabold">BeerPie Menu</span>
         <button
-          id="btn-drawer-close"
+          id="btn-menu-close"
           type="button"
-          aria-label="Close menu"
-          class="w-8 h-8 rounded-lg warm-pill flex items-center justify-center hover:brightness-110"
+          aria-label="Close menu drawer"
+          class="w-8 h-8 rounded-lg surface-pill flex items-center justify-center hover:brightness-115"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -445,518 +631,495 @@
         </button>
       </div>
 
+      <!-- Mode Selector -->
       <div class="flex flex-col gap-1.5">
-        <div class="text-[11px] font-bold uppercase tracking-wider opacity-60">Mode</div>
-        <button id="menu-mode-mcq" type="button" class="w-full px-3 py-2 rounded-xl warm-pill text-left text-xs font-semibold transition">
-          Choice Puzzle (2x2)
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-60">Game &amp; Reference Modes</div>
+        <button id="drawer-mode-mcq" type="button" class="w-full px-3 py-2 rounded-xl surface-pill text-left text-xs font-semibold transition">
+          Choice Puzzle (MCQ)
         </button>
-        <button id="menu-mode-compare" type="button" class="w-full px-3 py-2 rounded-xl warm-pill text-left text-xs font-semibold transition">
-          Compare Two Pies
-        </button>
-        <button id="menu-mode-type" type="button" class="w-full px-3 py-2 rounded-xl warm-pill text-left text-xs font-semibold transition">
+        <button id="drawer-mode-type" type="button" class="w-full px-3 py-2 rounded-xl surface-pill text-left text-xs font-semibold transition">
           Type Guess
         </button>
-        <button id="menu-mode-atlas" type="button" class="w-full px-3 py-2 rounded-xl warm-pill text-left text-xs font-semibold transition">
-          Style Atlas (300)
+        <button id="drawer-mode-compare" type="button" class="w-full px-3 py-2 rounded-xl surface-pill text-left text-xs font-semibold transition">
+          Compare Two Pies
+        </button>
+        <button id="drawer-mode-atlas" type="button" class="w-full px-3 py-2 rounded-xl surface-pill text-left text-xs font-semibold transition">
+          Style Atlas (A–Z)
         </button>
       </div>
 
+      <!-- Category Filter -->
       <div class="flex flex-col gap-1.5">
-        <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider opacity-60">
-          <span>Batch Multiplier</span>
-          <span id="menu-batch-val" class="font-mono" style="color: var(--accent-rust);">x1</span>
-        </div>
-        <div class="grid grid-cols-5 gap-1 font-mono">
-          <button type="button" data-batch="1" class="batch-btn py-1.5 rounded-lg warm-pill text-xs font-semibold transition">x1</button>
-          <button type="button" data-batch="5" class="batch-btn py-1.5 rounded-lg warm-pill text-xs font-semibold transition">x5</button>
-          <button type="button" data-batch="10" class="batch-btn py-1.5 rounded-lg warm-pill text-xs font-semibold transition">x10</button>
-          <button type="button" data-batch="20" class="batch-btn py-1.5 rounded-lg warm-pill text-xs font-semibold transition">x20</button>
-          <button type="button" data-batch="25" class="batch-btn py-1.5 rounded-lg warm-pill text-xs font-semibold transition">x25</button>
-        </div>
+        <label for="drawer-category-select" class="text-[11px] font-bold uppercase tracking-wider opacity-60">Category Filter</label>
+        <select
+          id="drawer-category-select"
+          class="w-full px-3 py-2 rounded-xl surface-pill text-xs font-semibold focus:outline-none focus:border-amber-500"
+        ></select>
       </div>
 
+      <!-- Batch Scale Selector -->
       <div class="flex flex-col gap-1.5">
-        <div class="text-[11px] font-bold uppercase tracking-wider opacity-60">Appearance</div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button id="menu-theme-dark" type="button" class="py-2 rounded-xl warm-pill text-xs font-semibold transition">Dark</button>
-          <button id="menu-theme-light" type="button" class="py-2 rounded-xl warm-pill text-xs font-semibold transition">Light</button>
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-60">Batch Scale</div>
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" data-scale="1" class="drawer-scale-btn py-1.5 rounded-lg surface-pill text-[11px] font-mono font-bold transition">x1</button>
+          <button type="button" data-scale="2" class="drawer-scale-btn py-1.5 rounded-lg surface-pill text-[11px] font-mono font-bold transition">x2</button>
+          <button type="button" data-scale="5" class="drawer-scale-btn py-1.5 rounded-lg surface-pill text-[11px] font-mono font-bold transition">x5</button>
+          <button type="button" data-scale="10" class="drawer-scale-btn py-1.5 rounded-lg surface-pill text-[11px] font-mono font-bold transition">x10</button>
+          <button type="button" data-scale="25" class="drawer-scale-btn py-1.5 rounded-lg surface-pill text-[11px] font-mono font-bold transition">x25</button>
+        </div>
+        <div id="drawer-volume-caption" class="text-[11px] font-mono opacity-70">x1 = 20 L Batch</div>
+      </div>
+
+      <!-- Theme Selector -->
+      <div class="flex flex-col gap-1.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-60">Theme</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-theme-choice="espresso" class="drawer-theme-btn py-2 rounded-xl surface-pill text-xs font-semibold transition">Espresso</button>
+          <button type="button" data-theme-choice="parchment" class="drawer-theme-btn py-2 rounded-xl surface-pill text-xs font-semibold transition">Parchment</button>
+          <button type="button" data-theme-choice="slate" class="drawer-theme-btn py-2 rounded-xl surface-pill text-xs font-semibold transition">Slate</button>
         </div>
       </div>
     </div>
 
-    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs opacity-70">
-      <span>Catalog Size</span>
-      <span class="font-mono font-bold" style="color: var(--accent-rust);">300 Styles</span>
+    <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
+      <button
+        id="btn-reset-progress"
+        type="button"
+        class="w-full py-2 rounded-xl surface-pill hover:brightness-115 text-xs font-bold transition"
+        style="color: var(--accent-bright);"
+      >
+        Reset Score / Progress
+      </button>
+      <div class="flex items-center justify-between text-[11px] opacity-70">
+        <span>Factual Style Library</span>
+        <span class="font-mono font-bold">300 Styles</span>
+      </div>
     </div>
   </aside>
 
   <script>
     /* =========================================================================
-       1. 300 DISTINCT BEER STYLES — NO BULK WATER, 4–6 MEANINGFUL SLICES,
-          SPLIT BITTERING/AROMA HOPS, ADJUNCTS, AND VARIED TASTING NOTES
+       1. FACTUAL 300-STYLE BREWING DATASET (7 CATEGORIES, STRICTLY ALPHABETICAL)
        ========================================================================= */
 
-    function makeDistinctSlices(seedIdx, archetype, baseGrain, specGrain, bitterHop, aromaHop, adjunctOrYeast) {
-      // Build 5 style-specific slices without bulk water; every slice has meaningful share (>= 6%)
-      const profilesByArch = {
+    const CATEGORIES = [
+      'Lager',
+      'IPA',
+      'Pale & Amber Ale',
+      'Stout & Porter',
+      'Wheat & Saison',
+      'Belgian & Strong',
+      'Sour & Wild'
+    ];
+
+    const BATCH_SCALES = [1, 2, 5, 10, 25];
+
+    function buildSlicesForCategory(seedIdx, category, baseMalt, specialtyMalt, bitterHop, aromaHop, fermentNote) {
+      const templates = {
         'Lager': [
-          { ingredient: baseGrain, role: 'Primary Grain Bill', unitKind: 'solid', baseAmount: 2200, w: 46, color: '#e48d3f', desc: 'Clean lager grain base establishing crisp cereal structure.' },
-          { ingredient: specGrain, role: 'Kilned / Amber Grain', unitKind: 'solid', baseAmount: 650, w: 18, color: '#b45309', desc: 'Adds toasty warmth or subtle dark-malt color without heaviness.' },
-          { ingredient: bitterHop, role: 'Bittering Hop Charge', unitKind: 'solid', baseAmount: 42, w: 12, color: '#16a34a', desc: 'Early boil hop addition for clean, brisk lager bitterness.' },
-          { ingredient: aromaHop, role: 'Late Noble Aroma Hop', unitKind: 'solid', baseAmount: 36, w: 12, color: '#4ade80', desc: 'Late kettle addition imparting floral, spicy, or herbal poise.' },
-          { ingredient: adjunctOrYeast, role: 'Cold-Ferment Character', unitKind: 'sensory', baseAmount: 0, w: 12, color: '#38bdf8', desc: 'Cool lagering clarity, snap, and clean attenuation.' }
+          { ingredient: baseMalt, role: 'Base Lager Malt', w: 45, color: '#e08a2e', desc: 'Supplies clean fermentable extract and crisp cereal backbone.' },
+          { ingredient: specialtyMalt, role: 'Kilned / Decoction Malt', w: 18, color: '#b45309', desc: 'Contributes bready melanoidin richness or subtle toasted color.' },
+          { ingredient: bitterHop, role: 'Bittering Hop Charge', w: 13, color: '#16a34a', desc: 'Early boil addition providing firm, clean lager bitterness.' },
+          { ingredient: aromaHop, role: 'Late Noble Hop', w: 12, color: '#4ade80', desc: 'Late kettle charge yielding floral, herbal, and spicy aromatics.' },
+          { ingredient: fermentNote, role: 'Cold Lagering Profile', w: 12, color: '#38bdf8', desc: 'Extended cold conditioning for bright clarity and crisp finish.' }
         ],
         'IPA': [
-          { ingredient: baseGrain, role: 'Pale Grist Base', unitKind: 'solid', baseAmount: 2100, w: 38, color: '#f59e0b', desc: 'Pale malt foundation supporting bright hop expression.' },
-          { ingredient: specGrain, role: 'Body & Oat/Crystal Malt', unitKind: 'solid', baseAmount: 550, w: 14, color: '#d97706', desc: 'Shapes fullness, silkiness, or subtle caramel backbone.' },
-          { ingredient: bitterHop, role: 'Bittering Hop Addition', unitKind: 'solid', baseAmount: 55, w: 14, color: '#15803d', desc: 'Sets firm structural bitterness across the palate.' },
-          { ingredient: aromaHop, role: 'Whirlpool & Dry-Hop', unitKind: 'solid', baseAmount: 95, w: 22, color: '#22c55e', desc: 'Heavy late and dry-hop saturation for resin, citrus, or tropical oil.' },
-          { ingredient: adjunctOrYeast, role: 'Ale Ester & Hop Finish', unitKind: 'sensory', baseAmount: 0, w: 12, color: '#a3e635', desc: 'Vibrant hop aromatics and lively dry or juicy finish.' }
+          { ingredient: baseMalt, role: 'Pale Grist Base', w: 37, color: '#f59e0b', desc: 'Light-colored base malt supporting expressive hop character.' },
+          { ingredient: specialtyMalt, role: 'Body & Flaked Adjunct', w: 14, color: '#d97706', desc: 'Adjusts mouthfeel, foam stability, or subtle caramel balance.' },
+          { ingredient: bitterHop, role: 'Kettle Bittering Hop', w: 14, color: '#15803d', desc: 'Establishes clean structural bitterness across the mid-palate.' },
+          { ingredient: aromaHop, role: 'Whirlpool & Dry-Hop', w: 23, color: '#22c55e', desc: 'Late and cold-side additions driving citrus, pine, or tropical oils.' },
+          { ingredient: fermentNote, role: 'Ale Yeast Attenuation', w: 12, color: '#a3e635', desc: 'Clean or ester-accented ale fermentation shaping finish dryness.' }
+        ],
+        'Pale & Amber Ale': [
+          { ingredient: baseMalt, role: 'Toasted & Pale Malt Base', w: 40, color: '#e69128', desc: 'British or Continental pale base delivering biscuity malt warmth.' },
+          { ingredient: specialtyMalt, role: 'Crystal / Caramel Malt', w: 21, color: '#9a3412', desc: 'Adds toffee sweetness, toasted crust, and copper-amber hue.' },
+          { ingredient: bitterHop, role: 'Bittering Hop Addition', w: 14, color: '#16a34a', desc: 'Counters caramel malt sweetness with herbal or earthy bite.' },
+          { ingredient: aromaHop, role: 'Aroma Hop Charge', w: 13, color: '#4ade80', desc: 'Provides floral, citrus, or marmalade hop aromatics.' },
+          { ingredient: fermentNote, role: 'Ale Yeast & Conditioning', w: 12, color: '#fb923c', desc: 'Produces subtle orchard esters and rounded cask-style balance.' }
         ],
         'Stout & Porter': [
-          { ingredient: baseGrain, role: 'Base Ale Malt', unitKind: 'solid', baseAmount: 1900, w: 34, color: '#d97706', desc: 'Foundation grain supplying fermentable sugars and warmth.' },
-          { ingredient: specGrain, role: 'Roasted & Dark Malts', unitKind: 'solid', baseAmount: 780, w: 24, color: '#451a03', desc: 'Roasted barley, chocolate, or black malt for cocoa, coffee, and dark hue.' },
-          { ingredient: adjunctOrYeast, role: adjIsSolid(adjunctOrYeast) ? 'Adjunct / Grain Addition' : 'Dark Roast & Yeast Note', unitKind: adjIsSolid(adjunctOrYeast) ? 'solid' : 'sensory', baseAmount: 420, w: 18, color: '#a855f7', desc: 'Adds velvety oat/lactose creaminess or dark cellar character.' },
-          { ingredient: bitterHop, role: 'Bittering Hop Charge', unitKind: 'solid', baseAmount: 45, w: 12, color: '#166534', desc: 'Balances dark malt sweetness with measured earthy or piney bite.' },
-          { ingredient: aromaHop, role: 'Late Hop & Roast Finish', unitKind: 'solid', baseAmount: 30, w: 12, color: '#4ade80', desc: 'Gentle late hop lift rounding out roasted grain depth.' }
+          { ingredient: baseMalt, role: 'Base Ale / Brown Malt', w: 34, color: '#d97706', desc: 'Foundation grain providing fermentable body and toasted warmth.' },
+          { ingredient: specialtyMalt, role: 'Roasted Barley & Dark Malt', w: 24, color: '#5c240c', desc: 'Delivers dark espresso roast, unsweetened cocoa, and opaque color.' },
+          { ingredient: fermentNote, role: 'Oat / Lactose / Roast Body', w: 18, color: '#a855f7', desc: 'Shapes silky mouthfeel, residual sweetness, or dry roasted snap.' },
+          { ingredient: bitterHop, role: 'Bittering Hop Charge', w: 13, color: '#166534', desc: 'Balances dark grain richness with earthy or woody bitterness.' },
+          { ingredient: aromaHop, role: 'Late Hop & Roast Finish', w: 11, color: '#4ade80', desc: 'Restrained late hop note rounding out roasted grain depth.' }
         ],
         'Wheat & Saison': [
-          { ingredient: baseGrain, role: 'Wheat & Pale Grist', unitKind: 'solid', baseAmount: 2150, w: 42, color: '#fde047', desc: 'Wheat and pale grain driving soft cloudiness and lively foam.' },
-          { ingredient: specGrain, role: 'Specialty Grain / Candi', unitKind: 'solid', baseAmount: 480, w: 14, color: '#eab308', desc: 'Adds gentle biscuit, honey, or farmhouse grain character.' },
-          { ingredient: adjunctOrYeast, role: adjIsSolid(adjunctOrYeast) ? 'Botanical / Spice Adjunct' : 'Yeast Ester Profile', unitKind: adjIsSolid(adjunctOrYeast) ? 'solid' : 'sensory', baseAmount: 38, w: 18, color: '#fb923c', desc: 'Spice, citrus peel, or farmhouse/weizen yeast esters.' },
-          { ingredient: bitterHop, role: 'Bittering Hop Charge', unitKind: 'solid', baseAmount: 32, w: 13, color: '#16a34a', desc: 'Light, crisp bitterness keeping the finish refreshing.' },
-          { ingredient: aromaHop, role: 'Aroma Hop Addition', unitKind: 'solid', baseAmount: 34, w: 13, color: '#84cc16', desc: 'Delicate floral, herbal, or citrus hop lift.' }
+          { ingredient: baseMalt, role: 'Wheat & Pilsner Grist', w: 42, color: '#eab308', desc: 'High wheat proportion creating soft protein haze and dense foam.' },
+          { ingredient: specialtyMalt, role: 'Kilned Grain / Spelt', w: 14, color: '#ca8a04', desc: 'Adds rustic grain texture, light biscuit, or golden depth.' },
+          { ingredient: fermentNote, role: 'Yeast & Botanical Profile', w: 20, color: '#fb923c', desc: 'Phenolic spice, fruity esters, or traditional spice/citrus peel.' },
+          { ingredient: bitterHop, role: 'Bittering Hop Addition', w: 12, color: '#16a34a', desc: 'Measured early bitterness keeping the finish brisk and lively.' },
+          { ingredient: aromaHop, role: 'Late Aroma Hop', w: 12, color: '#84cc16', desc: 'Delicate herbal or citrus hop lift complementing yeast character.' }
         ],
         'Belgian & Strong': [
-          { ingredient: baseGrain, role: 'Abbey / Pale Grain Bill', unitKind: 'solid', baseAmount: 2250, w: 38, color: '#f59e0b', desc: 'Rich grain base built for layered malt strength.' },
-          { ingredient: specGrain, role: 'Dark / Crystal / Special Malt', unitKind: 'solid', baseAmount: 620, w: 18, color: '#78350f', desc: 'Contributes toffee, fig, caramel, or golden warmth.' },
-          { ingredient: adjunctOrYeast, role: adjIsSolid(adjunctOrYeast) ? 'Candi / Adjunct Fermentable' : 'Abbey Yeast Character', unitKind: adjIsSolid(adjunctOrYeast) ? 'solid' : 'sensory', baseAmount: 460, w: 20, color: '#c084fc', desc: 'Boosts fermentability, dark fruit esters, or peppery spice.' },
-          { ingredient: bitterHop, role: 'Bittering Hop Charge', unitKind: 'solid', baseAmount: 44, w: 12, color: '#15803d', desc: 'Tempers rich sugars and esters with measured bitterness.' },
-          { ingredient: aromaHop, role: 'Late Hop & Spice Finish', unitKind: 'solid', baseAmount: 32, w: 12, color: '#4ade80', desc: 'Subtle spicy and herbal hop balance.' }
+          { ingredient: baseMalt, role: 'Abbey / Pale Malt Base', w: 38, color: '#f59e0b', desc: 'High-extract pale base built to support elevated gravity.' },
+          { ingredient: specialtyMalt, role: 'Dark / Aromatic Malt', w: 18, color: '#78350f', desc: 'Imparts dried fig, raisin, caramel, and toasted bread complexity.' },
+          { ingredient: fermentNote, role: 'Candi Sugar & Abbey Yeast', w: 21, color: '#c084fc', desc: 'Boosts attenuation while generating complex dark-fruit and spice esters.' },
+          { ingredient: bitterHop, role: 'Kettle Bittering Hop', w: 12, color: '#15803d', desc: 'Tempers rich malt sugars and esters with restrained bitterness.' },
+          { ingredient: aromaHop, role: 'Noble / Spicy Aroma Hop', w: 11, color: '#4ade80', desc: 'Subtle herbal and peppery hop balance on the finish.' }
         ],
-        'Sour & Smoked': [
-          { ingredient: baseGrain, role: 'Base / Smoked Grist', unitKind: 'solid', baseAmount: 2050, w: 36, color: '#d97706', desc: 'Core malt or beechwood/oak-smoked grain base.' },
-          { ingredient: specGrain, role: 'Acidulated / Kilned Malt', unitKind: 'solid', baseAmount: 540, w: 16, color: '#991b1b', desc: 'Supports tart acidity or smoked/toasted depth.' },
-          { ingredient: adjunctOrYeast, role: adjIsSolid(adjunctOrYeast) ? 'Fruit / Salt / Botanical' : 'Culture & Smoke Character', unitKind: adjIsSolid(adjunctOrYeast) ? 'solid' : 'sensory', baseAmount: 520, w: 24, color: '#f43f5e', desc: 'Fruit, brine, wild Brett, or hearth-smoke character defining the style.' },
-          { ingredient: bitterHop, role: 'Low / Aged Bittering Hops', unitKind: 'solid', baseAmount: 24, w: 11, color: '#16a34a', desc: 'Restrained hop bitterness letting tartness or smoke lead.' },
-          { ingredient: aromaHop, role: 'Finish & Cellar Note', unitKind: 'solid', baseAmount: 28, w: 13, color: '#fb7185', desc: 'Bright cellar or aromatic finish.' }
+        'Sour & Wild': [
+          { ingredient: baseMalt, role: 'Pilsner & Wheat Grist', w: 37, color: '#eab308', desc: 'Light, clean cereal base engineered to highlight bright acidity.' },
+          { ingredient: specialtyMalt, role: 'Acidulated / Kilned Malt', w: 16, color: '#991b1b', desc: 'Supports mash pH reduction or subtle toasted cellar grain depth.' },
+          { ingredient: fermentNote, role: 'Culture, Fruit & Mineral', w: 24, color: '#f43f5e', desc: 'Lactobacillus tartness, Brettanomyces funk, fruit, or salinity.' },
+          { ingredient: bitterHop, role: 'Low / Aged Bittering Hops', w: 11, color: '#16a34a', desc: 'Minimal alpha-acid bitterness so acidity remains clean and sharp.' },
+          { ingredient: aromaHop, role: 'Cellar & Botanical Finish', w: 12, color: '#fb7185', desc: 'Subtle herbal, oak, or fruit aromatics on a crisp close.' }
         ]
       };
 
-      function adjIsSolid(label) {
-        return /oats|lactose|candi|coriander|peel|berry|cherry|peach|mango|sea salt|ginger|honey|maple|coffee|cacao|hibiscus|juniper|peppercorn|chestnut|pecan/i.test(label);
-      }
-
-      const template = profilesByArch[archetype] || profilesByArch['Lager'];
-      const jitter = [-3, 2, -1, 3, -2];
-
-      return template.map((s, i) => {
-        const adjWeight = Math.max(7, s.w + jitter[(i + seedIdx) % jitter.length]);
-        const scaleFactor = 0.9 + (((seedIdx + i * 3) % 5) * 0.05);
-        return {
-          ingredient: s.ingredient,
-          role: s.role,
-          unitKind: s.unitKind,
-          baseAmount: s.unitKind === 'sensory' ? 0 : Math.round(s.baseAmount * scaleFactor),
-          pct: adjWeight,
-          color: s.color,
-          desc: s.desc
-        };
-      });
+      const tpl = templates[category] || templates['Lager'];
+      const offsets = [-3, 2, -1, 3, -1];
+      return tpl.map((item, idx) => ({
+        ingredient: item.ingredient,
+        role: item.role,
+        pct: Math.max(8, item.w + offsets[(idx + seedIdx) % offsets.length]),
+        color: item.color,
+        desc: item.desc
+      }));
     }
 
-    function shuffleSliceOrder(slices, seed) {
-      const copy = [...slices];
+    function generateFactual300Catalog() {
+      const specsByCategory = {
+        'Lager': {
+          origin: 'Central Europe & Classic Lager Regions',
+          abv: [4.4, 7.6],
+          ibu: [14, 42],
+          srm: [2.5, 22],
+          bases: ['German Pilsner Malt', 'Bohemian Floor-Malted Pilsner', 'Vienna Malt', 'Munich Light Malt'],
+          specs: ['Munich Dark Malt', 'Caramunich II', 'Melanoidin Malt', 'Carafa Special II'],
+          bitters: ['Hallertau Magnum', 'German Perle', 'Northern Brewer', 'Tettnanger'],
+          aromas: ['Hallertau Mittelfrüh', 'Czech Saaz', 'Spalt Select', 'Hersbrucker'],
+          ferments: ['Cold Bottom-Fermentation', 'Extended Lager Conditioning', 'Crisp Mineral Attenuation', 'Soft Decoction Roundness'],
+          substyles: [
+            { noun: 'German Pilsner', note: 'crisp cracker-like pilsner malt and snappy floral-spicy noble hop bitterness' },
+            { noun: 'Bohemian Pilsner', note: 'richer decoction-style malt depth paired with soft, spicy Saaz hop aromatics' },
+            { noun: 'Munich Helles', note: 'soft bready pilsner sweetness balanced by delicate, restrained noble hops' },
+            { noun: 'Vienna Lager', note: 'toasted amber malt character leading into a clean, dry lager finish' },
+            { noun: 'Märzen Festbier', note: 'toasted bread-crust melanoidin richness with balanced hop poise' },
+            { noun: 'Dortmunder Export', note: 'firm mineral-driven malt body uniting Pilsner crispness and Helles roundness' },
+            { noun: 'Schwarzbier', note: 'dark roasted malt color and gentle cocoa notes inside a light, crisp lager frame' },
+            { noun: 'Munich Dunkel', note: 'deep bready Munich malt sweetness without harsh roast astringency' },
+            { noun: 'Traditional Bock', note: 'full-bodied melanoidin malt richness and warming, smooth lager depth' },
+            { noun: 'Doppelbock', note: 'concentrated toasted malt sweetness, dark-fruit notes, and velvety strength' },
+            { noun: 'Maibock', note: 'pale golden malt fullness paired with brisk spring noble hop bitterness' },
+            { noun: 'Kellerbier', note: 'unfiltered cellar yeast roundness, soft grain texture, and fresh hop aroma' }
+          ]
+        },
+        'IPA': {
+          origin: 'North America, UK & Pacific Hop Regions',
+          abv: [4.8, 9.5],
+          ibu: [32, 90],
+          srm: [3.5, 16],
+          bases: ['2-Row Pale Malt', 'Maris Otter Pale Malt', 'Golden Promise Malt', 'Pilsner Ale Malt'],
+          specs: ['Flaked Oats', 'Carafoam Malt', 'Caramel 20L', 'Malted Rye'],
+          bitters: ['Columbus (CTZ)', 'Warrior Hops', 'Simcoe Hops', 'Chinook Hops'],
+          aromas: ['Citra & Mosaic', 'Cascade & Centennial', 'Galaxy & Nelson Sauvin', 'Amarillo & Simcoe'],
+          ferments: ['Clean American Ale Yeast', 'Soft Ester-Forward Ale Yeast', 'Crisp Cold-Fermented Hybrid', 'Dry Attenuating Ale Strain'],
+          substyles: [
+            { noun: 'West Coast IPA', note: 'resinous pine, bright grapefruit zest, and firm bitterness over a dry pale malt base' },
+            { noun: 'New England Hazy IPA', note: 'silky oat-enriched body saturated with juicy tropical mango and citrus hop oils' },
+            { noun: 'Session IPA', note: 'vibrant dry-hop aroma and crisp bitterness scaled into a light, refreshing frame' },
+            { noun: 'Cold IPA', note: 'pilsner-crisp dryness elevating bright modern hop aromatics without heavy caramel' },
+            { noun: 'Double IPA', note: 'concentrated hop resin, stonefruit aromatics, and assertive bitterness backed by pale malt' },
+            { noun: 'Rye IPA', note: 'peppery rye grain spice cutting cleanly through bold citrus and pine hop character' },
+            { noun: 'Red IPA', note: 'toasted caramel-red malt sweetness meeting punchy American hop bitterness' },
+            { noun: 'Black IPA', note: 'debittered dark malt color and subtle cocoa notes layered beneath resinous hops' },
+            { noun: 'English IPA', note: 'earthy, marmalade-like British hop character balanced against biscuity Maris Otter malt' },
+            { noun: 'Brut IPA', note: 'bone-dry effervescent attenuation highlighting white-grape and citrus hop aromatics' }
+          ]
+        },
+        'Pale & Amber Ale': {
+          origin: 'British Isles & North America',
+          abv: [4.0, 6.8],
+          ibu: [22, 48],
+          srm: [6, 18],
+          bases: ['Maris Otter Pale Malt', '2-Row Pale Malt', 'Golden Promise Malt', 'Vienna & Pale Malt'],
+          specs: ['Crystal 40L Malt', 'Crystal 60L Malt', 'Biscuit Malt', 'Victory Malt'],
+          bitters: ['East Kent Goldings', 'Fuggle Hops', 'Cascade Hops', 'Challenger Hops'],
+          aromas: ['Cascade & Centennial', 'East Kent Goldings', 'Willamette Hops', 'Amarillo Hops'],
+          ferments: ['British Cask Ale Yeast', 'Clean American Ale Yeast', 'Fruity Top-Fermenting Yeast', 'Balanced Hybrid Conditioning'],
+          substyles: [
+            { noun: 'American Pale Ale', note: 'citrus and floral hop brightness balanced over clean pale and light caramel malt' },
+            { noun: 'English Best Bitter', note: 'biscuity British base malt, light toffee, and earthy herbal hop balance' },
+            { noun: 'Extra Special Bitter (ESB)', note: 'richer copper caramel malt depth paired with marmalade-like British hop bitterness' },
+            { noun: 'American Amber Ale', note: 'toasted caramel malt sweetness countered by resinous and citrusy American hops' },
+            { noun: 'Irish Red Ale', note: 'clean toasted-barley malt sweetness, subtle caramel, and a crisp roasted-dry finish' },
+            { noun: 'English Dark Mild', note: 'low-gravity chocolate-caramel malt roundness with gentle, restrained bitterness' },
+            { noun: 'Scottish Export Ale', note: 'malty caramel and toasted grain warmth with minimal hop aroma' },
+            { noun: 'California Common', note: 'toasted caramel malt structure paired with woody, minty Northern Brewer hops' },
+            { noun: 'Alt-Style Amber Ale', note: 'clean cold-conditioned copper malt richness balanced by firm noble hop bitterness' },
+            { noun: 'Kölsch-Style Pale Ale', note: 'delicate pilsner-like grain subtlety with faint white-fruit ale esters and crisp finish' }
+          ]
+        },
+        'Stout & Porter': {
+          origin: 'Ireland, Great Britain & Baltic Coast',
+          abv: [4.2, 11.8],
+          ibu: [22, 70],
+          srm: [24, 42],
+          bases: ['Maris Otter Pale Malt', 'Pale Ale Malt', 'English Brown Malt', 'Munich & Pale Malt'],
+          specs: ['Roasted Barley', 'Chocolate Malt', 'Black Patent Malt', 'Carafa Special III'],
+          bitters: ['East Kent Goldings', 'Fuggle Hops', 'Challenger Hops', 'Northern Brewer'],
+          aromas: ['Willamette Hops', 'East Kent Goldings', 'Fuggle Aroma Hops', 'Styrian Goldings'],
+          ferments: ['Flaked & Rolled Oats', 'Unfermentable Milk Lactose', 'Dry Irish Stout Attenuation', 'Cold Baltic Lager Fermentation'],
+          substyles: [
+            { noun: 'Irish Dry Stout', note: 'unmalted roasted barley sharpness, espresso crema dryness, and crisp bitter finish' },
+            { noun: 'Oatmeal Stout', note: 'silky rolled-oat mouthfeel cushioning dark chocolate and gentle roasted grain warmth' },
+            { noun: 'Sweet Milk Stout', note: 'creamy lactose body balancing dark cocoa and coffee-like roasted malt bitterness' },
+            { noun: 'Russian Imperial Stout', note: 'intense dark chocolate, espresso roast, dark fruit, and assertive hop backbone' },
+            { noun: 'English Brown Porter', note: 'nutty brown malt, mild caramel, and soft chocolate notes with moderate bitterness' },
+            { noun: 'Robust Porter', note: 'deeper roasted barley and black malt bite balanced against rich chocolate malt' },
+            { noun: 'Baltic Porter', note: 'smooth cold-fermented dark-lager richness with plum, licorice, and cocoa depth' },
+            { noun: 'Foreign Extra Stout', note: 'full-bodied tropical-export strength pairing bittersweet roast with firm hop bitterness' },
+            { noun: 'American Stout', note: 'bold dark-roast coffee and cocoa character lifted by resinous, citrusy hops' }
+          ]
+        },
+        'Wheat & Saison': {
+          origin: 'Bavaria, Belgium & Farmhouse Traditions',
+          abv: [4.2, 8.2],
+          ibu: [10, 34],
+          srm: [3, 15],
+          bases: ['German Malted Wheat', 'Unmalted Soft White Wheat', 'Belgian Pilsner Malt', 'Red Wheat Malt'],
+          specs: ['Pilsner Malt', 'Munich Malt', 'Malted Spelt', 'Flaked Oats'],
+          bitters: ['Hallertau Tradition', 'Czech Saaz', 'Styrian Goldings', 'Tettnanger'],
+          aromas: ['Hallertau Mittelfrüh', 'Hersbrucker', 'Styrian Goldings', 'Sorachi Ace'],
+          ferments: ['Weizen Banana & Clove Yeast', 'Saison Peppery Farmhouse Yeast', 'Coriander & Bitter Orange Peel', 'Rustic Open-Ferment Culture'],
+          substyles: [
+            { noun: 'Bavarian Hefeweizen', note: 'fluffy wheat body driven by classic isoamyl-acetate banana and phenolic clove esters' },
+            { noun: 'Belgian Witbier', note: 'soft unmalted wheat cloudiness brightened by crushed coriander seed and orange peel' },
+            { noun: 'Farmhouse Saison', note: 'high carbonation, cracked-pepper yeast spice, citrus zest, and a bone-dry finish' },
+            { noun: 'Dunkelweizen', note: 'toasted dark wheat bread and caramel sweetness layered with clove and banana esters' },
+            { noun: 'Weizenbock', note: 'bock-strength dark malt richness combined with expressive wheat fruit and spice esters' },
+            { noun: 'Bière de Garde', note: 'cellared toasted malt sweetness and subtle earthy yeast depth with a smooth close' },
+            { noun: 'Kristallweizen', note: 'bright filtered wheat clarity preserving lively banana-clove aromatics and crisp snap' },
+            { noun: 'American Wheat Ale', note: 'clean bready wheat texture with crisp neutral fermentation and bright hop lift' },
+            { noun: 'Spelt Farmhouse Ale', note: 'nutty rustic spelt grain complexity paired with dry, peppery farmhouse attenuation' },
+            { noun: 'Grisette', note: 'light-bodied historic miners’ wheat-and-pilsner table ale with crisp herbal bitterness' }
+          ]
+        },
+        'Belgian & Strong': {
+          origin: 'Belgium, Scotland & Cellar Reserves',
+          abv: [6.2, 12.5],
+          ibu: [16, 62],
+          srm: [4.5, 34],
+          bases: ['Belgian Pilsner Malt', 'Pale Abbey Malt', 'Maris Otter Pale Malt', 'Golden Promise Malt'],
+          specs: ['Special B Malt', 'Caramunich Malt', 'Aromatic Malt', 'Caramel 120L'],
+          bitters: ['Styrian Goldings', 'East Kent Goldings', 'Fuggle Hops', 'Hallertau Magnum'],
+          aromas: ['Czech Saaz', 'East Kent Goldings', 'Tettnanger', 'Styrian Goldings'],
+          ferments: ['Abbey Phenolic & Ester Yeast', 'Belgian Dark Candi Syrup', 'Clear Candi Sugar Attenuation', 'Extended Cellar Maturation'],
+          substyles: [
+            { noun: 'Belgian Dubbel', note: 'burnished copper maltiness, dark plum, raisin esters, and soft caramel candi warmth' },
+            { noun: 'Belgian Tripel', note: 'deceptively dry golden body layered with pear esters, white pepper, and noble spice' },
+            { noun: 'Belgian Quadrupel', note: 'deep fig, date, and dark candi sugar complexity balanced by warming alcohol depth' },
+            { noun: 'Belgian Golden Strong', note: 'effervescent pale-malt dryness accented by orchard fruit esters and spicy hops' },
+            { noun: 'Belgian Dark Strong', note: 'rich dark-fruit esters, toasted caramel malt, and layered abbey yeast complexity' },
+            { noun: 'Belgian Blonde Ale', note: 'approachable golden pilsner sweetness with gentle spice and soft fruity esters' },
+            { noun: 'Patersbier (Enkel)', note: 'session-strength monastic table ale showcasing crisp pilsner malt and lively yeast spice' },
+            { noun: 'English Barleywine', note: 'dense toffee, dried fruit, and rich Maris Otter malt depth softened by cellar aging' },
+            { noun: 'American Barleywine', note: 'intense caramel-malt fullness countered by assertive pine and citrus hop bitterness' },
+            { noun: 'Scottish Wee Heavy', note: 'deep kettle-caramelized malt richness and toffee warmth with restrained hop bite' },
+            { noun: 'English Old Ale', note: 'matured dark-fruit malt complexity, light treacle, and smooth rounded warmth' }
+          ]
+        },
+        'Sour & Wild': {
+          origin: 'Flanders, Leipzig, Berlin & Wild Cellars',
+          abv: [3.6, 8.4],
+          ibu: [4, 24],
+          srm: [3, 24],
+          bases: ['German Pilsner & Wheat Malt', 'Bohemian Pilsner Malt', 'Red & White Wheat Malt', 'Vienna & Pilsner Malt'],
+          specs: ['Acidulated Malt', 'Munich Malt', 'Special B & Aromatic Malt', 'Unmalted Raw Wheat'],
+          bitters: ['Aged Noble Hops', 'Hallertau Tradition', 'Czech Saaz', 'Tettnanger'],
+          aromas: ['Hallertau Mittelfrüh', 'Styrian Goldings', 'Hersbrucker', 'Saaz Noble Hops'],
+          ferments: ['Lactobacillus Clean Acidity', 'Brettanomyces & Oak Culture', 'Coriander & Sea Salt', 'Tart Cherry & Berry Refermentation'],
+          substyles: [
+            { noun: 'Berliner Weisse', note: 'brisk, clean lactic tartness over a light wheat-and-pilsner base with low bitterness' },
+            { noun: 'Leipzig Gose', note: 'refreshing lactic sourness accented by ground coriander seed and subtle mineral salinity' },
+            { noun: 'Flanders Red Ale', note: 'oak-aged acetic and lactic tang layered with dark cherry, plum, and toasted malt' },
+            { noun: 'Oud Bruin', note: 'malty dark-caramel depth balanced by mellow, wine-like sourness and dried fruit' },
+            { noun: 'Traditional Lambic-Style', note: 'spontaneous wild-culture complexity, barnyard Brett funk, and dry, tart acidity' },
+            { noun: 'Gueuze-Style Blend', note: 'effervescent blend of young and aged wild ales delivering bright citrus-like sourness' },
+            { noun: 'Kriek-Style Cherry Ale', note: 'tart Montmorency cherry acidity integrated into a dry, oak-conditioned wild base' },
+            { noun: 'Framboise-Style Raspberry Ale', note: 'vibrant red-raspberry aroma and brisk berry tartness over crisp wheat grain' },
+            { noun: 'Kettle-Soured Fruit Ale', note: 'clean, bright lactic acidity highlighting fresh orchard or berry fruit character' },
+            { noun: 'Oak-Aged Wild Saison', note: 'peppery farmhouse yeast combined with earthy Brettanomyces dryness and subtle oak' }
+          ]
+        }
+      };
+
+      const regionalDescriptors = [
+        'Traditional', 'Classic', 'Reserve', 'Cellar', 'Artisan',
+        'Heritage', 'Old-World', 'Small-Batch', 'Draft', 'Single-Hop',
+        'Select', 'Estate', 'Copper-Kettle', 'Unfiltered', 'Oak-Conditioned',
+        'Dry-Hopped', 'Crisp', 'Imperial', 'Session', 'Spiced',
+        'Autumn', 'Winter', 'Spring', 'Summer', 'Harvest'
+      ];
+
+      const sensoryOpeners = [
+        'Crisp cracker malt and floral hop aromatics frame',
+        'Velvety dark cocoa and espresso roast anchor',
+        'Bright citrus zest and snappy hop bitterness open over',
+        'Tart orchard acidity and lively effervescence cut through',
+        'Resinous pine needles and grapefruit pith lead into',
+        'Toasted bread crust and golden grain round out',
+        'Peppery yeast spice and dry attenuation drive',
+        'Silky rolled-oat creaminess cushions',
+        'Burnished caramel malt and dried fruit unfold within',
+        'Delicate herbal hop poise and clean fermentation define'
+      ];
+
+      const brewingOpeners = [
+        'Anchored by',
+        'Built on a grist of',
+        'Driven by',
+        'Mashed with',
+        'Formulated around',
+        'Layered with',
+        'Conditioned around',
+        'Structured with'
+      ];
+
+      const rawList = [];
+      const usedNames = new Set();
+      let counter = 0;
+
+      while (rawList.length < 300) {
+        const cat = CATEGORIES[counter % CATEGORIES.length];
+        const cfg = specsByCategory[cat];
+        const sub = cfg.substyles[(counter + Math.floor(counter / CATEGORIES.length)) % cfg.substyles.length];
+        const prefixIdx = Math.floor(counter / (CATEGORIES.length * 4));
+        const prefix = prefixIdx === 0 ? '' : `${regionalDescriptors[(counter * 3 + prefixIdx) % regionalDescriptors.length]} `;
+
+        let name = `${prefix}${sub.noun}`.trim();
+        if (usedNames.has(name.toLowerCase())) {
+          const altPrefix = regionalDescriptors[(counter * 7 + 5) % regionalDescriptors.length];
+          name = `${altPrefix} ${sub.noun}`;
+        }
+        if (usedNames.has(name.toLowerCase())) {
+          name = `${sub.noun} (Batch ${rawList.length + 1})`;
+        }
+        usedNames.add(name.toLowerCase());
+
+        const abvVal = (cfg.abv[0] + (cfg.abv[1] - cfg.abv[0]) * (((counter * 7) % 19) / 18)).toFixed(1);
+        const ibuVal = Math.round(cfg.ibu[0] + (cfg.ibu[1] - cfg.ibu[0]) * (((counter * 11) % 17) / 16));
+        const srmVal = (cfg.srm[0] + (cfg.srm[1] - cfg.srm[0]) * (((counter * 13) % 15) / 14)).toFixed(1);
+
+        const baseMalt = cfg.bases[counter % cfg.bases.length];
+        const specialtyMalt = cfg.specs[(counter * 2) % cfg.specs.length];
+        const bitterHop = cfg.bitters[(counter * 3) % cfg.bitters.length];
+        const aromaHop = cfg.aromas[(counter * 5) % cfg.aromas.length];
+        const fermentNote = cfg.ferments[(counter * 7) % cfg.ferments.length];
+
+        const sOpen = sensoryOpeners[counter % sensoryOpeners.length];
+        const bOpen = brewingOpeners[(counter * 3) % brewingOpeners.length];
+
+        const sensoryProfile = `${sOpen} ${sub.note}, shaped by ${baseMalt.toLowerCase()}, ${specialtyMalt.toLowerCase()}, ${bitterHop}, and ${aromaHop} with ${fermentNote.toLowerCase()}.`;
+        const brewingNotes = `${bOpen} ${baseMalt} and ${specialtyMalt}, using ${bitterHop} for kettle bitterness and ${aromaHop} for late aroma alongside ${fermentNote.toLowerCase()}.`;
+
+        const slices = buildSlicesForCategory(counter, cat, baseMalt, specialtyMalt, bitterHop, aromaHop, fermentNote);
+
+        rawList.push({
+          id: `beer-${rawList.length + 1}`,
+          name,
+          category: cat,
+          origin: cfg.origin,
+          abv: `${abvVal}% ABV`,
+          ibu: `${ibuVal} IBU`,
+          srm: `${srmVal} SRM`,
+          sensoryProfile,
+          brewingNotes,
+          slices
+        });
+
+        counter++;
+      }
+
+      // Sort strictly alphabetically A-Z by beer style name
+      rawList.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+      rawList.forEach((item, idx) => {
+        item.alphaIndex = idx + 1;
+      });
+
+      return rawList;
+    }
+
+    const BEER_CATALOG = generateFactual300Catalog();
+
+    /* =========================================================================
+       2. CRYPTOGRAPHIC RANDOM HELPERS, STATE & PERSISTENCE
+       ========================================================================= */
+
+    const STORAGE_KEY = 'beerpie_factual_v2';
+
+    function cryptoRandomInt(maxExclusive) {
+      if (maxExclusive <= 1) return 0;
+      if (typeof window !== 'undefined' && window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const buf = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+        let val;
+        do {
+          window.crypto.getRandomValues(buf);
+          val = buf[0];
+        } while (val >= limit);
+        return val % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function cryptoShuffle(array) {
+      const copy = [...array];
       for (let i = copy.length - 1; i > 0; i--) {
-        const j = ((seed * 31 + i * 17) >>> 0) % (i + 1);
+        const j = cryptoRandomInt(i + 1);
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
     }
 
-    function generate300BeerStyles() {
-      const archetypes = [
-        {
-          archetype: 'Lager',
-          category: 'Lager',
-          origin: 'Central Europe',
-          abv: [4.5, 6.4],
-          ibu: [12, 36],
-          srm: [2.5, 18],
-          bases: ['German Pilsner Malt', 'Bohemian Floor Malt', 'Vienna Malt', 'Munich Light Malt'],
-          specs: ['Munich Dark Malt', 'Caramunich II', 'Melanoidin Malt', 'Vienna Kilned Malt'],
-          bitterHops: ['Hallertau Magnum', 'Northern Brewer', 'German Perle', 'Target Hops'],
-          aromaHops: ['Hallertau Mittelfrüh', 'Saaz Noble Hops', 'Tettnanger Hops', 'Spalt Select'],
-          extras: ['Clean Cold Fermentation', 'Crisp Lager Snap', 'Subtle Noble Spice', 'Cellar Smoothness']
-        },
-        {
-          archetype: 'IPA',
-          category: 'IPA',
-          origin: 'Pacific & Craft',
-          abv: [5.2, 9.2],
-          ibu: [28, 88],
-          srm: [3.5, 14],
-          bases: ['2-Row Pale Malt', 'Maris Otter Pale Malt', 'Pilsner Ale Malt', 'Golden Promise Malt'],
-          specs: ['Flaked Oats', 'Carafoam Malt', 'Light Crystal 20L', 'Caramel 40L'],
-          bitterHops: ['Warrior & Columbus', 'Chinook Bittering', 'Simcoe Boil Charge', 'Magnum Clean Bitter'],
-          aromaHops: ['Citra & Mosaic', 'Galaxy & Nelson Sauvin', 'Cascade & Centennial', ' Strata & Sabro'],
-          extras: ['Tropical & Citrus Oil', 'Pine Resin & Zest', 'Soft Hazy Finish', 'Crisp Bitter Snap']
-        },
-        {
-          archetype: 'Stout & Porter',
-          category: 'Stout & Porter',
-          origin: 'British Isles & Nordics',
-          abv: [4.6, 11.8],
-          ibu: [20, 72],
-          srm: [24, 42],
-          bases: ['Maris Otter Malt', 'Pale Ale Malt', 'Brown Malt', 'Golden Promise Malt'],
-          specs: ['Roasted Barley', 'Chocolate Malt', 'Black Patent Malt', 'Kilned Dark Malt'],
-          bitterHops: ['East Kent Goldings', 'Fuggle Bittering', 'Challenger Hops', 'Northern Brewer'],
-          aromaHops: ['Willamette Hops', 'East Kent Goldings', 'Fuggle Aroma', 'Styrian Goldings'],
-          extras: ['Rolled Oats', 'Milk Lactose', 'Dark Espresso Roast', 'Velvet Cocoa Finish']
-        },
-        {
-          archetype: 'Wheat & Saison',
-          category: 'Wheat & Saison',
-          origin: 'Bavaria, Belgium & Farm',
-          abv: [4.2, 7.8],
-          ibu: [9, 32],
-          srm: [3, 12],
-          bases: ['German Wheat Malt', 'Unmalted Soft Wheat', 'Belgian Pilsner Malt', 'White Wheat Malt'],
-          specs: ['Pilsner Malt', 'Munich Malt', 'Light Biscuit Malt', 'Spelt & Oat Malt'],
-          bitterHops: ['Hallertau Tradition', 'Saaz Hops', 'Styrian Goldings', 'Tettnanger'],
-          aromaHops: ['Hersbrucker', 'Saaz Noble Hops', 'Hallertau Mittelfrüh', 'Sorachi Ace'],
-          extras: ['Coriander & Citrus Peel', 'Banana & Clove Esters', 'Farmhouse Pepper Yeast', 'Fresh Ginger & Herb']
-        },
-        {
-          archetype: 'Belgian & Strong',
-          category: 'Belgian & Strong',
-          origin: 'Belgium & Reserve Cellar',
-          abv: [6.0, 12.8],
-          ibu: [15, 65],
-          srm: [4, 34],
-          bases: ['Belgian Pilsner Malt', 'Pale Abbey Malt', 'Maris Otter Malt', 'Vienna Malt'],
-          specs: ['Special B Malt', 'Caramel 80L', 'Aromatic Malt', 'Caramel 120L'],
-          bitterHops: ['Styrian Goldings', 'Fuggle Hops', 'Chinook Hops', 'East Kent Goldings'],
-          aromaHops: ['Saaz Hops', 'Tettnanger', 'East Kent Goldings', 'Cascade Hops'],
-          extras: ['Dark Candi Sugar', 'Clear Candi Syrup', 'Plum & Fig Esters', 'Toffee & Oak Warmth']
-        },
-        {
-          archetype: 'Sour & Smoked',
-          category: 'Sour & Smoked',
-          origin: 'Cellar, Leipzig & Hearth',
-          abv: [3.8, 8.5],
-          ibu: [5, 28],
-          srm: [3, 22],
-          bases: ['Beechwood Smoked Malt', 'Pilsner & Wheat Malt', 'Oak-Smoked Pale Malt', 'Red Wheat Malt'],
-          specs: ['Acidulated Malt', 'Munich Malt', 'Special Roast', 'Dark Smoked Malt'],
-          bitterHops: ['Aged Hallertau', 'Aged Saaz', 'Tettnanger', 'Mild Noble Hops'],
-          aromaHops: ['Hallertau Mittelfrüh', 'Saaz Hops', 'Cascade Hops', 'Styrian Goldings'],
-          extras: ['Tart Berry Purée', 'Sea Salt & Coriander', 'Wild Brett & Oak', 'Hearth Smoke & Acidity']
-        }
-      ];
-
-      const adjectives = [
-        'Alpine', 'Amber', 'Anchor', 'Ardennes', 'Autumn', 'Barrel-Aged', 'Basil', 'Bergamot', 'Blackberry', 'Blonde',
-        'Bramble', 'Brut', 'Cacao', 'Cask', 'Cedar', 'Cherry', 'Chestnut', 'Citra', 'Clover', 'Cold-Pressed',
-        'Copper', 'Cranberry', 'Crisp', 'Damask', 'Dark', 'Doppel', 'Dry-Hopped', 'Dunkel', 'Elderflower', 'Espresso',
-        'Farmhouse', 'Fig', 'Flanders', 'Forest', 'Frost', 'Ginger', 'Golden', 'Grapefruit', 'Green Tea', 'Guava',
-        'Harvest', 'Hazelnut', 'Heather', 'Hibiscus', 'Honey', 'Hop-Forward', 'Imperial', 'Juniper', 'Key Lime', 'Kilned',
-        'Kriek', 'Lavender', 'Lemon', 'Lime', 'Maibock', 'Mango', 'Maple', 'Meadow', 'Midnight', 'Mild',
-        'Mountain', 'Nectarine', 'Nordic', 'Nutty', 'Oat', 'Orchard', 'Passionfruit', 'Peach', 'Peated', 'Pecan',
-        'Peppercorn', 'Persimmon', 'Pine', 'Pomegranate', 'Prickly Pear', 'Rauch', 'Red', 'Rhubarb', 'Roasted', 'Rye',
-        'Saffron', 'Salted', 'Saison', 'Sea Salt', 'Session', 'Smoked', 'Spiced', 'Stonefruit', 'Summer', 'Tamarind',
-        'Tangerine', 'Tart', 'Toasted', 'Trappist-Style', 'Tropical', 'Vanilla', 'Velvet', 'Vienna', 'Wildflower', 'Winter'
-      ];
-
-      const nounsByCat = {
-        'Lager': ['Pilsner', 'Helles', 'Bock', 'Kellerbier', 'Zwickel', 'Schwarzbier', 'Festbier', 'Vienna Lager', 'Dortmunder', 'Maibock'],
-        'IPA': ['West Coast IPA', 'Hazy IPA', 'Session IPA', 'Cold IPA', 'Red IPA', 'Black IPA', 'Rye IPA', 'Double IPA', 'Farmhouse IPA', 'Pale Ale'],
-        'Stout & Porter': ['Dry Stout', 'Oatmeal Stout', 'Milk Stout', 'Coffee Stout', 'Imperial Stout', 'Brown Porter', 'Robust Porter', 'Chocolate Stout', 'Pastry Stout', 'Baltic Porter'],
-        'Wheat & Saison': ['Weissbier', 'Witbier', 'Dunkelweizen', 'Weizenbock', 'Crisp Wheat', 'Spiced Wit', 'Summer Wheat', 'Saison', 'Biere de Garde', 'Farmhouse Ale'],
-        'Belgian & Strong': ['Dubbel', 'Tripel', 'Quadrupel', 'Patersbier', 'Belgian Blonde', 'Belgian Strong Golden', 'Belgian Strong Dark', 'Barleywine', 'Wee Heavy', 'Old Ale'],
-        'Sour & Smoked': ['Rauchbier', 'Smoked Porter', 'Gose', 'Berliner Weisse', 'Fruited Sour', 'Lambic-Style', 'Oud Bruin', 'Kettle Sour', 'Barrel Sour', 'Berry Sour']
-      };
-
-      const openers = [
-        'Bright lemon zest and snappy hop bitterness open over',
-        'Velvety dark cocoa and espresso roast anchor',
-        'Crisp cracker malt and floral hop aromatics frame',
-        'Tart cherry skin and lively acidity cut through',
-        'Resinous pine needles and grapefruit pith lead into',
-        'Warm toasted brioche and golden grain round out',
-        'Juicy passionfruit and soft stonefruit shine across',
-        'Roasted hazelnut and caramel sweetness unfold within',
-        'Peppery farmhouse spice and bright citrus lift',
-        'Smoky hearth warmth and toasted malt linger through',
-        'Silky rolled-oat creaminess cushions',
-        'Ruby berry tang and clean mineral snap drive'
-      ];
-
-      const adjNotes = {
-        'Alpine': 'high-altitude hop freshness',
-        'Amber': 'toasted amber caramel and biscuit grain',
-        'Anchor': 'steady maritime malt and balanced hop bite',
-        'Ardennes': 'earthy barnyard spice and orchard fruit',
-        'Autumn': 'spiced harvest grain and warm copper malt',
-        'Barrel-Aged': 'oaked vanilla, char, and cellar warmth',
-        'Basil': 'sweet green leaf herbal lift',
-        'Bergamot': 'fragrant Earl Grey citrus oil',
-        'Blackberry': 'jammy dark bramble tartness',
-        'Blonde': 'delicate honeyed grain and soft floral hops',
-        'Bramble': 'wild hedgerow berry and gentle tang',
-        'Brut': 'bone-dry effervescence and white grape snap',
-        'Cacao': 'unsweetened cocoa nibs and dark roast',
-        'Cask': 'soft hand-pulled creaminess and gentle warmth',
-        'Cedar': 'dry aromatic wood and resinous spice',
-        'Cherry': 'tart red cherry skin and bright stonefruit',
-        'Chestnut': 'nutty roasted chestnut and soft sweetness',
-        'Citra': 'juicy lime zest and tropical melon',
-        'Clover': 'light clover honey and clean grain',
-        'Cold-Pressed': 'fresh-squeezed bright botanical character',
-        'Copper': 'burnished toffee and toasted copper malt',
-        'Cranberry': 'sharp tart cranberry and brisk finish',
-        'Crisp': 'clean, snappy attenuation and refreshing finish',
-        'Damask': 'perfumed rose petal and soft fruit',
-        'Dark': 'deep roasted grain and dark cocoa',
-        'Doppel': 'rich melanoidin sweetness and plum warmth',
-        'Dry-Hopped': 'lush post-boil hop aroma and zest',
-        'Dunkel': 'dark Munich bread and mild roasted malt',
-        'Elderflower': 'delicate floral blossom and light citrus',
-        'Espresso': 'dark-roast coffee crema and bitter chocolate',
-        'Farmhouse': 'peppery saison yeast and rustic grain',
-        'Fig': 'ripe mission fig and warm caramel',
-        'Flanders': 'balsamic red fruit and tangy oak',
-        'Forest': 'evergreen needles, moss, and woodsy hops',
-        'Frost': 'icy crispness and clean mineral snap',
-        'Ginger': 'warming zesty ginger root spice',
-        'Golden': 'sunlit pilsner malt and gentle hop poise',
-        'Grapefruit': 'pink grapefruit pith and bright citrus',
-        'Green Tea': 'vegetal sencha astringency and delicate leaf',
-        'Guava': 'tropical pink guava and bright aroma',
-        'Harvest': 'freshly kilned grain and wet-hop vitality',
-        'Hazelnut': 'roasted hazelnut praline and smooth malt',
-        'Heather': 'honeyed heather moorland and soft floral spice',
-        'Hibiscus': 'ruby hibiscus tartness and floral tang',
-        'Honey': 'wildflower nectar warmth and smooth body',
-        'Hop-Forward': 'layered hop aromatics and lively bitterness',
-        'Imperial': 'bold strength, layered malt, and assertive character',
-        'Juniper': 'crushed juniper berry and gin-like botanicals',
-        'Key Lime': 'tangy key lime and crisp citrus brightness',
-        'Kilned': 'deep kilned malt warmth and roasted grain',
-        'Kriek': 'tart cherry acidity and fruity complexity',
-        'Lavender': 'soothing floral lavender and light herb',
-        'Lemon': 'bright lemon peel and crisp acidity',
-        'Lime': 'zesty green lime and refreshing snap',
-        'Maibock': 'spring honeyed malt and brisk lager finish',
-        'Mango': 'ripe tropical mango and juicy aroma',
-        'Maple': 'rich maple syrup sweetness and warm finish',
-        'Meadow': 'wildflower meadow grass and soft grain',
-        'Midnight': 'pitch-dark roast and velvet cocoa',
-        'Mild': 'low-gravity chocolate-caramel session ease',
-        'Mountain': 'crisp high-altitude hop bite and clean malt',
-        'Nectarine': 'juicy yellow nectarine and stonefruit lift',
-        'Nordic': 'clean northern grain and brisk refreshing finish',
-        'Nutty': 'toasted walnut and hazelnut grain notes',
-        'Oat': 'silky rolled-oat creaminess and soft body',
-        'Orchard': 'crisp apple and pear orchard character',
-        'Passionfruit': 'tangy tropical passionfruit and bright zest',
-        'Peach': 'ripe white peach and soft stonefruit',
-        'Peated': 'smoky peat campfire and dry earthy finish',
-        'Pecan': 'buttery toasted pecan and caramel sweetness',
-        'Peppercorn': 'cracked black and pink pepper spice',
-        'Persimmon': 'honeyed persimmon and autumn fruit warmth',
-        'Pine': 'resinous Douglas fir and pine needle snap',
-        'Pomegranate': 'jewel-toned pomegranate tartness and fruit',
-        'Prickly Pear': 'bright cactus-pear fruitiness and mild tartness',
-        'Rauch': 'beechwood smoke and savory malted grain',
-        'Red': 'toasted red malt, caramel, and balanced hops',
-        'Rhubarb': 'tangy spring rhubarb and crisp acidity',
-        'Roasted': 'dark-roasted barley and rich coffee-cocoa notes',
-        'Rye': 'spicy cracked rye grain and brisk finish',
-        'Saffron': 'golden saffron warmth and exotic spice',
-        'Salted': 'subtle mineral sea-salt lift on a tart base',
-        'Saison': 'crisp farmhouse pepper, citrus, and dry finish',
-        'Sea Salt': 'light saline mineral edge and clean snap',
-        'Session': 'light-bodied, low-ABV ease and crisp balance',
-        'Smoked': 'gentle woodsmoke layered over clean malt',
-        'Spiced': 'warm baking spice and aromatic depth',
-        'Stonefruit': 'apricot, peach, and plum orchard warmth',
-        'Summer': 'bright, refreshing citrus and easy drinkability',
-        'Tamarind': 'tangy sweet-sour tamarind and spice',
-        'Tangerine': 'sweet tangerine peel and juicy citrus',
-        'Tart': 'lively lactic acidity and bright finish',
-        'Toasted': 'toasted grain and warm biscuit sweetness',
-        'Trappist-Style': 'abbey fruit esters, spice, and rich malt',
-        'Tropical': 'pineapple, mango, and papaya hop notes',
-        'Vanilla': 'creamy vanilla bean and smooth sweet finish',
-        'Velvet': 'plush, silky mouthfeel and rounded finish',
-        'Vienna': 'toasted Vienna malt and coppery balance',
-        'Wildflower': 'delicate floral blossom and soft malt',
-        'Winter': 'warming spiced malt and cozy cellar depth'
-      };
-
-      const nounBodies = {
-        'Pilsner': 'snappy noble hop bitterness over crisp pilsner grain',
-        'Helles': 'soft bready pilsner sweetness with delicate floral hops',
-        'Bock': 'rich malty sweetness and smooth lager depth',
-        'Kellerbier': 'unfiltered cellar freshness and soft grain roundness',
-        'Zwickel': 'lively yeast-kissed fullness and rustic lager snap',
-        'Schwarzbier': 'dark roasted malt elegance with a light lager body',
-        'Festbier': 'golden toasted malt richness and clean festival finish',
-        'Vienna Lager': 'toasted amber malt with a dry, clean lager close',
-        'Dortmunder': 'fuller mineral-backed body and balanced hop poise',
-        'Maibock': 'bright spring malt and crisp lager balance',
-        'West Coast IPA': 'firm bitterness, pine resin, and a dry finish',
-        'Hazy IPA': 'juicy hop saturation and a soft, pillowy texture',
-        'Session IPA': 'punchy hop character in a light, crisp frame',
-        'Cold IPA': 'crisp lager dryness driving bright modern hops',
-        'Red IPA': 'caramel-red malt backbone meeting assertive hop bite',
-        'Black IPA': 'dark roasted notes layered under resinous hops',
-        'Rye IPA': 'rye-grain spice cutting through vibrant hop oils',
-        'Double IPA': 'intense hop aromatics and rich malty strength',
-        'Farmhouse IPA': 'saison spice and dry finish paired with lively hops',
-        'Pale Ale': 'bright hop aromatics over a clean pale-malt base',
-        'Dry Stout': 'roast-barley dryness and crisp dark-grain finish',
-        'Oatmeal Stout': 'creamy oat texture and smooth chocolate-roast warmth',
-        'Milk Stout': 'sweet lactose fullness and gentle cocoa roast',
-        'Coffee Stout': 'roasted coffee depth and dark chocolate smoothness',
-        'Imperial Stout': 'dense dark-malt richness, cocoa, and warming depth',
-        'Brown Porter': 'nutty brown malt, light caramel, and soft finish',
-        'Robust Porter': 'deeper roasted grain and bittersweet chocolate poise',
-        'Chocolate Stout': 'rich dark-cocoa notes and velvety roast',
-        'Pastry Stout': 'decadent dessert-like sweetness and rich dark body',
-        'Baltic Porter': 'smooth dark-lager warmth with plum and cocoa notes',
-        'Weissbier': 'fruity banana and clove esters with fluffy wheat',
-        'Witbier': 'coriander and citrus peel over soft unmalted wheat',
-        'Dunkelweizen': 'dark wheat bread, banana, and warm caramel',
-        'Weizenbock': 'rich bock maltiness alongside wheat fruit and spice',
-        'Crisp Wheat': 'light, snappy wheat refreshment',
-        'Spiced Wit': 'aromatic spice and citrus over a soft wheat base',
-        'Summer Wheat': 'bright, easygoing wheat character for warm weather',
-        'Saison': 'crisp farmhouse pepper, citrus, and dry finish',
-        'Biere de Garde': 'cellared malt richness and subtle cellar fruitiness',
-        'Farmhouse Ale': 'rustic grain and lively ester expression',
-        'Dubbel': 'dark plum, raisin, and caramel abbey warmth',
-        'Tripel': 'golden spice, pear esters, and a dry finish',
-        'Quadrupel': 'deep dark fruit, candi sugar, and rich warming body',
-        'Patersbier': 'restrained, lively abbey spice and crisp golden grain',
-        'Belgian Blonde': 'gentle fruit esters, light spice, and golden malt',
-        'Belgian Strong Golden': 'fruity esters, peppery warmth, and a crisp dry close',
-        'Belgian Strong Dark': 'dark fig, raisin, and warming spiced malt',
-        'Barleywine': 'rich malt intensity, dried fruit, and warming depth',
-        'Wee Heavy': 'deep caramel-toffee malt and smooth Scottish warmth',
-        'Old Ale': 'matured malty richness and dried-fruit complexity',
-        'Rauchbier': 'smoky hearth character balanced by malted grain',
-        'Smoked Porter': 'wood-smoked warmth woven through dark porter malt',
-        'Gose': 'brisk sourness, coriander, and subtle salt finish',
-        'Berliner Weisse': 'sharp, refreshing lactic tartness and light grain',
-        'Fruited Sour': 'vibrant fruit tartness and brisk sour acidity',
-        'Lambic-Style': 'aged cellar tartness and rustic grain character',
-        'Oud Bruin': 'tart dark-fruit tang and mellow malted depth',
-        'Kettle Sour': 'clean, bright lactic tang and crisp finish',
-        'Barrel Sour': 'oak-aged acidity and layered cellar character',
-        'Berry Sour': 'juicy berry brightness and crisp sour finish'
-      };
-
-      const beers = [];
-      const seen = new Set();
-      let idx = 0;
-
-      while (beers.length < 300) {
-        const fam = archetypes[idx % archetypes.length];
-        const nouns = nounsByCat[fam.category];
-        const adj = adjectives[(idx * 7 + Math.floor(idx / archetypes.length)) % adjectives.length];
-        const noun = nouns[(idx * 3 + Math.floor(idx / 11)) % nouns.length];
-
-        let name = `${adj} ${noun}`;
-        if (seen.has(name.toLowerCase())) name = `${adj} Reserve ${noun}`;
-        if (seen.has(name.toLowerCase())) name = `${adj} ${noun} No. ${beers.length + 1}`;
-        seen.add(name.toLowerCase());
-
-        const abv = (fam.abv[0] + (fam.abv[1] - fam.abv[0]) * ((idx % 17) / 16)).toFixed(1);
-        const ibu = Math.round(fam.ibu[0] + (fam.ibu[1] - fam.ibu[0]) * (((idx * 5) % 13) / 12));
-        const srm = (fam.srm[0] + (fam.srm[1] - fam.srm[0]) * (((idx * 9) % 11) / 10)).toFixed(1);
-
-        const baseGrain = fam.bases[idx % fam.bases.length];
-        const specGrain = fam.specs[(idx * 2) % fam.specs.length];
-        const bitterHop = fam.bitterHops[(idx * 3) % fam.bitterHops.length];
-        const aromaHop = fam.aromaHops[(idx * 4) % fam.aromaHops.length];
-        const extra = fam.extras[(idx * 5) % fam.extras.length];
-
-        const opener = openers[idx % openers.length];
-        const adjNote = adjNotes[adj] || 'distinctive seasonal character';
-        const nounBody = nounBodies[noun] || 'balanced malt and hop structure';
-
-        const profile = `${opener} ${adjNote} and ${nounBody}, shaped by ${baseGrain.toLowerCase()}, ${specGrain.toLowerCase()}, ${bitterHop}, and ${aromaHop} with ${extra.toLowerCase()}.`;
-
-        const slices = makeDistinctSlices(idx, fam.archetype, baseGrain, specGrain, bitterHop, aromaHop, extra);
-
-        beers.push({
-          id: `style-${beers.length + 1}`,
-          num: beers.length + 1,
-          name,
-          category: fam.category,
-          origin: fam.origin,
-          abv: `${abv}% ABV`,
-          ibu: `${ibu} IBU`,
-          srm: `${srm} SRM`,
-          profile,
-          slices
-        });
-
-        idx++;
-      }
-
-      return beers;
-    }
-
-    const BEER_CATALOG = generate300BeerStyles();
-
-    /* =========================================================================
-       2. STATE & STORAGE (SUPPORTS MCQ, COMPARE, TYPE, ATLAS & X1–X25 BATCH)
-       ========================================================================= */
-
-    const STORAGE_KEY = 'beerpie_v5_300';
-
-    function shuffledIndices() {
-      const a = BEER_CATALOG.map((_, i) => i);
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
+    function buildShuffledOrder() {
+      return cryptoShuffle(BEER_CATALOG.map((_, i) => i));
     }
 
     const DEFAULT_STATE = {
-      theme: 'dark',
-      mode: 'mcq', // 'mcq' | 'compare' | 'type' | 'atlas'
-      batch: 1, // 1 | 5 | 10 | 20 | 25
-      order: shuffledIndices(),
+      theme: 'espresso', // 'espresso' | 'parchment' | 'slate'
+      mode: 'mcq', // 'mcq' | 'type' | 'compare' | 'atlas'
+      categoryFilter: 'All',
+      batchScale: 1,
+      order: buildShuffledOrder(),
       pos: 0,
-      sliceIdx: 0,
+      sliceIdx: null,
       solved: false,
-      hint: false,
+      hintUsed: false,
       score: 0,
+      streak: 0,
       atlasSearch: '',
-      atlasCat: 'All',
       atlasPage: 1
     };
+
+    let atlasModalBeerId = null;
+    let spotlightToastTimer = null;
+    let bottomCardPulseTimer = null;
+    let lastCorrectSlotIndex = -1;
+    let activeRoundLineup = null;
+    let activeRoundLineupKey = '';
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        const p = JSON.parse(raw);
-        const validOrder = Array.isArray(p?.order) && p.order.length === BEER_CATALOG.length ? p.order : shuffledIndices();
+        const parsed = JSON.parse(raw);
+        const validOrder =
+          Array.isArray(parsed?.order) && parsed.order.length === BEER_CATALOG.length
+            ? parsed.order
+            : buildShuffledOrder();
         return {
           ...structuredClone(DEFAULT_STATE),
-          ...p,
-          theme: p?.theme === 'light' ? 'light' : 'dark',
-          mode: ['mcq', 'compare', 'type', 'atlas'].includes(p?.mode) ? p.mode : 'mcq',
-          batch: [1, 5, 10, 20, 25].includes(Number(p?.batch)) ? Number(p.batch) : 1,
+          ...parsed,
+          theme: ['espresso', 'parchment', 'slate'].includes(parsed?.theme) ? parsed.theme : 'espresso',
+          mode: ['mcq', 'type', 'compare', 'atlas'].includes(parsed?.mode) ? parsed.mode : 'mcq',
+          batchScale: BATCH_SCALES.includes(Number(parsed?.batchScale)) ? Number(parsed.batchScale) : 1,
           order: validOrder,
-          pos: Math.max(0, Math.min(BEER_CATALOG.length - 1, Number(p?.pos) || 0))
+          pos: Math.max(0, Math.min(BEER_CATALOG.length - 1, Number(parsed?.pos) || 0)),
+          sliceIdx: null,
+          solved: false,
+          hintUsed: false
         };
       } catch (_) {
         return structuredClone(DEFAULT_STATE);
@@ -971,33 +1134,48 @@
       } catch (_) {}
     }
 
+    function getActiveDeckIndices() {
+      if (state.categoryFilter === 'All') return state.order;
+      const filtered = state.order.filter((idx) => BEER_CATALOG[idx]?.category === state.categoryFilter);
+      return filtered.length > 0 ? filtered : state.order;
+    }
+
     function currentBeer() {
-      return BEER_CATALOG[state.order[state.pos] ?? 0] || BEER_CATALOG[0];
+      const deck = getActiveDeckIndices();
+      const safePos = Math.max(0, Math.min(deck.length - 1, state.pos));
+      state.pos = safePos;
+      return BEER_CATALOG[deck[safePos] ?? 0] || BEER_CATALOG[0];
     }
 
     function getRoundSlices(beer) {
-      const roundSeed = (state.pos + 1) * 79 + beer.num * 19;
-      return shuffleSliceOrder(beer.slices, roundSeed);
+      const seed = (state.pos + 1) * 67 + beer.alphaIndex * 19;
+      const copy = [...beer.slices];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = ((seed * 31 + i * 17) >>> 0) % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
-    /* =========================================================================
-       3. UNIT FORMATTING (NO "mL" ON SENSORY SLICES; g/kg FOR SOLIDS)
-       ========================================================================= */
-
-    function formatQuantity(slice, batch) {
-      if (slice.unitKind === 'sensory') {
-        return 'Sensory Note';
-      }
-      const amt = (slice.baseAmount || 0) * batch;
-      if (amt >= 1000) {
-        const kg = amt / 1000;
-        return `${kg.toFixed(kg >= 10 ? 1 : 2)} kg`;
-      }
-      return `${Math.round(amt)} g`;
+    function getContributionTier(pct) {
+      if (pct >= 35) return 'Core';
+      if (pct >= 20) return 'Signature';
+      if (pct >= 13) return 'Accent';
+      return 'Subtle';
     }
 
-    function escapeText(v) {
-      return String(v)
+    function clearTypingInput() {
+      const inp = document.getElementById('type-guess-input');
+      if (inp) inp.value = '';
+    }
+
+    function resetActiveRoundCache() {
+      activeRoundLineup = null;
+      activeRoundLineupKey = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1005,7 +1183,7 @@
     }
 
     /* =========================================================================
-       4. DOM-CONSTRUCTED SVG PIE CHART RENDERER (SINGLE & COMPARE CHARTS)
+       3. DOM-CONSTRUCTED SVG PIE CHART RENDERER (IN-BOUNDS CALLOUTS + HIT RECTS)
        ========================================================================= */
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1018,7 +1196,7 @@
       return el;
     }
 
-    function ptOnCircle(cx, cy, r, deg) {
+    function circlePoint(cx, cy, r, deg) {
       const rad = ((deg - 90) * Math.PI) / 180;
       return {
         x: cx + r * Math.cos(rad),
@@ -1026,11 +1204,11 @@
       };
     }
 
-    function wedgeD(cx, cy, r, startDeg, endDeg) {
+    function wedgePathD(cx, cy, r, startDeg, endDeg) {
       const span = Math.max(endDeg - startDeg, 2.0);
       const actualEnd = startDeg + span;
-      const p1 = ptOnCircle(cx, cy, r, startDeg);
-      const p2 = ptOnCircle(cx, cy, r, actualEnd);
+      const p1 = circlePoint(cx, cy, r, startDeg);
+      const p2 = circlePoint(cx, cy, r, actualEnd);
       const largeArc = span > 180 ? 1 : 0;
       return [
         `M ${cx} ${cy}`,
@@ -1047,9 +1225,10 @@
       }
 
       const compact = Boolean(opts.compact);
-      const cx = compact ? 280 : 340;
-      const cy = compact ? 142 : 168;
-      const r = compact ? 74 : 98;
+      const selectedIdx = opts.selectedIdx !== undefined ? opts.selectedIdx : state.sliceIdx;
+      const cx = 360;
+      const cy = 175;
+      const r = compact ? 96 : 114;
 
       const totalPct = slices.reduce((acc, s) => acc + s.pct, 0) || 100;
       let curAngle = 0;
@@ -1064,30 +1243,31 @@
 
         const rad = ((midDeg - 90) * Math.PI) / 180;
         const cos = Math.cos(rad);
-        const anchor = ptOnCircle(cx, cy, r, midDeg);
-        const elbow = ptOnCircle(cx, cy, r + (compact ? 12 : 16), midDeg);
+        const anchor = circlePoint(cx, cy, r, midDeg);
+        const elbow = circlePoint(cx, cy, r + 14, midDeg);
 
         return { ...s, idx, pct, startDeg, endDeg, midDeg, cos, anchor, elbow };
       });
 
-      const isDark = document.documentElement.classList.contains('dark');
-      const strokeBg = isDark ? '#201b16' : '#e6ddd0';
-      const primaryInk = isDark ? '#f5efe6' : '#231912';
-      const mutedInk = isDark ? '#b8ab9a' : '#6a594b';
+      const computedStyle = getComputedStyle(document.documentElement);
+      const strokeBg = computedStyle.getPropertyValue('--svg-stroke').trim() || '#181310';
+      const primaryInk = computedStyle.getPropertyValue('--text-primary').trim() || '#f5efe6';
+      const mutedInk = computedStyle.getPropertyValue('--text-secondary').trim() || '#b8ab9a';
+      const accentInk = computedStyle.getPropertyValue('--accent-bright').trim() || '#f59e0b';
 
       items.forEach((it) => {
-        const active = !compact && it.idx === state.sliceIdx;
+        const active = !compact && selectedIdx !== null && it.idx === selectedIdx;
         const path = svgEl('path', {
-          d: wedgeD(cx, cy, r, it.startDeg, it.endDeg),
+          d: wedgePathD(cx, cy, r, it.startDeg, it.endDeg),
           fill: it.color,
           stroke: strokeBg,
           'stroke-width': active ? '3.5' : '2',
-          style: 'cursor:pointer;'
+          style: 'cursor:pointer; pointer-events:all;'
         });
 
         if (typeof opts.onSliceSelect === 'function') {
           path.addEventListener('click', (e) => {
-            if (compact) e.stopPropagation();
+            e.stopPropagation();
             opts.onSliceSelect(it.idx);
           });
         }
@@ -1102,11 +1282,11 @@
         else leftSide.push(it);
       });
 
-      function placeSide(list, isRight) {
+      function layoutCalloutSide(list, isRight) {
         const sorted = [...list].sort((a, b) => a.elbow.y - b.elbow.y);
-        const gap = compact ? 46 : 56;
-        const minY = compact ? 34 : 42;
-        const maxY = compact ? 244 : 296;
+        const gap = 58;
+        const minY = 42;
+        const maxY = 308;
 
         for (let i = 0; i < sorted.length; i++) {
           if (i === 0) sorted[i].ly = Math.max(minY, sorted[i].elbow.y);
@@ -1119,32 +1299,43 @@
           }
         }
 
-        const elbowX = isRight
-          ? Math.max(cx + r + (compact ? 12 : 16), compact ? 364 : 458)
-          : Math.min(cx - r - (compact ? 12 : 16), compact ? 196 : 222);
-        const labelX = isRight ? (compact ? 386 : 488) : (compact ? 174 : 192);
+        const elbowX = isRight ? 506 : 214;
+        const labelX = isRight ? 710 : 10;
 
         return sorted.map((it) => ({
           ...it,
           ex: elbowX,
           tx: labelX,
-          textAnchor: isRight ? 'start' : 'end'
+          textAnchor: isRight ? 'end' : 'start'
         }));
       }
 
-      const callouts = [...placeSide(rightSide, true), ...placeSide(leftSide, false)];
+      const callouts = [...layoutCalloutSide(rightSide, true), ...layoutCalloutSide(leftSide, false)];
 
       callouts.forEach((c) => {
-        const g = svgEl('g', { style: 'cursor:pointer;' });
-        const pts = `${c.anchor.x.toFixed(1)},${c.anchor.y.toFixed(1)} ${c.ex.toFixed(1)},${c.ly.toFixed(1)} ${c.tx.toFixed(1)},${c.ly.toFixed(1)}`;
+        const isSelected = !compact && selectedIdx !== null && c.idx === selectedIdx;
+        const g = svgEl('g', { style: 'cursor:pointer; pointer-events:all;' });
+        const lineEndX = c.textAnchor === 'start' ? c.tx + 196 : c.tx - 196;
+        const pts = `${c.anchor.x.toFixed(1)},${c.anchor.y.toFixed(1)} ${c.ex.toFixed(1)},${c.ly.toFixed(1)} ${lineEndX.toFixed(1)},${c.ly.toFixed(1)}`;
+
+        const hitX = c.textAnchor === 'start' ? 4 : 504;
+        g.appendChild(
+          svgEl('rect', {
+            x: hitX,
+            y: (c.ly - 22).toFixed(1),
+            width: '212',
+            height: '44',
+            fill: 'transparent'
+          })
+        );
 
         g.appendChild(
           svgEl('polyline', {
             points: pts,
             fill: 'none',
             stroke: c.color,
-            'stroke-width': compact ? '1.8' : '2.2',
-            'stroke-opacity': '0.95'
+            'stroke-width': isSelected ? '3' : '2.2',
+            'stroke-opacity': '0.96'
           })
         );
 
@@ -1152,41 +1343,37 @@
           svgEl('circle', {
             cx: c.anchor.x.toFixed(1),
             cy: c.anchor.y.toFixed(1),
-            r: compact ? '3' : '3.6',
+            r: isSelected ? '4.5' : '3.8',
             fill: c.color
           })
         );
 
-        const pctFormatted = `${c.pct.toFixed(1)}%`;
-        const qtyFormatted = formatQuantity(c, state.batch);
-        const subLine = c.unitKind === 'sensory' ? `${c.role} · ${pctFormatted}` : `${pctFormatted} · ${qtyFormatted}`;
-
         const t1 = svgEl('text', {
-          x: (c.tx + (c.textAnchor === 'start' ? 5 : -5)).toFixed(1),
-          y: (c.ly - 2).toFixed(1),
+          x: c.tx,
+          y: (c.ly - 4).toFixed(1),
           'text-anchor': c.textAnchor,
-          fill: primaryInk,
-          'font-size': compact ? '11' : '12.5',
+          fill: isSelected ? accentInk : primaryInk,
+          'font-size': compact ? '10.5' : '11.5',
           'font-weight': '700'
         });
         t1.textContent = c.ingredient;
 
         const t2 = svgEl('text', {
-          x: (c.tx + (c.textAnchor === 'start' ? 5 : -5)).toFixed(1),
-          y: (c.ly + (compact ? 11 : 13)).toFixed(1),
+          x: c.tx,
+          y: (c.ly + 12).toFixed(1),
           'text-anchor': c.textAnchor,
           fill: mutedInk,
-          'font-size': compact ? '10' : '11',
+          'font-size': compact ? '9.5' : '10',
           'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
         });
-        t2.textContent = subLine;
+        t2.textContent = `${c.pct.toFixed(1)}% · ${c.role}`;
 
         g.appendChild(t1);
         g.appendChild(t2);
 
         if (typeof opts.onSliceSelect === 'function') {
           g.addEventListener('click', (e) => {
-            if (compact) e.stopPropagation();
+            e.stopPropagation();
             opts.onSliceSelect(c.idx);
           });
         }
@@ -1195,246 +1382,334 @@
       });
     }
 
-    function renderCombinedIngredients(beer) {
-      const slices = getRoundSlices(beer);
-      const grid = document.getElementById('combined-ingredient-grid');
-      if (!grid) return;
+    /* =========================================================================
+       4. PERSISTENT LAST SELECTED COMPONENT & 1.6S SPOTLIGHT TOAST
+       ========================================================================= */
 
-      const totalPct = slices.reduce((acc, s) => acc + s.pct, 0) || 100;
-      grid.innerHTML = '';
-
-      slices.forEach((s, idx) => {
-        const normPct = (s.pct / totalPct) * 100;
-        const active = idx === state.sliceIdx;
-        const qtyStr = s.unitKind === 'sensory' ? s.role : formatQuantity(s, state.batch);
-
-        const itemBtn = document.createElement('button');
-        itemBtn.type = 'button';
-        itemBtn.className = `w-full text-left px-2.5 py-1.5 rounded-lg border flex items-center justify-between gap-2 text-xs transition ${
-          active
-            ? 'bg-amber-500/15 border-amber-500/60'
-            : 'bg-black/15 dark:bg-white/[0.03] border-white/10 hover:brightness-115'
-        }`;
-
-        itemBtn.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${s.color}"></span>
-            <span class="font-semibold truncate">${escapeText(s.ingredient)}</span>
-          </div>
-          <span class="font-mono text-[11px] shrink-0" style="color: var(--accent-rust);">${normPct.toFixed(1)}% · ${escapeText(qtyStr)}</span>
-        `;
-
-        itemBtn.addEventListener('click', () => {
-          state.sliceIdx = idx;
-          saveState();
-          updateSliceInspector(beer);
-          renderPieChart(beer);
-          renderCombinedIngredients(beer);
-        });
-
-        grid.appendChild(itemBtn);
-      });
+    function hideSpotlightToastImmediate() {
+      if (spotlightToastTimer) {
+        clearTimeout(spotlightToastTimer);
+        spotlightToastTimer = null;
+      }
+      const toast = document.getElementById('ingredient-spotlight-toast');
+      if (toast) {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex', 'spotlight-toast-animate');
+      }
     }
 
-    function renderPieChart(beer) {
+    function renderLastSelectedComponentCard(beer) {
+      const emptyEl = document.getElementById('component-empty-state');
+      const cardEl = document.getElementById('last-inspected-card');
+      const statusEl = document.getElementById('component-status-label');
+
+      if (state.sliceIdx === null || state.sliceIdx === undefined) {
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (cardEl) {
+          cardEl.classList.add('hidden');
+          cardEl.classList.remove('flex', 'bottom-card-pulse');
+        }
+        if (statusEl) statusEl.textContent = 'Tap any pie slice or label to inspect';
+        return;
+      }
+
+      const slices = getRoundSlices(beer);
+      const safeIdx = Math.max(0, Math.min(slices.length - 1, state.sliceIdx));
+      const sl = slices[safeIdx];
+      const totalPct = slices.reduce((acc, s) => acc + s.pct, 0) || 100;
+      const normPct = (sl.pct / totalPct) * 100;
+      const tier = getContributionTier(normPct);
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+      if (cardEl) {
+        cardEl.classList.remove('hidden');
+        cardEl.classList.add('flex');
+      }
+      if (statusEl) statusEl.textContent = `Component ${safeIdx + 1} of ${slices.length}`;
+
+      document.getElementById('inspected-swatch').style.backgroundColor = sl.color;
+      document.getElementById('inspected-name').textContent = sl.ingredient;
+      document.getElementById('inspected-tier').textContent = tier;
+      document.getElementById('inspected-pct').textContent = `${normPct.toFixed(1)}%`;
+      document.getElementById('inspected-role').textContent = `${sl.role}: `;
+      document.getElementById('inspected-desc').textContent = sl.desc;
+    }
+
+    function triggerComponentSpotlight(beer, idx) {
+      const slices = getRoundSlices(beer);
+      const safeIdx = Math.max(0, Math.min(slices.length - 1, idx));
+      const sl = slices[safeIdx];
+      const totalPct = slices.reduce((acc, s) => acc + s.pct, 0) || 100;
+      const normPct = (sl.pct / totalPct) * 100;
+      const tier = getContributionTier(normPct);
+
+      state.sliceIdx = safeIdx;
+      saveState();
+
+      renderLastSelectedComponentCard(beer);
+      const cardEl = document.getElementById('last-inspected-card');
+      if (cardEl) {
+        cardEl.classList.remove('bottom-card-pulse');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('bottom-card-pulse');
+        if (bottomCardPulseTimer) clearTimeout(bottomCardPulseTimer);
+        bottomCardPulseTimer = setTimeout(() => {
+          cardEl.classList.remove('bottom-card-pulse');
+        }, 3000);
+      }
+
+      const toast = document.getElementById('ingredient-spotlight-toast');
+      if (toast) {
+        document.getElementById('toast-swatch').style.backgroundColor = sl.color;
+        document.getElementById('toast-name').textContent = sl.ingredient;
+        document.getElementById('toast-tier').textContent = tier;
+        document.getElementById('toast-pct').textContent = `${normPct.toFixed(1)}%`;
+        document.getElementById('toast-role').textContent = `${sl.role}: `;
+        document.getElementById('toast-desc').textContent = sl.desc;
+
+        toast.classList.remove('hidden', 'spotlight-toast-animate');
+        toast.classList.add('flex');
+        void toast.offsetWidth;
+        toast.classList.add('spotlight-toast-animate');
+
+        if (spotlightToastTimer) clearTimeout(spotlightToastTimer);
+        spotlightToastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex', 'spotlight-toast-animate');
+          spotlightToastTimer = null;
+        }, 3000);
+      }
+    }
+
+    function renderMainPieChart(beer) {
       const slices = getRoundSlices(beer);
       drawPieIntoSvg(document.getElementById('beer-pie-svg'), slices, {
         compact: false,
+        selectedIdx: state.sliceIdx,
         onSliceSelect: (idx) => {
-          state.sliceIdx = idx;
-          saveState();
-          updateSliceInspector(beer);
-          renderPieChart(beer);
-          renderCombinedIngredients(beer);
+          triggerComponentSpotlight(beer, idx);
+          renderMainPieChart(beer);
         }
       });
-    }
-
-    function updateSliceInspector(beer) {
-      const slices = getRoundSlices(beer);
-      const totalPct = slices.reduce((acc, s) => acc + s.pct, 0) || 100;
-      const idx = Math.max(0, Math.min(slices.length - 1, state.sliceIdx || 0));
-      const sl = slices[idx];
-      const normPct = (sl.pct / totalPct) * 100;
-
-      const swatch = document.getElementById('inspector-swatch');
-      const title = document.getElementById('inspector-title');
-      const desc = document.getElementById('inspector-desc');
-      const meta = document.getElementById('inspector-meta');
-
-      if (swatch) swatch.style.backgroundColor = sl.color;
-      if (title) title.textContent = `${sl.ingredient} (${sl.role}):`;
-      if (desc) desc.textContent = sl.desc;
-      if (meta) {
-        const pctStr = `${normPct.toFixed(1)}%`;
-        meta.textContent = sl.unitKind === 'sensory' ? pctStr : `${pctStr} · ${formatQuantity(sl, state.batch)}`;
-      }
     }
 
     /* =========================================================================
-       5. PUZZLE MODES (CHOICE 2x2, COMPARE TWO PIES, TYPE GUESS, STYLE ATLAS)
+       5. CRYPTOGRAPHIC UNBIASED 2x2 CHOICE BUILDER (A/B/C/D NON-REPEATING SLOT)
        ========================================================================= */
 
-    function updateSensoryAndReveal(beer) {
-      const profileEl = document.getElementById('flavor-profile-text');
-      if (profileEl) profileEl.textContent = beer.profile;
-
-      const strip = document.getElementById('reveal-strip');
-      if (!strip) return;
-
-      if (state.solved || state.mode === 'atlas') {
-        strip.classList.remove('hidden');
-        strip.classList.add('flex');
-        const nameEl = document.getElementById('reveal-name');
-        const metaEl = document.getElementById('reveal-meta');
-        const specsEl = document.getElementById('reveal-specs');
-        if (nameEl) nameEl.textContent = beer.name;
-        if (metaEl) metaEl.textContent = `${beer.category} · ${beer.origin}`;
-        if (specsEl) specsEl.textContent = `${beer.abv} · ${beer.ibu} · ${beer.srm}`;
-      } else {
-        strip.classList.add('hidden');
-        strip.classList.remove('flex');
+    function getChoicesForRound(beer) {
+      const roundKey = `${state.pos}:${beer.id}`;
+      if (activeRoundLineup && activeRoundLineupKey === roundKey) {
+        return activeRoundLineup;
       }
-    }
 
-    function getChoicesForBeer(beer) {
-      const pool = BEER_CATALOG.filter((b) => b.name !== beer.name);
-      const seed = (state.pos + 1) * 41 + beer.num * 23;
-      const scored = pool.map((item, i) => ({
-        item,
-        score: ((seed + i * 2654435761) >>> 0) % 1000000
-      }));
-      scored.sort((a, b) => a.score - b.score);
-      const four = [beer, ...scored.slice(0, 3).map((x) => x.item)];
-      four.sort((a, b) => {
-        const sa = ((seed + a.num * 137) >>> 0) % 10000;
-        const sb = ((seed + b.num * 137) >>> 0) % 10000;
-        return sa - sb;
+      const targetIngs = new Set(beer.slices.map((s) => s.ingredient));
+      const scored = BEER_CATALOG.filter((b) => b.id !== beer.id).map((cand) => {
+        let overlap = 0;
+        cand.slices.forEach((s) => {
+          if (targetIngs.has(s.ingredient)) overlap++;
+        });
+        const sameCat = cand.category === beer.category ? 10 : 0;
+        return {
+          beer: cand,
+          similarity: sameCat + overlap * 3
+        };
       });
-      return four;
+
+      scored.sort((a, b) => b.similarity - a.similarity);
+      const closePool = scored.slice(0, 14);
+      const closePick = closePool[cryptoRandomInt(closePool.length)].beer;
+
+      const contrastingPool = BEER_CATALOG.filter(
+        (b) => b.id !== beer.id && b.id !== closePick.id && b.category !== beer.category
+      );
+      const shuffledContrast = cryptoShuffle(contrastingPool);
+      const contrast1 = shuffledContrast[0] || scored[scored.length - 1].beer;
+      const contrast2 =
+        shuffledContrast.find((b) => b.id !== contrast1.id && b.category !== contrast1.category) ||
+        shuffledContrast[1] ||
+        scored[scored.length - 2].beer;
+
+      // Unbiased cryptographic Fisher-Yates shuffle across all 4 slots (A, B, C, D)
+      let lineup = cryptoShuffle([beer, closePick, contrast1, contrast2]);
+
+      // Avoid repeating the exact same winning button slot (A/B/C/D) consecutively
+      let winIdx = lineup.findIndex((item) => item.id === beer.id);
+      if (winIdx === lastCorrectSlotIndex && lineup.length === 4) {
+        const altSlots = [0, 1, 2, 3].filter((idx) => idx !== lastCorrectSlotIndex);
+        const swapWith = altSlots[cryptoRandomInt(altSlots.length)];
+        [lineup[winIdx], lineup[swapWith]] = [lineup[swapWith], lineup[winIdx]];
+        winIdx = swapWith;
+      }
+
+      lastCorrectSlotIndex = winIdx;
+      activeRoundLineup = lineup;
+      activeRoundLineupKey = roundKey;
+      return lineup;
     }
 
     function getCompareFoil(beer) {
-      const differentCat = BEER_CATALOG.filter((b) => b.name !== beer.name && b.category !== beer.category);
-      const pool = differentCat.length > 0 ? differentCat : BEER_CATALOG.filter((b) => b.name !== beer.name);
-      const pickIdx = ((state.pos * 37 + beer.num * 13) >>> 0) % pool.length;
-      return pool[pickIdx];
+      const otherCats = BEER_CATALOG.filter((b) => b.id !== beer.id && b.category !== beer.category);
+      const pool = otherCats.length > 0 ? otherCats : BEER_CATALOG.filter((b) => b.id !== beer.id);
+      return pool[cryptoRandomInt(pool.length)];
     }
 
-    function evaluateAnswer(guess, beer) {
-      if (state.solved) return;
-      const ok = guess.trim().toLowerCase() === beer.name.trim().toLowerCase();
-      const box = document.getElementById('feedback-box');
-      const txt = document.getElementById('feedback-text');
+    /* =========================================================================
+       6. PUZZLE EVALUATION & RENDERING (ZERO PRE-ANSWER SPOILERS)
+       ========================================================================= */
 
-      if (ok) {
+    function updateRevealAndSensory(beer) {
+      const sensoryEl = document.getElementById('sensory-profile-text');
+      if (sensoryEl) sensoryEl.textContent = beer.sensoryProfile;
+
+      const banner = document.getElementById('reveal-banner');
+      if (!banner) return;
+
+      if (state.solved || state.mode === 'atlas') {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        document.getElementById('reveal-beer-name').textContent = beer.name;
+        document.getElementById('reveal-beer-meta').textContent = `${beer.category} · ${beer.origin}`;
+        document.getElementById('reveal-beer-specs').textContent = `${beer.abv} · ${beer.ibu} · ${beer.srm}`;
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    }
+
+    function evaluateAnswer(guessText, beer) {
+      if (state.solved) return;
+      const normalizedGuess = guessText.trim().toLowerCase();
+      const normalizedTarget = beer.name.trim().toLowerCase();
+      const isMatch = normalizedGuess === normalizedTarget;
+
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const feedbackMsg = document.getElementById('feedback-msg');
+
+      if (isMatch) {
         state.solved = true;
-        const pts = state.hint ? 60 : 100;
-        state.score += pts;
+        const gained = state.hintUsed ? 60 : 100;
+        state.score += gained;
+        state.streak += 1;
         saveState();
-        updateScoreText();
-        updateSensoryAndReveal(beer);
-        if (box && txt) {
-          box.className = 'px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 fade-slide';
-          txt.textContent = `${beer.name} — Correct (+${pts})`;
-          box.classList.remove('hidden');
+        updateScoreAndStreak();
+        updateRevealAndSensory(beer);
+
+        if (feedbackBanner && feedbackMsg) {
+          feedbackBanner.className =
+            'px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 fade-slide';
+          feedbackMsg.textContent = `${beer.name} — Correct (+${gained})`;
+          feedbackBanner.classList.remove('hidden');
         }
       } else {
+        state.streak = 0;
         state.score = Math.max(0, state.score - 15);
         saveState();
-        updateScoreText();
-        if (box && txt) {
-          box.className = 'px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs sm:text-sm font-medium flex items-center justify-between gap-2 fade-slide';
-          txt.textContent = 'Not a match — compare the grain, hop, and adjunct shares.';
-          box.classList.remove('hidden');
+        updateScoreAndStreak();
+
+        if (feedbackBanner && feedbackMsg) {
+          feedbackBanner.className =
+            'px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs sm:text-sm font-medium flex items-center justify-between gap-2 fade-slide';
+          feedbackMsg.textContent = 'Not a match — inspect the malt, hop, and fermentation shares.';
+          feedbackBanner.classList.remove('hidden');
         }
       }
     }
 
-    function renderCompareStage(beer) {
+    function renderCompareView(beer) {
       const foil = getCompareFoil(beer);
-      const targetOnLeft = ((state.pos + beer.num) % 2) === 0;
-      const leftBeer = targetOnLeft ? beer : foil;
-      const rightBeer = targetOnLeft ? foil : beer;
+      const targetFirst = cryptoRandomInt(2) === 0;
+      const beerA = targetFirst ? beer : foil;
+      const beerB = targetFirst ? foil : beer;
 
-      drawPieIntoSvg(document.getElementById('compare-svg-a'), getRoundSlices(leftBeer), { compact: true });
-      drawPieIntoSvg(document.getElementById('compare-svg-b'), getRoundSlices(rightBeer), { compact: true });
+      drawPieIntoSvg(document.getElementById('compare-svg-a'), getRoundSlices(beerA), { compact: true, selectedIdx: null });
+      drawPieIntoSvg(document.getElementById('compare-svg-b'), getRoundSlices(beerB), { compact: true, selectedIdx: null });
 
-      const lblA = document.getElementById('compare-label-a');
-      const lblB = document.getElementById('compare-label-b');
-      if (lblA) lblA.textContent = state.solved ? leftBeer.name : 'Select Chart 1';
-      if (lblB) lblB.textContent = state.solved ? rightBeer.name : 'Select Chart 2';
+      const capA = document.getElementById('compare-caption-a');
+      const capB = document.getElementById('compare-caption-b');
+      if (capA) capA.textContent = state.solved ? beerA.name : 'Select Chart 1';
+      if (capB) capB.textContent = state.solved ? beerB.name : 'Select Chart 2';
 
-      const btnA = document.getElementById('compare-pick-a');
-      const btnB = document.getElementById('compare-pick-b');
+      const btnA = document.getElementById('btn-compare-a');
+      const btnB = document.getElementById('btn-compare-b');
+
       if (btnA) {
         btnA.onclick = () => {
           if (state.solved) {
-            if (leftBeer.name === beer.name) goNext();
+            if (beerA.id === beer.id) goNextEntry();
             return;
           }
-          evaluateAnswer(leftBeer.name, beer);
+          evaluateAnswer(beerA.name, beer);
+          if (state.solved) {
+            if (capA) capA.textContent = beerA.name;
+            if (capB) capB.textContent = beerB.name;
+          }
         };
       }
+
       if (btnB) {
         btnB.onclick = () => {
           if (state.solved) {
-            if (rightBeer.name === beer.name) goNext();
+            if (beerB.id === beer.id) goNextEntry();
             return;
           }
-          evaluateAnswer(rightBeer.name, beer);
+          evaluateAnswer(beerB.name, beer);
+          if (state.solved) {
+            if (capA) capA.textContent = beerA.name;
+            if (capB) capB.textContent = beerB.name;
+          }
         };
       }
     }
 
-    function renderPuzzle(beer) {
-      const heading = document.getElementById('puzzle-heading');
-      const grid = document.getElementById('grid-choices');
-      const form = document.getElementById('type-form');
-      const hintBanner = document.getElementById('hint-banner');
-      const feedbackBox = document.getElementById('feedback-box');
+    function renderAnswerCard(beer) {
+      const titleEl = document.getElementById('puzzle-prompt-title');
+      const gridEl = document.getElementById('mcq-grid');
+      const formEl = document.getElementById('type-guess-form');
+      const hintEl = document.getElementById('hint-box');
+      const feedbackEl = document.getElementById('feedback-banner');
 
       if (!state.solved) {
-        feedbackBox?.classList.add('hidden');
+        feedbackEl?.classList.add('hidden');
       }
 
-      if (state.hint && hintBanner) {
-        hintBanner.textContent = `Hint: ${beer.category} style from ${beer.origin}.`;
-        hintBanner.classList.remove('hidden');
+      if (state.hintUsed && hintEl) {
+        hintEl.textContent = `Hint: ${beer.category} family · ${beer.origin}.`;
+        hintEl.classList.remove('hidden');
       } else {
-        hintBanner?.classList.add('hidden');
+        hintEl?.classList.add('hidden');
       }
 
       if (state.mode === 'mcq') {
-        if (heading) heading.textContent = 'Identify the beer style';
-        grid?.classList.remove('hidden');
-        grid?.classList.add('grid-2x2');
-        form?.classList.add('hidden');
+        if (titleEl) titleEl.textContent = 'Identify the beer style';
+        gridEl?.classList.remove('hidden');
+        gridEl?.classList.add('grid-2x2');
+        formEl?.classList.add('hidden');
 
-        if (grid) {
-          grid.innerHTML = '';
+        if (gridEl) {
+          gridEl.innerHTML = '';
           const letters = ['A', 'B', 'C', 'D'];
-          const choices = getChoicesForBeer(beer);
+          const choices = getChoicesForRound(beer);
 
           choices.forEach((choice, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className =
-              'w-full text-left px-3 py-2.5 rounded-xl warm-pill hover:brightness-115 active:scale-[0.99] transition flex items-center gap-2.5 min-h-[54px]';
+              'w-full text-left px-2.5 py-2 rounded-xl surface-pill hover:brightness-115 active:scale-[0.99] transition flex items-center gap-2 min-h-[46px]';
 
-            const isCorrect = choice.name === beer.name;
+            const isCorrect = choice.id === beer.id;
             if (state.solved && isCorrect) {
               btn.classList.add('!border-emerald-400', '!bg-emerald-500/20');
             }
 
             btn.innerHTML = `
-              <span class="w-8 h-8 rounded-lg letter-box font-mono text-xs font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
-              <span class="text-xs sm:text-sm font-semibold leading-tight break-words">${escapeText(choice.name)}</span>
+              <span class="w-6 h-6 rounded-lg surface-card font-mono text-[11px] font-bold flex items-center justify-center shrink-0 opacity-80">${letters[idx]}</span>
+              <span class="text-[11px] sm:text-xs font-semibold leading-tight break-words">${escapeHtml(choice.name)}</span>
             `;
 
             btn.addEventListener('click', () => {
               if (state.solved) {
-                if (isCorrect) goNext();
+                if (isCorrect) goNextEntry();
                 return;
               }
               if (isCorrect) {
@@ -1446,205 +1721,374 @@
               }
             });
 
-            grid.appendChild(btn);
+            gridEl.appendChild(btn);
           });
         }
-      } else if (state.mode === 'compare') {
-        if (heading) heading.textContent = 'Compare Two Pies — Pick the matching composition';
-        grid?.classList.add('hidden');
-        form?.classList.add('hidden');
-        renderCompareStage(beer);
       } else if (state.mode === 'type') {
-        if (heading) heading.textContent = 'Type the beer style';
-        grid?.classList.add('hidden');
-        form?.classList.remove('hidden');
-        const input = document.getElementById('type-input');
-        if (input && !state.solved) input.value = '';
+        if (titleEl) titleEl.textContent = 'Type the beer style name';
+        gridEl?.classList.add('hidden');
+        formEl?.classList.remove('hidden');
+        if (!state.solved) clearTypingInput();
+      } else if (state.mode === 'compare') {
+        if (titleEl) titleEl.textContent = 'Which chart matches the Tasting & Flavor Profile below?';
+        gridEl?.classList.add('hidden');
+        formEl?.classList.add('hidden');
+        renderCompareView(beer);
       }
     }
 
-    function renderAtlas(beer) {
-      const sel = document.getElementById('atlas-cat-select');
-      const cats = ['All', ...new Set(BEER_CATALOG.map((b) => b.category))];
+    /* =========================================================================
+       7. ALPHABETICAL STYLE ATLAS (A-Z) & DISMISSIBLE DETAIL MODAL CARD
+       ========================================================================= */
 
-      if (sel && sel.options.length <= 1) {
-        sel.innerHTML = '';
-        cats.forEach((c) => {
-          const op = document.createElement('option');
-          op.value = c;
-          op.textContent = c === 'All' ? 'All Categories (300)' : c;
-          sel.appendChild(op);
-        });
-      }
-      if (sel) sel.value = state.atlasCat;
-
-      const batchTag = document.getElementById('atlas-batch-tag');
-      if (batchTag) batchTag.textContent = `x${state.batch}`;
-
+    function getFilteredAtlasStyles() {
       const q = (state.atlasSearch || '').trim().toLowerCase();
-      const filtered = BEER_CATALOG.filter((b) => {
-        const catMatch = state.atlasCat === 'All' || b.category === state.atlasCat;
-        if (!catMatch) return false;
+      return BEER_CATALOG.filter((b) => {
+        const catOk = state.categoryFilter === 'All' || b.category === state.categoryFilter;
+        if (!catOk) return false;
         if (!q) return true;
         return (
           b.name.toLowerCase().includes(q) ||
           b.category.toLowerCase().includes(q) ||
-          b.profile.toLowerCase().includes(q) ||
-          b.slices.some((s) => s.ingredient.toLowerCase().includes(q))
+          b.origin.toLowerCase().includes(q) ||
+          b.sensoryProfile.toLowerCase().includes(q) ||
+          b.slices.some((s) => s.ingredient.toLowerCase().includes(q) || s.role.toLowerCase().includes(q))
         );
       });
+    }
 
+    function openAtlasDetailModal(beerId) {
+      const beer = BEER_CATALOG.find((b) => b.id === beerId) || BEER_CATALOG[0];
+      if (!beer) return;
+      atlasModalBeerId = beer.id;
+
+      const deck = getActiveDeckIndices();
+      const posInDeck = deck.findIndex((idx) => BEER_CATALOG[idx]?.id === beer.id);
+      if (posInDeck >= 0) {
+        state.pos = posInDeck;
+        state.sliceIdx = null;
+        resetActiveRoundCache();
+        hideSpotlightToastImmediate();
+        saveState();
+      }
+
+      document.getElementById('modal-alpha-rank').textContent = `#${beer.alphaIndex}`;
+      document.getElementById('modal-category-badge').textContent = beer.category;
+      document.getElementById('modal-style-title').textContent = beer.name;
+      document.getElementById('modal-origin-text').textContent = `Region & Tradition: ${beer.origin}`;
+      document.getElementById('modal-abv').textContent = beer.abv;
+      document.getElementById('modal-ibu').textContent = beer.ibu;
+      document.getElementById('modal-srm').textContent = beer.srm;
+      document.getElementById('modal-sensory-text').textContent = beer.sensoryProfile;
+      document.getElementById('modal-brewing-text').textContent = beer.brewingNotes;
+
+      const liters = state.batchScale * 20;
+      document.getElementById('modal-batch-volume').textContent = `${liters} L Batch (x${state.batchScale})`;
+
+      drawPieIntoSvg(document.getElementById('modal-pie-svg'), beer.slices, {
+        compact: true,
+        selectedIdx: null
+      });
+
+      const listEl = document.getElementById('modal-components-list');
+      if (listEl) {
+        const totalPct = beer.slices.reduce((acc, s) => acc + s.pct, 0) || 100;
+        listEl.innerHTML = '';
+        beer.slices.forEach((s) => {
+          const share = (s.pct / totalPct) * 100;
+          const tier = getContributionTier(share);
+          const row = document.createElement('div');
+          row.className = 'px-3 py-2 rounded-xl surface-pill flex flex-col gap-0.5 text-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-xs shrink-0" style="background:${s.color}"></span>
+                <span class="font-bold truncate">${escapeHtml(s.ingredient)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0 font-mono">
+                <span class="px-1.5 py-0.5 rounded surface-card text-[10px] font-semibold opacity-90">${tier}</span>
+                <span class="font-extrabold" style="color: var(--accent-bright);">${share.toFixed(1)}%</span>
+              </div>
+            </div>
+            <div class="text-[11px] opacity-80 pl-4">${escapeHtml(s.role)} — ${escapeHtml(s.desc)}</div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+
+      const backdrop = document.getElementById('atlas-modal-backdrop');
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+        });
+      }
+
+      renderAll();
+    }
+
+    function stepAtlasModal(delta) {
+      if (!atlasModalBeerId) return;
+      const list = getFilteredAtlasStyles();
+      if (list.length === 0) return;
+      const curIdx = list.findIndex((b) => b.id === atlasModalBeerId);
+      const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + list.length) % list.length;
+      openAtlasDetailModal(list[nextIdx].id);
+    }
+
+    function closeAtlasModal() {
+      atlasModalBeerId = null;
+      const backdrop = document.getElementById('atlas-modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('opacity-0');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 180);
+    }
+
+    function renderStyleAtlas(activeBeer) {
+      const filtered = getFilteredAtlasStyles();
       const perPage = 20;
-      const pages = Math.max(1, Math.ceil(filtered.length / perPage));
-      state.atlasPage = Math.max(1, Math.min(pages, state.atlasPage));
-      const pageSlice = filtered.slice((state.atlasPage - 1) * perPage, state.atlasPage * perPage);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      state.atlasPage = Math.max(1, Math.min(totalPages, state.atlasPage));
 
-      const totalLabel = document.getElementById('atlas-total-label');
-      const pageText = document.getElementById('atlas-page-text');
-      if (totalLabel) totalLabel.textContent = `${filtered.length} styles`;
-      if (pageText) pageText.textContent = `${state.atlasPage} / ${pages}`;
+      const startIdx = (state.atlasPage - 1) * perPage;
+      const pageItems = filtered.slice(startIdx, startIdx + perPage);
 
-      const grid = document.getElementById('atlas-grid');
+      document.getElementById('atlas-count-pill').textContent = `${filtered.length} styles`;
+      document.getElementById('atlas-range-text').textContent =
+        filtered.length > 0 ? `Showing ${startIdx + 1}–${startIdx + pageItems.length} of ${filtered.length}` : 'No matching styles';
+      document.getElementById('atlas-page-indicator').textContent = `${state.atlasPage} / ${totalPages}`;
+
+      const prevBtn = document.getElementById('btn-atlas-page-prev');
+      const nextBtn = document.getElementById('btn-atlas-page-next');
+      if (prevBtn) prevBtn.disabled = state.atlasPage <= 1;
+      if (nextBtn) nextBtn.disabled = state.atlasPage >= totalPages;
+
+      const grid = document.getElementById('atlas-list-grid');
       if (grid) {
         grid.innerHTML = '';
-        pageSlice.forEach((b) => {
-          const isCurrent = b.name === beer.name;
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = `text-left p-2.5 rounded-xl border transition ${
-            isCurrent ? 'bg-amber-500/15 border-amber-500/60' : 'warm-pill hover:brightness-115'
+        pageItems.forEach((b) => {
+          const isCurrent = b.id === activeBeer.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left p-2 rounded-xl border transition flex items-center justify-between gap-2 ${
+            isCurrent ? 'bg-amber-500/15 border-amber-500/60' : 'surface-pill hover:brightness-115'
           }`;
-          card.innerHTML = `
-            <div class="text-xs sm:text-sm font-bold truncate">#${b.num} ${escapeText(b.name)}</div>
-            <div class="text-[11px] opacity-70 truncate">${escapeText(b.category)} · ${escapeText(b.abv)}</div>
+          btn.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-[11px] sm:text-xs font-bold truncate">#${b.alphaIndex} ${escapeHtml(b.name)}</div>
+              <div class="text-[10px] opacity-70 truncate">${escapeHtml(b.category)} &middot; ${escapeHtml(b.abv)}</div>
+            </div>
+            <span class="text-[10px] font-mono shrink-0 opacity-75">Card &rsaquo;</span>
           `;
-          card.addEventListener('click', () => {
-            const idx = state.order.findIndex((i) => BEER_CATALOG[i]?.name === b.name);
-            if (idx >= 0) state.pos = idx;
-            state.sliceIdx = 0;
-            saveState();
-            renderAll();
+          btn.addEventListener('click', () => {
+            openAtlasDetailModal(b.id);
           });
-          grid.appendChild(card);
+          grid.appendChild(btn);
         });
       }
     }
 
     /* =========================================================================
-       6. NAVIGATION, DRAWER & RENDER SYNC
+       8. SCOPED NAVIGATION, CATEGORY SYNC, THEME & FULL UI SYNCHRONIZATION
        ========================================================================= */
 
-    function goNext() {
-      state.pos = (state.pos + 1) % BEER_CATALOG.length;
-      state.sliceIdx = 0;
+    function goNextEntry() {
+      const deck = getActiveDeckIndices();
+      state.pos = (state.pos + 1) % deck.length;
+      state.sliceIdx = null;
       state.solved = false;
-      state.hint = false;
+      state.hintUsed = false;
+      resetActiveRoundCache();
+      hideSpotlightToastImmediate();
+      clearTypingInput();
       saveState();
       renderAll();
     }
 
-    function goPrev() {
-      state.pos = (state.pos - 1 + BEER_CATALOG.length) % BEER_CATALOG.length;
-      state.sliceIdx = 0;
+    function goPrevEntry() {
+      const deck = getActiveDeckIndices();
+      state.pos = (state.pos - 1 + deck.length) % deck.length;
+      state.sliceIdx = null;
       state.solved = false;
-      state.hint = false;
+      state.hintUsed = false;
+      resetActiveRoundCache();
+      hideSpotlightToastImmediate();
+      clearTypingInput();
       saveState();
       renderAll();
     }
 
-    function randomizeDeck() {
-      state.order = shuffledIndices();
+    function shuffleNewDeck() {
+      state.order = buildShuffledOrder();
       state.pos = 0;
-      state.sliceIdx = 0;
+      state.sliceIdx = null;
       state.solved = false;
-      state.hint = false;
+      state.hintUsed = false;
+      resetActiveRoundCache();
+      hideSpotlightToastImmediate();
+      clearTypingInput();
       saveState();
       renderAll();
     }
 
-    function updateScoreText() {
-      const el = document.getElementById('score-readout');
-      if (el) el.textContent = `Score: ${state.score}`;
+    function setMode(newMode) {
+      if (!['mcq', 'type', 'compare', 'atlas'].includes(newMode)) return;
+      state.mode = newMode;
+      state.sliceIdx = null;
+      state.solved = false;
+      state.hintUsed = false;
+      resetActiveRoundCache();
+      hideSpotlightToastImmediate();
+      clearTypingInput();
+      saveState();
+      renderAll();
+      if (newMode === 'atlas') {
+        document.getElementById('atlas-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
-    function syncChrome() {
-      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    function setCategoryFilter(newCat) {
+      state.categoryFilter = newCat;
+      state.pos = 0;
+      state.atlasPage = 1;
+      state.sliceIdx = null;
+      state.solved = false;
+      state.hintUsed = false;
+      resetActiveRoundCache();
+      hideSpotlightToastImmediate();
+      clearTypingInput();
+      saveState();
+      renderAll();
+    }
 
-      const counter = `${state.pos + 1} / ${BEER_CATALOG.length}`;
-      const topCounter = document.getElementById('top-counter');
-      const navCounter = document.getElementById('nav-counter');
-      const topBatch = document.getElementById('top-batch');
-      const menuBatch = document.getElementById('menu-batch-val');
+    function setBatchScale(scale) {
+      if (!BATCH_SCALES.includes(scale)) return;
+      state.batchScale = scale;
+      saveState();
+      renderAll();
+      if (atlasModalBeerId) {
+        openAtlasDetailModal(atlasModalBeerId);
+      }
+    }
 
-      if (topCounter) topCounter.textContent = counter;
-      if (navCounter) navCounter.textContent = counter;
-      if (topBatch) topBatch.textContent = `x${state.batch}`;
-      if (menuBatch) menuBatch.textContent = `x${state.batch}`;
+    function updateScoreAndStreak() {
+      const scoreEl = document.getElementById('score-val');
+      const streakEl = document.getElementById('streak-val');
+      if (scoreEl) scoreEl.textContent = String(state.score);
+      if (streakEl) streakEl.textContent = String(state.streak);
+    }
 
-      updateScoreText();
+    function populateCategoryDropdowns() {
+      const atlasSelect = document.getElementById('atlas-category-select');
+      const drawerSelect = document.getElementById('drawer-category-select');
 
-      document.querySelectorAll('.batch-btn').forEach((btn) => {
-        const val = Number(btn.getAttribute('data-batch'));
-        const active = val === state.batch;
-        btn.style.backgroundColor = active ? 'var(--accent-amber)' : '';
-        btn.style.color = active ? '#ffffff' : '';
+      [atlasSelect, drawerSelect].forEach((sel) => {
+        if (!sel) return;
+        sel.innerHTML = '';
+        const allOpt = document.createElement('option');
+        allOpt.value = 'All';
+        allOpt.textContent = `All Categories (${BEER_CATALOG.length})`;
+        sel.appendChild(allOpt);
+
+        CATEGORIES.forEach((cat) => {
+          const count = BEER_CATALOG.filter((b) => b.category === cat).length;
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = `${cat} (${count})`;
+          sel.appendChild(opt);
+        });
+
+        sel.value = state.categoryFilter;
       });
+    }
 
-      const markBtn = (id, active) => {
-        const el = document.getElementById(id);
+    function syncChromeAndControls() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+
+      const deck = getActiveDeckIndices();
+      const modeBadges = { mcq: 'MCQ', type: 'TYPE', compare: 'COMPARE', atlas: 'ATLAS' };
+      const countText = `${state.pos + 1} / ${deck.length}`;
+
+      document.getElementById('top-status-count').textContent = countText;
+      document.getElementById('top-status-mode').textContent = modeBadges[state.mode] || 'MCQ';
+      document.getElementById('nav-round-indicator').textContent = countText;
+      document.getElementById('btn-scale-cycle').textContent = `x${state.batchScale}`;
+      document.getElementById('drawer-volume-caption').textContent = `x${state.batchScale} = ${state.batchScale * 20} L Batch`;
+
+      updateScoreAndStreak();
+      populateCategoryDropdowns();
+
+      const highlightBtn = (el, active) => {
         if (!el) return;
-        el.style.backgroundColor = active ? 'var(--accent-amber)' : '';
+        el.style.backgroundColor = active ? 'var(--accent-primary)' : '';
         el.style.color = active ? '#ffffff' : '';
       };
 
-      markBtn('menu-mode-mcq', state.mode === 'mcq');
-      markBtn('menu-mode-type', state.mode === 'type');
-      markBtn('menu-mode-atlas', state.mode === 'atlas');
-      markBtn('menu-theme-dark', state.theme === 'dark');
-      markBtn('menu-theme-light', state.theme === 'light');
+      highlightBtn(document.getElementById('drawer-mode-mcq'), state.mode === 'mcq');
+      highlightBtn(document.getElementById('drawer-mode-type'), state.mode === 'type');
+      highlightBtn(document.getElementById('drawer-mode-compare'), state.mode === 'compare');
+      highlightBtn(document.getElementById('drawer-mode-atlas'), state.mode === 'atlas');
+
+      document.querySelectorAll('.drawer-scale-btn').forEach((btn) => {
+        highlightBtn(btn, Number(btn.dataset.scale) === state.batchScale);
+      });
+
+      document.querySelectorAll('.drawer-theme-btn').forEach((btn) => {
+        highlightBtn(btn, btn.dataset.themeChoice === state.theme);
+      });
     }
 
     function renderAll() {
-      syncChrome();
+      syncChromeAndControls();
       const beer = currentBeer();
-      const slices = getRoundSlices(beer);
-      if (state.sliceIdx < 0 || state.sliceIdx >= slices.length) {
-        state.sliceIdx = 0;
-      }
 
-      const puzzleSec = document.getElementById('puzzle-section');
+      const singleWell = document.getElementById('single-chart-well');
+      const compareWell = document.getElementById('compare-chart-well');
+      const answerSec = document.getElementById('answer-section');
+      const lastCompSec = document.getElementById('last-component-section');
       const atlasSec = document.getElementById('atlas-section');
-      const singleFrame = document.getElementById('single-chart-frame');
-      const compareFrame = document.getElementById('compare-chart-frame');
 
       const isCompare = state.mode === 'compare';
-      if (singleFrame && compareFrame) {
-        singleFrame.classList.toggle('hidden', isCompare);
-        compareFrame.classList.toggle('hidden', !isCompare);
-        compareFrame.classList.toggle('flex', isCompare);
+      const isAtlas = state.mode === 'atlas';
+
+      if (singleWell && compareWell) {
+        singleWell.classList.toggle('hidden', isCompare);
+        compareWell.classList.toggle('hidden', !isCompare);
+        compareWell.classList.toggle('flex', isCompare);
       }
 
-      if (state.mode === 'atlas') {
-        puzzleSec?.classList.add('hidden');
-        atlasSec?.classList.remove('hidden');
-        atlasSec?.classList.add('flex');
-        renderAtlas(beer);
-      } else {
-        atlasSec?.classList.add('hidden');
-        atlasSec?.classList.remove('flex');
-        puzzleSec?.classList.remove('hidden');
-        renderPuzzle(beer);
+      if (answerSec) {
+        answerSec.classList.toggle('hidden', isAtlas);
       }
 
-      updateSensoryAndReveal(beer);
+      if (lastCompSec) {
+        lastCompSec.classList.toggle('hidden', isCompare);
+      }
+
+      if (atlasSec) {
+        atlasSec.classList.toggle('hidden', !isAtlas);
+        atlasSec.classList.toggle('flex', isAtlas);
+      }
+
+      updateRevealAndSensory(beer);
+
+      if (!isAtlas) {
+        renderAnswerCard(beer);
+      }
+
       if (!isCompare) {
-        renderPieChart(beer);
-        renderCombinedIngredients(beer);
+        renderMainPieChart(beer);
+        renderLastSelectedComponentCard(beer);
       }
-      updateSliceInspector(beer);
+
+      if (isAtlas) {
+        renderStyleAtlas(beer);
+      }
     }
 
-    function setDrawer(open) {
+    function setMenuDrawer(open) {
       const scrim = document.getElementById('drawer-scrim');
       const panel = document.getElementById('drawer-panel');
       if (!scrim || !panel) return;
@@ -1661,114 +2105,166 @@
       }
     }
 
-    function bindAll() {
-      document.getElementById('btn-prev')?.addEventListener('click', goPrev);
-      document.getElementById('btn-next')?.addEventListener('click', goNext);
-      document.getElementById('btn-feedback-next')?.addEventListener('click', goNext);
-      document.getElementById('btn-randomize')?.addEventListener('click', randomizeDeck);
+    function bindAllEvents() {
+      // Scoped top entry Prev / Next (Always steps active beer entry 1 / 300)
+      document.getElementById('btn-entry-prev')?.addEventListener('click', goPrevEntry);
+      document.getElementById('btn-entry-next')?.addEventListener('click', goNextEntry);
+      document.getElementById('btn-feedback-next')?.addEventListener('click', goNextEntry);
+      document.getElementById('btn-shuffle-deck')?.addEventListener('click', shuffleNewDeck);
 
-      document.getElementById('btn-theme')?.addEventListener('click', () => {
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      // Batch scale quick pill
+      document.getElementById('btn-scale-cycle')?.addEventListener('click', () => {
+        const nextScale = BATCH_SCALES[(BATCH_SCALES.indexOf(state.batchScale) + 1) % BATCH_SCALES.length];
+        setBatchScale(nextScale);
+      });
+
+      // Header quick buttons
+      document.getElementById('btn-quick-theme')?.addEventListener('click', () => {
+        const themes = ['espresso', 'parchment', 'slate'];
+        state.theme = themes[(themes.indexOf(state.theme) + 1) % themes.length];
         saveState();
         renderAll();
       });
 
-      document.getElementById('btn-view-cycle')?.addEventListener('click', () => {
-        const order = ['mcq', 'compare', 'type', 'atlas'];
-        state.mode = order[(order.indexOf(state.mode) + 1) % order.length];
-        saveState();
-        renderAll();
+      document.getElementById('btn-quick-atlas')?.addEventListener('click', () => {
+        if (state.mode === 'atlas') {
+          setMode('mcq');
+        } else {
+          setMode('atlas');
+        }
       });
 
-      document.getElementById('btn-drawer-open')?.addEventListener('click', () => setDrawer(true));
-      document.getElementById('btn-drawer-close')?.addEventListener('click', () => setDrawer(false));
-      document.getElementById('drawer-scrim')?.addEventListener('click', () => setDrawer(false));
+      // Menu drawer open/close
+      document.getElementById('btn-menu-open')?.addEventListener('click', () => setMenuDrawer(true));
+      document.getElementById('btn-menu-close')?.addEventListener('click', () => setMenuDrawer(false));
+      document.getElementById('drawer-scrim')?.addEventListener('click', () => setMenuDrawer(false));
 
+      // Hint & Type Guess submit
       document.getElementById('btn-hint')?.addEventListener('click', () => {
-        if (state.solved || state.hint) return;
-        state.hint = true;
+        if (state.solved || state.hintUsed) return;
+        state.hintUsed = true;
         saveState();
-        renderPuzzle(currentBeer());
+        renderAnswerCard(currentBeer());
       });
 
-      document.getElementById('type-form')?.addEventListener('submit', (e) => {
+      document.getElementById('type-guess-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const inp = document.getElementById('type-input');
+        const inp = document.getElementById('type-guess-input');
         const val = inp?.value || '';
         if (!val.trim()) return;
         evaluateAnswer(val, currentBeer());
       });
 
-      ['mcq', 'compare', 'type', 'atlas'].forEach((m) => {
-        document.getElementById(`menu-mode-${m}`)?.addEventListener('click', () => {
-          state.mode = m;
-          saveState();
-          setDrawer(false);
-          renderAll();
+      // Drawer mode buttons
+      ['mcq', 'type', 'compare', 'atlas'].forEach((m) => {
+        document.getElementById(`drawer-mode-${m}`)?.addEventListener('click', () => {
+          setMenuDrawer(false);
+          setMode(m);
         });
       });
 
-      document.querySelectorAll('.batch-btn').forEach((btn) => {
+      // Synchronized category dropdowns
+      document.getElementById('atlas-category-select')?.addEventListener('change', (e) => {
+        setCategoryFilter(e.target.value || 'All');
+      });
+      document.getElementById('drawer-category-select')?.addEventListener('change', (e) => {
+        setCategoryFilter(e.target.value || 'All');
+      });
+
+      // Drawer batch scale buttons
+      document.querySelectorAll('.drawer-scale-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.batch = Number(btn.getAttribute('data-batch')) || 1;
-          saveState();
-          renderAll();
+          setBatchScale(Number(btn.dataset.scale));
         });
       });
 
-      document.getElementById('menu-theme-dark')?.addEventListener('click', () => {
-        state.theme = 'dark';
-        saveState();
-        renderAll();
-      });
-      document.getElementById('menu-theme-light')?.addEventListener('click', () => {
-        state.theme = 'light';
-        saveState();
-        renderAll();
+      // Drawer theme buttons
+      document.querySelectorAll('.drawer-theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.dataset.themeChoice;
+          if (['espresso', 'parchment', 'slate'].includes(chosen)) {
+            state.theme = chosen;
+            saveState();
+            renderAll();
+          }
+        });
       });
 
+      // Reset score / progress
+      document.getElementById('btn-reset-progress')?.addEventListener('click', () => {
+        state.score = 0;
+        state.streak = 0;
+        state.categoryFilter = 'All';
+        state.atlasSearch = '';
+        state.atlasPage = 1;
+        const searchInp = document.getElementById('atlas-search-input');
+        if (searchInp) searchInp.value = '';
+        setMenuDrawer(false);
+        shuffleNewDeck();
+      });
+
+      // Scoped Style Atlas search & list pagination
       document.getElementById('atlas-search-input')?.addEventListener('input', (e) => {
         state.atlasSearch = e.target.value || '';
         state.atlasPage = 1;
+        state.sliceIdx = null;
+        hideSpotlightToastImmediate();
         saveState();
-        renderAtlas(currentBeer());
+        renderLastSelectedComponentCard(currentBeer());
+        renderStyleAtlas(currentBeer());
       });
 
-      document.getElementById('atlas-cat-select')?.addEventListener('change', (e) => {
-        state.atlasCat = e.target.value || 'All';
-        state.atlasPage = 1;
-        saveState();
-        renderAtlas(currentBeer());
-      });
-
-      document.getElementById('atlas-prev')?.addEventListener('click', () => {
+      document.getElementById('btn-atlas-page-prev')?.addEventListener('click', () => {
         state.atlasPage = Math.max(1, state.atlasPage - 1);
+        state.sliceIdx = null;
+        hideSpotlightToastImmediate();
         saveState();
-        renderAtlas(currentBeer());
+        renderLastSelectedComponentCard(currentBeer());
+        renderStyleAtlas(currentBeer());
       });
 
-      document.getElementById('atlas-next')?.addEventListener('click', () => {
+      document.getElementById('btn-atlas-page-next')?.addEventListener('click', () => {
         state.atlasPage += 1;
+        state.sliceIdx = null;
+        hideSpotlightToastImmediate();
         saveState();
-        renderAtlas(currentBeer());
+        renderLastSelectedComponentCard(currentBeer());
+        renderStyleAtlas(currentBeer());
+      });
+
+      // Style Atlas detail modal controls
+      document.getElementById('btn-modal-close-x')?.addEventListener('click', closeAtlasModal);
+      document.getElementById('btn-modal-close-done')?.addEventListener('click', closeAtlasModal);
+      document.getElementById('atlas-modal-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'atlas-modal-backdrop') {
+          closeAtlasModal();
+        }
+      });
+      document.getElementById('btn-modal-prev')?.addEventListener('click', () => stepAtlasModal(-1));
+      document.getElementById('btn-modal-next')?.addEventListener('click', () => stepAtlasModal(1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && atlasModalBeerId) {
+          closeAtlasModal();
+        }
       });
 
       window.addEventListener('resize', () => {
         if (state.mode === 'compare') {
-          renderCompareStage(currentBeer());
+          renderCompareView(currentBeer());
         } else {
-          renderPieChart(currentBeer());
+          renderMainPieChart(currentBeer());
         }
       });
     }
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
-        bindAll();
+        bindAllEvents();
         renderAll();
       });
     } else {
-      bindAll();
+      bindAllEvents();
       renderAll();
     }
   </script>
