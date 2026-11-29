@@ -1355,26 +1355,31 @@
         const cleaned = base.map((s, idx) => ({
           label: String(s.label || `Component ${idx + 1}`),
           role: String(s.role || "Brewing Input"),
-          pct: Math.max(1, Number(s.pct) || 10),
+          pct: Math.max(0.1, Number(s.pct) || 1),
           color: String(s.color || ["#eab308", "#16a34a", "#f97316", "#0284c7", "#a855f7"][idx % 5]),
           detail: String(s.detail || "Contributes to aroma, body, and balance."),
-          trait: String(s.trait || inferSliceTrait(s.label || "", s.role || "", Number(s.pct) || 10))
+          trait: String(s.trait || inferSliceTrait(s.label || "", s.role || "", Number(s.pct) || 1)),
+          isMicro: Boolean(s.isMicro) || (Number(s.pct) || 1) < 2.0
         }));
         const sum = cleaned.reduce((acc, s) => acc + s.pct, 0);
-        if (sum !== 100 && cleaned.length > 0) {
+        if (Math.abs(sum - 100) > 0.05 && cleaned.length > 0) {
           let running = 0;
           for (let i = 0; i < cleaned.length - 1; i++) {
-            const scaled = Math.max(1, Math.round((cleaned[i].pct / sum) * 100));
+            const minShare = cleaned[i].isMicro ? 0.1 : 0.5;
+            const scaled = Math.max(minShare, Math.round(((cleaned[i].pct / sum) * 100) * 10) / 10);
             cleaned[i].pct = scaled;
             running += scaled;
           }
-          cleaned[cleaned.length - 1].pct = Math.max(1, 100 - running);
+          cleaned[cleaned.length - 1].pct = Math.max(0.1, Math.round((100 - running) * 10) / 10);
         }
         return cleaned;
       }
 
       function inferSliceTrait(label, role, pct) {
         const hay = `${label} ${role}`.toLowerCase();
+        if (pct < 2.0 || hay.includes("flavour") || hay.includes("flavor") || hay.includes("spice") || hay.includes("zest") || hay.includes("botanical") || hay.includes("mineral") || hay.includes("oak") || hay.includes("fining")) {
+          return "Micro-dose aroma, spice & finishing nuance";
+        }
         if (hay.includes("hop") || hay.includes("dry hop") || hay.includes("kettle")) {
           return pct >= 18 ? "Hop oils & bitterness drive" : "Aroma & bittering poise";
         }
@@ -1402,12 +1407,150 @@
           return slice.trait;
         }
         const hay = `${slice.label} ${slice.role}`.toLowerCase();
+        if (slice.isMicro || slice.pct < 2.0 || hay.includes("flavour") || hay.includes("flavor") || hay.includes("spice") || hay.includes("zest") || hay.includes("botanical") || hay.includes("mineral") || hay.includes("oak")) {
+          return "Micro-dose aroma & finishing nuance";
+        }
         if (hay.includes("hop")) return "Hop bitterness & volatile oils";
         if (hay.includes("yeast") || hay.includes("flora") || hay.includes("fermentation")) return "Fermentation & ester profile";
         if (hay.includes("sugar") || hay.includes("candi") || hay.includes("dextrose")) return "Fermentable gravity & dryness";
         if (hay.includes("roast")) return "Roasted grain & color depth";
         if (hay.includes("wheat") || hay.includes("oat") || hay.includes("flaked")) return "Foam & grain mouthfeel";
         return "Mash extract & malt balance";
+      }
+
+      function buildBeerMicroSlices(entry, cat, idxSeed) {
+        const lowerName = String(entry.name || "").toLowerCase();
+        const lowerCat = cat.toLowerCase();
+        const palette = ["#ec4899", "#a855f7", "#14b8a6", "#f43f5e", "#84cc16", "#06b6d4"];
+        const microPool = [];
+
+        if (lowerName.includes("kriek") || lowerName.includes("cherry")) {
+          microPool.push({
+            label: "Tart Cherry & Pit Flavouring",
+            role: "Micro Flavouring",
+            pct: 1.2,
+            color: "#e11d48",
+            isMicro: true,
+            detail: "Concentrated stone-fruit aromatics and subtle almond-like pit nuance."
+          });
+        } else if (lowerName.includes("framboise")) {
+          microPool.push({
+            label: "Raspberry Essence & Acidity",
+            role: "Micro Flavouring",
+            pct: 1.0,
+            color: "#ec4899",
+            isMicro: true,
+            detail: "Bright red-berry aromatic lift and tart finish accent."
+          });
+        } else if (lowerName.includes("peche") || lowerName.includes("peach")) {
+          microPool.push({
+            label: "Orchard Peach Aroma Extract",
+            role: "Micro Flavouring",
+            pct: 0.9,
+            color: "#fb923c",
+            isMicro: true,
+            detail: "Delicate stone-fruit fragrance layered over crisp acidity."
+          });
+        } else if (lowerName.includes("gose")) {
+          microPool.push({
+            label: "Coriander Seed & Sea Salt",
+            role: "Spice & Mineral Micro",
+            pct: 0.8,
+            color: "#14b8a6",
+            isMicro: true,
+            detail: "Classic Leipzig seasoning pairing citrusy coriander with savory salinity."
+          });
+        } else if (lowerName.includes("white") || lowerName.includes("wit") || lowerName.includes("blanche") || lowerName.includes("rascal") || lowerName.includes("blue moon")) {
+          microPool.push({
+            label: "Curaçao Orange Peel & Coriander",
+            role: "Botanical Micro",
+            pct: 1.1,
+            color: "#f97316",
+            isMicro: true,
+            detail: "Signature witbier citrus zest and warm spiced botanical lift."
+          });
+        } else if (lowerName.includes("espresso") || lowerName.includes("breakfast stout") || lowerName.includes("kbs")) {
+          microPool.push({
+            label: "Roasted Coffee & Cacao Nib",
+            role: "Roast Flavouring Micro",
+            pct: 1.2,
+            color: "#92400e",
+            isMicro: true,
+            detail: "Concentrated espresso aromatics and bittersweet cacao finish."
+          });
+        } else if (lowerName.includes("chocolate stout")) {
+          microPool.push({
+            label: "Dark Chocolate & Vanilla Essence",
+            role: "Flavouring Micro",
+            pct: 1.0,
+            color: "#a855f7",
+            isMicro: true,
+            detail: "Velvety cocoa-vanilla aroma rounding roasted stout notes."
+          });
+        } else if (lowerName.includes("oyster")) {
+          microPool.push({
+            label: "Briny Mineral & Shellfish Trace",
+            role: "Mineral Micro",
+            pct: 0.7,
+            color: "#06b6d4",
+            isMicro: true,
+            detail: "Subtle coastal minerality complementing dark roasted malt."
+          });
+        } else if (lowerName.includes("curieux") || lowerName.includes("la folie") || lowerName.includes("supplication") || lowerName.includes("consecration") || lowerName.includes("rodenbach")) {
+          microPool.push({
+            label: "Oak Barrel Vanillin & Tannin",
+            role: "Wood & Flavour Micro",
+            pct: 1.0,
+            color: "#b45309",
+            isMicro: true,
+            detail: "Gentle oak lactones, vanilla warmth, and subtle wood structure."
+          });
+        }
+
+        const catDefaultMicros = {
+          Lager: [
+            { label: "Sulfate-Chloride Water Salts", role: "Mineral Micro", pct: 0.6, color: "#06b6d4", isMicro: true, detail: "Fine-tunes crisp hop snap versus soft malt roundness." },
+            { label: "Whirlpool Noble Aroma Micro", role: "Aroma Micro", pct: 0.8, color: "#22c55e", isMicro: true, detail: "Delicate late-hop floral & herbal essence." }
+          ],
+          IPA: [
+            { label: "Hop Oil & Lupulin Micro-Dose", role: "Aroma Micro", pct: 1.2, color: "#10b981", isMicro: true, detail: "Concentrated citrus, pine, or tropical hop oil lift." },
+            { label: "Gypsum & Calcium Chloride", role: "Mineral Micro", pct: 0.7, color: "#38bdf8", isMicro: true, detail: "Sharpens hop bitterness perception and palate finish." }
+          ],
+          "Stout & Porter": [
+            { label: "Roasted Barley & Cocoa Micro", role: "Flavouring Micro", pct: 1.1, color: "#a855f7", isMicro: true, detail: "Adds dark mocha, espresso, and roasted finish nuance." },
+            { label: "Brewing Water Mineralization", role: "Mineral Micro", pct: 0.6, color: "#06b6d4", isMicro: true, detail: "Buffers roast acidity for a smooth dark finish." }
+          ],
+          "Wheat & Saison": [
+            { label: "Spiced Botanical & Citrus Zest", role: "Botanical Micro", pct: 1.0, color: "#f59e0b", isMicro: true, detail: "Subtle peppercorn, coriander, or citrus peel fragrance." },
+            { label: "Ester Conditioning Micro-Dose", role: "Aroma Micro", pct: 0.6, color: "#ec4899", isMicro: true, detail: "Lifts orchard fruit and clove aromatics during conditioning." }
+          ],
+          "Belgian & Strong": [
+            { label: "Dark Candi & Spice Micro-Accent", role: "Flavouring Micro", pct: 1.1, color: "#d97706", isMicro: true, detail: "Adds caramelized fig, anise, or warm spice nuance." },
+            { label: "Bottle-Conditioning Sugar Trace", role: "Finishing Micro", pct: 0.6, color: "#eab308", isMicro: true, detail: "Drives fine effervescence and dry-finishing polish." }
+          ],
+          "Pale & Amber Ale": [
+            { label: "Late Cascade/Golding Aroma Micro", role: "Aroma Micro", pct: 0.9, color: "#22c55e", isMicro: true, detail: "Brightens the finish with fragrant hop oils." },
+            { label: "Mineral & Caramel Accent", role: "Flavouring Micro", pct: 0.7, color: "#f97316", isMicro: true, detail: "Rounds toasted biscuit and amber malt warmth." }
+          ],
+          "Sour & Specialty": [
+            { label: "Botanical, Fruit & Tartness Micro", role: "Flavouring Micro", pct: 1.2, color: "#f43f5e", isMicro: true, detail: "Concentrated tart, fruity, or spiced finishing character." },
+            { label: "Oak & Acid Balance Micro", role: "Finishing Micro", pct: 0.7, color: "#a855f7", isMicro: true, detail: "Refines sourness and lingering aftertaste." }
+          ]
+        };
+
+        const fallbackList = catDefaultMicros[cat] || catDefaultMicros.Lager;
+        const primaryMicro = microPool[0] || fallbackList[idxSeed % fallbackList.length];
+        const secondaryMicro = fallbackList[(idxSeed + 1) % fallbackList.length];
+        const chosen = [primaryMicro];
+        if (!chosen.some((m) => m.label === secondaryMicro.label)) {
+          chosen.push({
+            ...secondaryMicro,
+            pct: Math.max(0.4, Math.min(0.9, Number(((idxSeed % 5) * 0.1 + 0.5).toFixed(1)))),
+            color: palette[idxSeed % palette.length],
+            isMicro: true
+          });
+        }
+        return chosen;
       }
 
       function buildBeerCatalog() {
@@ -1435,6 +1578,28 @@
             ? String(entry.brewing)
             : `Brewed by ${entry.brewery} in ${entry.country} to ${cat.toLowerCase()} traditions, balancing malt grist, hop timing, and fermentation temperature.`;
 
+          const baseSliceList = Array.isArray(entry.slices) && entry.slices.length >= 2
+            ? entry.slices.map((s) => ({ ...s }))
+            : (CATEGORY_DEFAULT_SLICES[cat] || CATEGORY_DEFAULT_SLICES.Lager).map((s) => ({ ...s }));
+
+          const microSlices = buildBeerMicroSlices(entry, cat, idxSeed);
+          const microTotal = microSlices.reduce((acc, m) => acc + m.pct, 0);
+          const scaleFactor = Math.max(0.5, (100 - microTotal) / 100);
+          const scaledBase = baseSliceList.map((s, sIdx) => ({
+            ...s,
+            pct: Math.max(2, Math.round(Number(s.pct || 10) * scaleFactor * 10) / 10),
+            isMicro: false,
+            color: s.color || ["#eab308", "#16a34a", "#f97316", "#0284c7"][sIdx % 4]
+          }));
+
+          const combinedSlices = [...scaledBase, ...microSlices];
+          const combinedSum = combinedSlices.reduce((acc, s) => acc + s.pct, 0);
+          if (combinedSlices.length > 0 && Math.abs(combinedSum - 100) > 0.001) {
+            const diff = Math.round((100 - combinedSum) * 10) / 10;
+            const targetMajor = combinedSlices.find((s) => !s.isMicro && s.pct + diff >= 2) || combinedSlices[0];
+            targetMajor.pct = Math.max(0.5, Math.round((targetMajor.pct + diff) * 10) / 10);
+          }
+
           catalog.push({
             id: `beer_${catalog.length + 1}`,
             name: cleanName,
@@ -1449,7 +1614,7 @@
             wiki: String(entry.wiki || cleanName),
             flavor,
             brewing,
-            slices: normalizeSlices(entry.slices, cat)
+            slices: normalizeSlices(combinedSlices, cat)
           });
         }
 
@@ -1644,13 +1809,25 @@
       function getContributionTier(pct) {
         if (pct >= 45) return "Core";
         if (pct >= 16) return "Signature";
-        if (pct >= 9) return "Accent";
-        return "Subtle";
+        if (pct >= 2.0) return "Accent";
+        return "Micro";
+      }
+
+      function formatPct(pct) {
+        const num = Number(pct) || 0;
+        return Number.isInteger(num) ? `${num}%` : `${num.toFixed(1)}%`;
+      }
+
+      function formatLiters(pct) {
+        const liters = 20 * state.batchScale * ((Number(pct) || 0) / 100);
+        if (liters < 0.1) return `${(liters * 1000).toFixed(0)} mL`;
+        return `${liters.toFixed(2)} L`;
       }
 
       function triggerSpotlightToast(slice) {
         if (!slice) return;
-        const liters = (20 * state.batchScale * (slice.pct / 100)).toFixed(1);
+        const pctLabel = formatPct(slice.pct);
+        const volLabel = formatLiters(slice.pct);
         const tier = getContributionTier(slice.pct);
 
         const lastCard = document.getElementById("lastComponentCard");
@@ -1662,7 +1839,7 @@
               <strong class="truncate" style="color: var(--text);">${escapeHtml(slice.label)}</strong>
               <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background: var(--accent-soft); color: var(--accent);">${tier}</span>
             </div>
-            <span class="font-mono-num font-bold shrink-0" style="color: var(--accent);">${slice.pct}% · ${liters}L</span>
+            <span class="font-mono-num font-bold shrink-0" style="color: var(--accent);">${pctLabel} · ${volLabel}</span>
           </div>
           <p class="text-[11.5px] mt-1" style="color: var(--text-muted);">${escapeHtml(slice.detail)}</p>
         `;
@@ -1674,7 +1851,7 @@
         const toast = document.getElementById("spotlightToast");
         document.getElementById("spotlightSwatch").style.background = slice.color;
         document.getElementById("spotlightName").textContent = slice.label;
-        document.getElementById("spotlightShare").textContent = `${slice.pct}% (${liters} L)`;
+        document.getElementById("spotlightShare").textContent = `${pctLabel} (${volLabel})`;
         document.getElementById("spotlightTier").textContent = tier;
         document.getElementById("spotlightRole").textContent = `${slice.role} · ${slice.trait || getSliceCharacteristicSummary(slice, null, true)}`;
         document.getElementById("spotlightDetail").textContent = slice.detail;
@@ -1702,6 +1879,15 @@
       function getChartLabelForSlice(slice, beer, revealExact) {
         if (revealExact) return slice.label;
         const lower = slice.label.toLowerCase();
+        if (slice.isMicro || slice.pct < 2.0) {
+          if (lower.includes("flavour") || lower.includes("flavor") || lower.includes("cherry") || lower.includes("berry") || lower.includes("peach") || lower.includes("coffee") || lower.includes("chocolate") || lower.includes("oak") || lower.includes("spice") || lower.includes("zest")) {
+            return "Micro Flavouring / Spice";
+          }
+          if (lower.includes("mineral") || lower.includes("salt") || lower.includes("gypsum")) {
+            return "Water Mineral Micro";
+          }
+          return "Micro Addition";
+        }
         if (lower.includes("hop") || slice.role.toLowerCase().includes("hop")) {
           return slice.pct >= 18 ? "Hop Charge (Kettle & Aroma)" : "Hop Addition";
         }
@@ -1732,31 +1918,35 @@
         const ns = "http://www.w3.org/2000/svg";
         const cx = 360;
         const cy = 175;
-        const r = compactMode ? 96 : 114;
+        const r = compactMode ? 92 : 108;
 
         let currentAngle = 0;
         const calloutItems = [];
         const revealExact = roundState.answered || !state.hardMode;
 
         beer.slices.forEach((slice) => {
-          const sweep = (slice.pct / 100) * 360;
+          const rawSweep = (slice.pct / 100) * 360;
+          const visualSweep = Math.max(rawSweep, 2.2);
           const startAngle = currentAngle;
-          const endAngle = currentAngle + sweep;
-          const midAngle = startAngle + sweep / 2;
-          currentAngle = endAngle;
+          const endAngle = currentAngle + visualSweep;
+          const midAngle = startAngle + visualSweep / 2;
+          currentAngle += rawSweep;
 
           const path = document.createElementNS(ns, "path");
           path.setAttribute("d", describeWedge(cx, cy, r, startAngle, endAngle));
           path.setAttribute("fill", slice.color);
           path.setAttribute("class", "pie-slice");
+          if (slice.isMicro || slice.pct < 2.0) {
+            path.setAttribute("stroke-width", "1.4");
+          }
           path.addEventListener("click", () => triggerSpotlightToast(slice));
           svgEl.appendChild(path);
 
           const edgePt = polarToCartesian(cx, cy, r + 4, midAngle);
           const elbowPt = polarToCartesian(cx, cy, r + 22, midAngle);
           const isRight = elbowPt.x >= cx;
-          const labelX = isRight ? 508 : 212;
-          const labelY = Math.max(28, Math.min(324, elbowPt.y));
+          const labelX = isRight ? 506 : 214;
+          const labelY = Math.max(22, Math.min(328, elbowPt.y));
 
           calloutItems.push({
             slice,
@@ -1770,17 +1960,17 @@
 
         function layoutSide(items, anchorRight) {
           const sorted = items.slice().sort((a, b) => a.labelY - b.labelY);
-          const minGap = 52;
+          const minGap = sorted.length >= 6 ? 44 : 50;
           for (let i = 1; i < sorted.length; i++) {
             if (sorted[i].labelY - sorted[i - 1].labelY < minGap) {
               sorted[i].labelY = sorted[i - 1].labelY + minGap;
             }
           }
-          const maxBottom = 322;
+          const maxBottom = 326;
           if (sorted.length && sorted[sorted.length - 1].labelY > maxBottom) {
             const overflow = sorted[sorted.length - 1].labelY - maxBottom;
             for (const item of sorted) {
-              item.labelY = Math.max(28, item.labelY - overflow);
+              item.labelY = Math.max(22, item.labelY - overflow);
             }
           }
 
@@ -1797,19 +1987,23 @@
             );
             poly.setAttribute("fill", "none");
             poly.setAttribute("stroke", item.slice.color);
-            poly.setAttribute("stroke-width", "2");
+            poly.setAttribute("stroke-width", item.slice.isMicro || item.slice.pct < 2.0 ? "1.6" : "2");
+            if (item.slice.isMicro || item.slice.pct < 2.0) {
+              poly.setAttribute("stroke-dasharray", "3 2");
+            }
             g.appendChild(poly);
 
             const displayLabel = getChartLabelForSlice(item.slice, beer, revealExact);
             const traitText = getSliceCharacteristicSummary(item.slice, beer, revealExact);
-            const liters = (20 * state.batchScale * (item.slice.pct / 100)).toFixed(1);
+            const volLabel = formatLiters(item.slice.pct);
+            const pctLabel = formatPct(item.slice.pct);
 
             const titleText = document.createElementNS(ns, "text");
             titleText.setAttribute("x", String(item.labelX));
-            titleText.setAttribute("y", String(item.labelY - 10));
+            titleText.setAttribute("y", String(item.labelY - 9));
             titleText.setAttribute("text-anchor", anchorRight ? "start" : "end");
             titleText.setAttribute("fill", "currentColor");
-            titleText.setAttribute("font-size", "12");
+            titleText.setAttribute("font-size", "11.5");
             titleText.setAttribute("font-weight", "600");
             titleText.textContent = truncateText(displayLabel, 26);
             g.appendChild(titleText);
@@ -1819,28 +2013,28 @@
             subText.setAttribute("y", String(item.labelY + 4));
             subText.setAttribute("text-anchor", anchorRight ? "start" : "end");
             subText.setAttribute("fill", "#d97706");
-            subText.setAttribute("font-size", "10.5");
+            subText.setAttribute("font-size", "10");
             subText.setAttribute("font-weight", "600");
             subText.textContent = state.hardMode && !roundState.answered
-              ? `${liters} L · ${item.slice.role}`
-              : `${item.slice.pct}% (${liters} L) · ${item.slice.role}`;
+              ? `${volLabel} · ${item.slice.role}`
+              : `${pctLabel} (${volLabel}) · ${item.slice.role}`;
             g.appendChild(subText);
 
             const charText = document.createElementNS(ns, "text");
             charText.setAttribute("x", String(item.labelX));
-            charText.setAttribute("y", String(item.labelY + 17));
+            charText.setAttribute("y", String(item.labelY + 16));
             charText.setAttribute("text-anchor", anchorRight ? "start" : "end");
             charText.setAttribute("fill", "#a89c92");
-            charText.setAttribute("font-size", "10");
-            charText.textContent = truncateText(traitText, 29);
+            charText.setAttribute("font-size", "9.6");
+            charText.textContent = truncateText(traitText, 30);
             g.appendChild(charText);
 
             const hitRect = document.createElementNS(ns, "rect");
             const rectX = anchorRight ? item.labelX - 4 : item.labelX - 196;
             hitRect.setAttribute("x", String(Math.max(4, rectX)));
-            hitRect.setAttribute("y", String(item.labelY - 22));
+            hitRect.setAttribute("y", String(item.labelY - 21));
             hitRect.setAttribute("width", "200");
-            hitRect.setAttribute("height", "44");
+            hitRect.setAttribute("height", "42");
             hitRect.setAttribute("fill", "transparent");
             g.appendChild(hitRect);
 
@@ -1859,15 +2053,19 @@
 
         const totalLiters = (20 * state.batchScale).toFixed(0);
         const topSlice = beer.slices.reduce((best, s) => (s.pct > best.pct ? s : best), beer.slices[0]);
+        const microSlices = beer.slices.filter((s) => s.isMicro || s.pct < 2.0);
+        const microSum = microSlices.reduce((acc, s) => acc + s.pct, 0);
         const hopShare = sliceShareByKeyword(beer, ["hop", "bitter", "aroma"]);
         const grainShare = sliceShareByKeyword(beer, ["malt", "wheat", "barley", "grain", "oat", "grist"]);
         const revealExact = roundState.answered || !state.hardMode;
 
         const pills = [
-          `${beer.slices.length} Components`,
+          `${beer.slices.length} Slices (${microSlices.length} Micro)`,
           `Batch ${totalLiters} L`,
-          revealExact ? `Lead ${topSlice.pct}% · ${topSlice.role}` : `Lead Role: ${topSlice.role}`,
-          revealExact ? `Grain ${grainShare}% · Hops ${hopShare}%` : (hopShare >= 18 ? "Hop-Forward Mix" : "Malt & Culture Mix")
+          revealExact
+            ? `Micros ${formatPct(microSum)} · Lead ${formatPct(topSlice.pct)}`
+            : (microSlices.length ? "Includes Flavour/Spice Micros" : `Lead Role: ${topSlice.role}`),
+          revealExact ? `Grain ${formatPct(grainShare)} · Hops ${formatPct(hopShare)}` : (hopShare >= 18 ? "Hop-Forward Mix" : "Malt & Culture Mix")
         ];
 
         barEl.innerHTML = pills
@@ -1879,9 +2077,11 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "slice-strip-btn";
-          const liters = (20 * state.batchScale * (slice.pct / 100)).toFixed(1);
-          const shortTitle = truncateText(getChartLabelForSlice(slice, beer, revealExact), 18);
-          const badgeSuffix = revealExact ? ` ${slice.pct}%` : ` ${liters}L`;
+          const isMicroSlice = slice.isMicro || slice.pct < 2.0;
+          const shortTitle = truncateText(getChartLabelForSlice(slice, beer, revealExact), isMicroSlice ? 16 : 18);
+          const badgeSuffix = revealExact
+            ? ` ${formatPct(slice.pct)}`
+            : ` ${formatLiters(slice.pct)}`;
           btn.innerHTML = `
             <span class="w-2 h-2 rounded-full shrink-0" style="background:${slice.color};"></span>
             <span class="font-medium truncate">${escapeHtml(shortTitle)}</span>
@@ -2505,17 +2705,20 @@
 
         const slicesHtml = beer.slices
           .map((s) => {
-            const liters = (20 * state.batchScale * (s.pct / 100)).toFixed(1);
+            const pctLabel = formatPct(s.pct);
+            const volLabel = formatLiters(s.pct);
+            const tierBadge = getContributionTier(s.pct);
             return `
               <div class="panel-2 p-2.5 flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="font-semibold flex items-center gap-1.5">
+                  <div class="font-semibold flex items-center gap-1.5 flex-wrap">
                     <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color};"></span>
                     <span>${escapeHtml(s.label)}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">${escapeHtml(tierBadge)}</span>
                   </div>
                   <div class="text-[11.5px] mt-0.5" style="color: var(--text-muted);">${escapeHtml(s.detail)}</div>
                 </div>
-                <span class="font-mono-num text-[12px] font-bold shrink-0" style="color: var(--accent);">${s.pct}% (${liters}L)</span>
+                <span class="font-mono-num text-[12px] font-bold shrink-0" style="color: var(--accent);">${pctLabel} (${volLabel})</span>
               </div>
             `;
           })
